@@ -36,7 +36,7 @@ AMercenaryEncounter::AMercenaryEncounter()
 
 	// [241]–[244]. Вторая кнопка окна («уйти») тоже начинает бой — уйти от наёмника нельзя.
 	MeetText = NSLOCTEXT("Chapter2", "MercenaryMeet",
-		"Ну наконец-то, Сыч. Куратор очень хотел, чтобы ты вернулся. Пойдёшь сам — или тебя донести?");
+		"Ну наконец-то. Куратор очень хотел, чтобы ты вернулся. Пойдёшь сам — или тебя донести?");
 	MeetReplyText = NSLOCTEXT("Chapter2", "MercenaryMeetReply", "Я тебя не знаю.");
 	ThreatText = NSLOCTEXT("Chapter2", "MercenaryThreat",
 		"Зато мы тебя знаем. Лучше, чем ты сам себя помнишь. Значит, по-плохому.");
@@ -234,6 +234,10 @@ void AMercenaryEncounter::SpawnMercenary()
 	bMercenarySpawned = true;
 	Mercenary = Merc;
 	Merc->Tags.AddUnique(Chapter2Ids::MercenaryTag);
+	if (UCorpseLootComponent* Loot = Merc->FindComponentByClass<UCorpseLootComponent>())
+	{
+		Loot->SearchObjectName = NSLOCTEXT("CorpseLoot", "MercenaryCorpseName", "Труп наемника");
+	}
 
 	// Сильнее обычного бандита: своё здоровье и урон.
 	if (UStatsComponent* MercStats = Merc->GetStats())

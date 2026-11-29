@@ -23,6 +23,8 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "SaveTestPlayerCharacter.h"
+#include "AMeleeWeapon.h"
+#include "Engine/DamageEvents.h"
 #include "ContrarySurvivor/Chapter2/AnomalyFormation.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Component.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Rules.h"
@@ -32,6 +34,7 @@
 #include "ContrarySurvivor/Chapter2/VeraNPC.h"
 #include "ContrarySurvivor/Actors/ScientistNPCs.h"
 #include "ContrarySurvivor/Characters/EnemyCharacter.h"
+#include "ContrarySurvivor/Components/CorpseLootComponent.h"
 #include "ContrarySurvivor/Components/QuestComponent.h"
 #include "ContrarySurvivor/Components/StatsComponent.h"
 #include "ContrarySurvivor/Save/ContrarySaveGame.h"
@@ -416,6 +419,14 @@ bool FChapter2QuestFlowTest::RunTest(const FString& Parameters)
 	C->Step(0.1f, Chapter2Test::Env(true));
 	TestTrue(TEXT("Третий образец подобран"), Samples[2]->TryCollect(Player));
 	TestEqual(TEXT("Три образца — задание готово к сдаче"), Chapter2Test::StateOf(Player, QId), EQuestState::Completed);
+	TestTrue(TEXT("Save before navigation to Encounter"), Player->SaveGame());
+	TestTrue(TEXT("Continue before navigation to Encounter"), Player->LoadGameForContinue());
+	if (const FQuest* Quest = Quests->FindQuest(QId))
+	{
+		const bool bMeet = QuestTargets::NeedsMercenaryEncounter(*Quest, Player);
+		TestEqual(TEXT("Encounter required before turn-in (Encounter)"), bMeet, true);
+		TestTrue(TEXT("Navigation points to Encounter"), QuestTargets::FindTargetActor(World, *Quest, bMeet) == Encounter);
+	}
 	Encounter->UpdateEncounter(Player);
 	TestNull(TEXT("Герой ещё в низине — наёмника нет"), Encounter->GetMercenary());
 
@@ -432,11 +443,20 @@ bool FChapter2QuestFlowTest::RunTest(const FString& Parameters)
 	{
 		TestTrue(TEXT("У наёмника больше здоровья, чем у бандита (80)"), Merc->GetStats()->GetMaxHealth() > 80.0f);
 		TestFalse(TEXT("До разговора бой не начат"), Encounter->IsFightStarted());
+		if (const UCorpseLootComponent* Loot = Merc->FindComponentByClass<UCorpseLootComponent>())
+		{
+			TestEqual(TEXT("Название тела наёмника"), Loot->SearchObjectName.ToString(), FString(TEXT("Труп наемника")));
+		}
+		else
+		{
+			AddError(TEXT("У наёмника отсутствует компонент добычи"));
+		}
 
 		// Разговор [241]–[244].
 		Encounter->OnTalkOpened(Player);
 		Encounter->BuildTalkView(Player, View);
-		TestTrue(TEXT("[241] наёмник называет героя Сычом"), View.Replica.ToString().StartsWith(TEXT("Ну наконец-то, Сыч.")));
+		TestTrue(TEXT("[241] наёмник не называет прозвище героя"), View.Replica.ToString().StartsWith(TEXT("Ну наконец-то.")));
+		TestFalse(TEXT("[241] прозвища «Сыч» больше нет"), View.Replica.ToString().Contains(TEXT("Сыч")));
 		TestFalse(TEXT("[241] прежнего «Седьмой» больше нет"), View.Replica.ToString().Contains(TEXT("Седьмой")));
 		TestEqual(TEXT("[242] на кнопке"), View.PrimaryLabel.ToString(), FString(TEXT("Я тебя не знаю.")));
 		TestFalse(TEXT("Первый ответ не закрывает разговор"), Encounter->HandleTalkPrimary(Player));
@@ -447,9 +467,31 @@ bool FChapter2QuestFlowTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("После разговора начинается бой"), Encounter->IsFightStarted());
 
 		// Наёмник убит.
-		Merc->GetStats()->ApplyDamage(10000.0f);
+		AMeleeWeapon* Knife = Chapter2Test::Spawn<AMeleeWeapon>(World, Player->GetActorLocation());
+		if (TestNotNull(TEXT("Player knife spawned"), Knife))
+		{
+			Knife->SetInstigator(Player);
+			const FDamageEvent DamageEvent;
+			Merc->TakeDamage(Knife->GetDamage(), DamageEvent, Player->GetController(), Knife);
+			TestTrue(TEXT("One knife hit removes at least half of mercenary health"),
+				Merc->GetStats()->GetHealth() <= Merc->GetStats()->GetMaxHealth() * 0.5f);
+			Merc->TakeDamage(Knife->GetDamage(), DamageEvent, Player->GetController(), Knife);
+			TestTrue(TEXT("Two knife hits defeat the mercenary"), Merc->GetStats()->IsDead());
+		}
 		Encounter->UpdateEncounter(Player);
 		TestTrue(TEXT("Гибель наёмника записана"), C->IsMercenaryDefeated());
+		TestTrue(TEXT("Save before navigation to Vera"), Player->SaveGame());
+		TestTrue(TEXT("Continue before navigation to Vera"), Player->LoadGameForContinue());
+		if (const FQuest* Quest = Quests->FindQuest(QId))
+		{
+			const bool bMeet = QuestTargets::NeedsMercenaryEncounter(*Quest, Player);
+			TestEqual(TEXT("Encounter required before turn-in (Vera)"), bMeet, false);
+			TestTrue(TEXT("Navigation points to Vera"), QuestTargets::FindTargetActor(World, *Quest, bMeet) == Vera);
+			FQuest LegacyQuest = *Quest;
+			LegacyQuest.TurnInNpcTag = NAME_None;
+			TestTrue(TEXT("Samples without a saved receiver still point to Vera"),
+				QuestTargets::FindTargetActor(World, LegacyQuest, false) == Vera);
+		}
 	}
 
 	// Сдача Вере: [228] → [229] → [250] + фото → [251] → [252] → конец главы.

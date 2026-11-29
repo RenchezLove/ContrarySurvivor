@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySurvivor/UI/DialogScreenWidget.h"
+#include "ContrarySurvivor/UI/DialoguePresentation.h"
 #include "ContrarySurvivor/Actors/ElderNPC.h"
 #include "ContrarySurvivor/Characters/PlayerCharacter.h"
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA
@@ -263,6 +264,9 @@ void UDialogScreenWidget::BindCloseCross()
 
 void UDialogScreenWidget::InitDialog(AElderNPC* InElder, APlayerCharacter* InPlayer)
 {
+	LastReplicaSource.Reset();
+	ReplicaPages.Reset();
+	ReplicaPage = 0;
 	SetPhotoSqueezeTop(0.0); // окно открывается таким, как в файле
 	Elder = InElder;
 	Talker = nullptr; // окно одно на всех: прошлый разговор мог быть с собеседником базы учёных
@@ -290,6 +294,7 @@ void UDialogScreenWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaT
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
 	RefreshDialog(); // внутри diff: перестраивает только при смене квеста/состояния
+	UpdateReplicaPresentation();
 }
 
 // Кодовый СТЕК кнопок (FixButtonsGeometry) УДАЛЁН — П.0 отчёта Рината 23.08 (ADR-077):
@@ -299,6 +304,9 @@ void UDialogScreenWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaT
 
 void UDialogScreenWidget::InitTalk(ATalkerNPC* InTalker, APlayerCharacter* InPlayer)
 {
+	LastReplicaSource.Reset();
+	ReplicaPages.Reset();
+	ReplicaPage = 0;
 	SetPhotoSqueezeTop(0.0); // окно открывается таким, как в файле
 	Talker = InTalker;
 	Elder = nullptr;
@@ -328,6 +336,7 @@ void UDialogScreenWidget::RefreshTalk()
 	}
 	bTalkEverRefreshed = true;
 	LastTalkView = View;
+	bCaptureReplicaButtons = true;
 
 	if (NPCNameText)
 	{
@@ -424,6 +433,7 @@ void UDialogScreenWidget::RefreshDialog()
 		return;
 	}
 	bEverRefreshed = true;
+	bCaptureReplicaButtons = true;
 	LastQuestId = QData.QuestId;
 	LastState = State;
 
@@ -578,6 +588,7 @@ void UDialogScreenWidget::RefreshDialog()
 
 void UDialogScreenWidget::HandleAcceptClicked()
 {
+	if (AdvanceReplicaPage()) return;
 	// Разговор с собеседником базы учёных: AcceptButton — его основной ответ.
 	if (Talker)
 	{
@@ -626,6 +637,7 @@ void UDialogScreenWidget::HandleDeclineClicked()
 
 void UDialogScreenWidget::HandleTurnInClicked()
 {
+	if (AdvanceReplicaPage()) return;
 	UE_LOG(LogQA, Display, TEXT("QA: dialog choice TURN IN (UMG)"));
 	if (Player && Elder)
 	{
@@ -909,18 +921,65 @@ void UDialogScreenWidget::AdvanceNotebookHint()
 
 void UDialogScreenWidget::SetReplica(const FText& Text)
 {
-	if (!ReplicaText)
+	const FString Source = Text.ToString();
+	if (LastReplicaSource != Source || ReplicaPages.IsEmpty())
 	{
-		return;
+		LastReplicaSource = Source;
+		ReplicaPages = ContraryDialogue::Pages(Source);
+		ReplicaPage = 0;
+		bCaptureReplicaButtons = true;
 	}
-	// Новая реплика читается с начала (Ринат 23.10.2026: длинная реплика прокручивается в своём
-	// блоке, кнопки ответов под ней всегда видны). Положение и размер блока код не трогает.
-	if (!ReplicaText->GetText().EqualTo(Text))
+	if (ReplicaText && ReplicaPages.IsValidIndex(ReplicaPage))
 	{
-		if (UScrollBox* Scroll = Cast<UScrollBox>(ReplicaText->GetParent()))
+		ReplicaText->SetText(FText::FromString(ReplicaPages[ReplicaPage]));
+		if (UScrollBox* Scroll = Cast<UScrollBox>(ReplicaText->GetParent())) Scroll->ScrollToStart();
+	}
+}
+
+void UDialogScreenWidget::UpdateReplicaPresentation()
+{
+	UButton* Buttons[] = {AcceptButton, DeclineButton, TurnInButton, CloseButton};
+	if (bCaptureReplicaButtons)
+	{
+		ReplicaFinalVisibility.Reset();
+		for (UButton* Button : Buttons)
+			ReplicaFinalVisibility.Add(Button ? Button->GetVisibility() : ESlateVisibility::Collapsed);
+		UTextBlock* Replies[] = {AcceptText, DeclineText, TurnInText, CloseText};
+		for (UTextBlock* Reply : Replies)
 		{
-			Scroll->ScrollToStart();
+			if (Reply)
+			{
+				Reply->SetText(ContraryDialogue::WithShortDashes(Reply->GetText()));
+			}
 		}
+		ReplicaFinalAcceptLabel = AcceptText ? AcceptText->GetText() : FText::GetEmpty();
+		bCaptureReplicaButtons = false;
 	}
-	ReplicaText->SetText(Text);
+	const bool bMore = ReplicaPages.IsValidIndex(ReplicaPage + 1);
+	if (bMore)
+	{
+		for (UButton* Button : Buttons) if (Button) Button->SetVisibility(ESlateVisibility::Collapsed);
+		if (AcceptButton) AcceptButton->SetVisibility(ESlateVisibility::Visible);
+		if (AcceptText) AcceptText->SetText(NSLOCTEXT("Dialog", "NextPage", "Дальше"));
+	}
+	else if (ReplicaFinalVisibility.Num() == UE_ARRAY_COUNT(Buttons))
+	{
+		for (int32 Index = 0; Index < UE_ARRAY_COUNT(Buttons); ++Index)
+			if (Buttons[Index]) Buttons[Index]->SetVisibility(ReplicaFinalVisibility[Index]);
+		if (AcceptText) AcceptText->SetText(ReplicaFinalAcceptLabel);
+	}
+}
+
+bool UDialogScreenWidget::AdvanceReplicaPage()
+{
+	UpdateReplicaPresentation();
+	if (!ReplicaPages.IsValidIndex(ReplicaPage + 1)) return false;
+	++ReplicaPage;
+	if (ReplicaText)
+	{
+		ReplicaText->SetText(FText::FromString(ReplicaPages[ReplicaPage]));
+		if (UScrollBox* Scroll = Cast<UScrollBox>(ReplicaText->GetParent())) Scroll->ScrollToStart();
+	}
+	UpdateReplicaPresentation();
+	return true;
 }

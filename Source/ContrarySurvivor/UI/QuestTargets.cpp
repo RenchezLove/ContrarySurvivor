@@ -8,6 +8,11 @@
 #include "ContrarySurvivor/Actors/MasterEnemyBase.h"
 #include "ContrarySurvivor/Actors/TalkerNPC.h"
 #include "ContrarySurvivor/Components/QuestComponent.h"
+#include "ContrarySurvivor/Chapter2/Chapter2Component.h"
+#include "ContrarySurvivor/Chapter2/Chapter2Rules.h"
+#include "ContrarySurvivor/Chapter2/MercenaryEncounter.h"
+#include "ContrarySurvivor/Chapter2/VeraNPC.h"
+#include "ContrarySurvivor/Characters/PlayerCharacter.h"
 #include "Engine/World.h"
 #include "EngineUtils.h" // TActorIterator
 
@@ -18,7 +23,18 @@ namespace QuestTargets
 		return Quest.State == EQuestState::Completed;
 	}
 
-	AActor* FindTargetActor(UWorld* World, const FQuest& Quest)
+	bool NeedsMercenaryEncounter(const FQuest& Quest, const APlayerCharacter* Player)
+	{
+		return Quest.QuestId == Chapter2Ids::SamplesQuest && Quest.State == EQuestState::Completed
+			&& Player && Player->GetChapter2() && !Player->GetChapter2()->IsMercenaryDefeated();
+	}
+
+	FText MercenaryObjective()
+	{
+		return NSLOCTEXT("Quest", "SamplesReturnToCamp", "Вернуться в лагерь учёных");
+	}
+
+	AActor* FindTargetActor(UWorld* World, const FQuest& Quest, bool bMeetMercenary)
 	{
 		if (!World || Quest.MapMarkerTag.IsNone() || !UQuestComponent::IsInActivePhase(Quest))
 		{
@@ -45,8 +61,19 @@ namespace QuestTargets
 			return nullptr;
 		}
 
+		if (bMeetMercenary)
+		{
+			TActorIterator<AMercenaryEncounter> Meeting(World);
+			return Meeting ? *Meeting : nullptr;
+		}
+
 		if (LeadsToReceiver(Quest))
 		{
+			if (Quest.QuestId == Chapter2Ids::SamplesQuest)
+			{
+				TActorIterator<AVeraNPC> Vera(World);
+				return Vera ? *Vera : nullptr;
+			}
 			if (!Quest.TurnInNpcTag.IsNone())
 			{
 				// Задание сдаётся конкретному собеседнику (ноутбук — учёному, рация — охраннику).

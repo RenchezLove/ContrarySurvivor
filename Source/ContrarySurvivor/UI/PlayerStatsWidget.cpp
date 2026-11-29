@@ -7,6 +7,7 @@
 #include "ContrarySurvivor/UI/WeaponUiSyncLog.h" // Warning рассинхрона — один раз при входе
 #include "ContrarySurvivor/UI/TouchControlsWidget.h" // ComputeBlinkBrightness — общая формула миганий
 #include "ARangedWeapon.h" // патроны только у дальнобоя (#5, как Canvas DrawPlayerStats)
+#include "Brushes/SlateColorBrush.h"
 #include "Components/TextBlock.h"
 #include "Components/PanelWidget.h" // GetParent() в диагностике ряда голода (наследование для каста к UWidget)
 #include "Components/ProgressBar.h"
@@ -124,6 +125,67 @@ void UPlayerStatsWidget::UpdateHealthDamageFlash(float DeltaTime)
 	}
 }
 
+void UPlayerStatsWidget::FSurvivalDamageFlash::Reset(UProgressBar* Bar, uint32 DamageCount)
+{
+	if (Bar && IdleStyle.IsSet())
+	{
+		Bar->SetWidgetStyle(IdleStyle.GetValue());
+	}
+	IdleStyle.Reset();
+	LastDamageCount = DamageCount;
+	TimeRemaining = 0.0f;
+}
+
+void UPlayerStatsWidget::FSurvivalDamageFlash::Update(
+	UProgressBar* Bar, uint32 DamageCount, float DeltaTime, float Duration, const FLinearColor& Color)
+{
+	if (!Bar || Duration <= 0.0f)
+	{
+		Reset(Bar, DamageCount);
+		return;
+	}
+
+	if (DamageCount != LastDamageCount)
+	{
+		LastDamageCount = DamageCount;
+		TimeRemaining = Duration;
+		if (!IdleStyle.IsSet())
+		{
+			IdleStyle = Bar->GetWidgetStyle();
+			FProgressBarStyle FlashStyle = IdleStyle.GetValue();
+			// Красим фон целиком: при нулевом заполнении вспышка тоже должна быть видна.
+			FlashStyle.BackgroundImage = FSlateColorBrush(Color);
+			Bar->SetWidgetStyle(FlashStyle);
+		}
+		return;
+	}
+
+	if (IdleStyle.IsSet())
+	{
+		TimeRemaining -= DeltaTime;
+		if (TimeRemaining <= 0.0f)
+		{
+			Reset(Bar, DamageCount);
+		}
+	}
+}
+
+void UPlayerStatsWidget::UpdateSurvivalDamageFlash(UStatsComponent* Stats, float DeltaTime)
+{
+	const uint32 HungerDamageCount = Stats ? Stats->GetHungerDamageCount() : 0;
+	const uint32 ThirstDamageCount = Stats ? Stats->GetThirstDamageCount() : 0;
+	if (!Stats || SurvivalFlashStats.Get() != Stats)
+	{
+		SurvivalFlashStats = Stats;
+		HungerFlash.Reset(HungerBar, HungerDamageCount);
+		ThirstFlash.Reset(ThirstBar, ThirstDamageCount);
+		return;
+	}
+
+	HungerFlash.Update(HungerBar, HungerDamageCount, DeltaTime, HealthDamageFlashDuration, HealthDamageFlashColor);
+	ThirstFlash.Update(ThirstBar, ThirstDamageCount, DeltaTime, HealthDamageFlashDuration, HealthDamageFlashColor);
+}
+
 void UPlayerStatsWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
@@ -133,6 +195,7 @@ void UPlayerStatsWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTi
 	// оживает, как только гейт снимут.
 	if (!IsContentVisible())
 	{
+		UpdateSurvivalDamageFlash(nullptr, InDeltaTime);
 		return;
 	}
 
@@ -140,6 +203,7 @@ void UPlayerStatsWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTi
 	APlayerController* PC = GetOwningPlayer();
 	APlayerCharacter* Player = PC ? Cast<APlayerCharacter>(PC->GetPawn()) : nullptr;
 	UStatsComponent* Stats = Player ? Player->GetStats() : nullptr;
+	UpdateSurvivalDamageFlash(Stats, InDeltaTime);
 	if (!Stats)
 	{
 		return;

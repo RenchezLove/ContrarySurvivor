@@ -222,6 +222,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Movement")
 	float GetChaseSpeedForFirstFight(bool bFirstQuestTurnedIn) const;
 
+	// Дополнительное снижение относительно действующей скорости первого столкновения
+	// (03.11.2026). У поздних/бродячих волков множитель остаётся 1.
+	void SetEncounterSpeedMultiplier(float Multiplier);
+
 	// Применить к волку скорость по состоянию журнала заданий игрока (null = задание не
 	// сдано). Зовётся при появлении волка и дальше по таймеру; скорость уходит через
 	// контроллер ИИ, чтобы замедление у границы деревни считалось от неё же.
@@ -250,4 +254,5 @@ private:
 	void RefreshFirstFightSpeed();
 
 	FTimerHandle FirstFightRecheckTimer;
+	float EncounterSpeedMultiplier = 1.0f;
 };

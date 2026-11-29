@@ -108,6 +108,16 @@ public:
 	// пешка меняет скорость через него: кэш обновляется, действующее замедление сохраняется.
 	void SetBaseWalkSpeed(float NewBaseSpeed);
 
+	// Множители только этого столкновения. Назначаются базой после спавна, не меняют
+	// исходный урон BP и не накапливаются при повторном назначении.
+	void SetEncounterDamageMultipliers(float MeleeMultiplier, float RangedMultiplier)
+	{
+		EncounterMeleeDamageMultiplier = FMath::Max(0.0f, MeleeMultiplier);
+		EncounterRangedDamageMultiplier = FMath::Max(0.0f, RangedMultiplier);
+	}
+	float GetEffectiveMeleeDamage() const { return AttackDamage * EncounterMeleeDamageMultiplier; }
+	float GetEffectiveRangedDamage() const { return RangedAttackDamage * EncounterRangedDamageMultiplier; }
+
 	// Свои числа боя для особого врага (наёмник главы 2, 25.10.2026): урон вблизи, урон выстрела
 	// и шанс попадания. Остальное поведение — как у обычного бандита.
 	void ApplyCombatOverride(float InMeleeDamage, float InRangedDamage, float InRangedHitChance)
@@ -337,6 +347,9 @@ protected:
 	bool IsSelfOnPlayerScreen() const;
 
 private:
+	float EncounterMeleeDamageMultiplier = 1.0f;
+	float EncounterRangedDamageMultiplier = 1.0f;
+
 	// Время последней ближней атаки (по GetWorld()->GetTimeSeconds()).
 	float LastAttackTime = -1000.0f;
 

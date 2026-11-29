@@ -69,6 +69,10 @@ class CONTRARYSURVIVOR_API AContrarySurvivorPlayerController : public APlayerCon
 public:
 	AContrarySurvivorPlayerController();
 
+	// Тот же путь для клавиш и джойстика: сохраняет малое аналоговое отклонение,
+	// ограничивает диагональ единицей, не хранит прошлый ввод.
+	static FVector BuildMovementInput(const FVector2D& Input, float BasisYaw);
+
 	// Текущая захваченная цель (для HUD/индикатора). Публичный — читается из HUD.
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	AActor* GetCurrentTarget() const { return CurrentTarget; }
@@ -580,7 +584,7 @@ protected:
 
 	// Мёртвая зона стика (доля радиуса): отклонение меньше — движения нет.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Touch Controls", meta = (DisplayPriority = 5, ClampMin = "0.0", ClampMax = "0.9"))
-	float TouchStickDeadZone = 0.15f;
+	float TouchStickDeadZone = 0.08f;
 
 	// Прозрачность слоя в покое (0 — невидим, 1 — непрозрачен).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Touch Controls", meta = (DisplayPriority = 6, ClampMin = "0.0", ClampMax = "1.0"))

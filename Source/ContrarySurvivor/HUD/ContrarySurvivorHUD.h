@@ -1147,6 +1147,7 @@ private:
 	// Инвалидация: смена тега/фазы (цель <-> квестодатель) или гибель актора; неудачный поиск
 	// повторяется не чаще чем раз в полсекунды (QuestMarkerNextSearchTime).
 	TWeakObjectPtr<AActor> QuestMarkerTargetCache;
+	bool bQuestMarkerCachedMeetMercenary = false;
 	FName QuestMarkerCachedQuestId = NAME_None; // отслеживаемое задание сменилось — цель ищем заново
 	FName QuestMarkerCachedTag = NAME_None;
 	uint8 QuestMarkerCachedPrepStep = 0; // подготовительный шаг, для которого искали цель
@@ -1370,6 +1371,11 @@ private:
 	UPROPERTY()
 	TObjectPtr<UPlayerStatsWidget> PlayerStatsWidgetInstance;
 
+	TWeakObjectPtr<UStatsComponent> CanvasSurvivalFlashStats;
+	uint32 CanvasHungerDamageCount = 0;
+	uint32 CanvasThirstDamageCount = 0;
+	double CanvasHungerFlashUntil = 0.0;
+	double CanvasThirstFlashUntil = 0.0;
 
 	UPROPERTY()
 	TObjectPtr<UQuestTrackerWidget> QuestTrackerWidgetInstance;

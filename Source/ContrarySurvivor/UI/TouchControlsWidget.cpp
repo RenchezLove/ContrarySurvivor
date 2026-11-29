@@ -128,7 +128,7 @@ void UTouchControlsWidget::InitTouch(AContrarySurvivorPlayerController* InContro
 				ThumbSlot->SetSize(FVector2D(Config.StickThumbRadius * 2.0f, Config.StickThumbRadius * 2.0f));
 			}
 			StickThumb->SetBrush(MakeCircleBrush(Config.StickThumbColor));
-			StickThumb->SetRenderOpacity(Config.IdleOpacity);
+			SetStickThumbOpacity(Config.IdleOpacity);
 		}
 		BuildButtons();
 	}
@@ -182,7 +182,7 @@ void UTouchControlsWidget::ApplyPlayerSettings()
 		}
 	};
 	ApplyIdle(StickBase);
-	ApplyIdle(StickThumb);
+	SetStickThumbOpacity(Config.IdleOpacity);
 	ApplyIdle(FireButton);
 	ApplyIdle(ReloadButton);
 	ApplyIdle(InteractButton);
@@ -256,7 +256,7 @@ void UTouchControlsWidget::NativeOnInitialized()
 	}
 
 	StickBase->SetRenderOpacity(Config.IdleOpacity);
-	StickThumb->SetRenderOpacity(Config.IdleOpacity);
+	SetStickThumbOpacity(Config.IdleOpacity);
 
 	// Число кадров рядом с ПАУЗА (Блок E): создаём кубик в кодовом дереве (позиция/стиль из полей).
 	CreateFpsTextInCanvas(RootCanvas);
@@ -673,6 +673,15 @@ void UTouchControlsWidget::CreateFrameTimeTextInCanvas(UCanvasPanel* Canvas)
 	}
 }
 
+void UTouchControlsWidget::SetStickThumbOpacity(float NormalOpacity)
+{
+	StickThumbNormalOpacity = NormalOpacity;
+	if (StickThumb)
+	{
+		StickThumb->SetRenderOpacity(NormalOpacity * (bLocatorMode ? 0.3f : 1.0f));
+	}
+}
+
 void UTouchControlsWidget::SetLocatorMode(bool bOn, float Scale)
 {
 	const float NewScale = bOn ? FMath::Clamp(Scale, 1.0f, 2.0f) : 1.0f;
@@ -681,8 +690,13 @@ void UTouchControlsWidget::SetLocatorMode(bool bOn, float Scale)
 		return;
 	}
 	const bool bWasOn = bLocatorMode;
+	if (bOn && !bWasOn && StickThumb)
+	{
+		StickThumbNormalOpacity = StickThumb->GetRenderOpacity();
+	}
 	bLocatorMode = bOn;
 	LocatorScale = NewScale;
+	SetStickThumbOpacity(StickThumbNormalOpacity);
 
 	// Стик и «шляпка» крупнее (масштаб отрисовки: место в раскладке не меняется, нажатия
 	// ловятся по увеличенному кругу — движок проверяет попадание по отрисованной геометрии).
@@ -1533,7 +1547,7 @@ void UTouchControlsWidget::ResetStick()
 			{
 				ThumbSlot->SetPosition(FVector2D(Config.StickMargin.X, -Config.StickMargin.Y));
 			}
-			StickThumb->SetRenderOpacity(Config.IdleOpacity);
+			SetStickThumbOpacity(Config.IdleOpacity);
 		}
 	}
 	if (StickBase && !bDesignerTree)
@@ -1559,7 +1573,7 @@ FReply UTouchControlsWidget::HandlePointerDown(const FGeometry& Geo, const FPoin
 	{
 		// Кодовый стиль: активная прозрачность под пальцем. WBP-кубики не трогаем.
 		if (StickBase)  { StickBase->SetRenderOpacity(bLocatorMode ? 0.0f : Config.ActiveOpacity); }
-		if (StickThumb) { StickThumb->SetRenderOpacity(Config.ActiveOpacity); }
+		SetStickThumbOpacity(Config.ActiveOpacity);
 	}
 	// Захват указателя: движения приходят и за пределами подложки, пока палец/кнопка не отпущены.
 	return FReply::Handled().CaptureMouse(TakeWidget());

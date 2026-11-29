@@ -30,7 +30,7 @@ struct FTouchControlsConfig
 	float StickRadius = 110.0f;       // радиус подложки стика, px
 	float StickThumbRadius = 45.0f;   // радиус «шляпки», px
 	FVector2D StickMargin = FVector2D(160.0f, 160.0f); // отступ центра стика от левого-нижнего угла
-	float StickDeadZone = 0.15f;      // мёртвая зона (доля радиуса), внутри неё ввод = 0
+	float StickDeadZone = 0.08f;      // мёртвая зона (доля радиуса), внутри неё ввод = 0
 	float IdleOpacity = 0.5f;         // прозрачность слоя в покое
 	float ActiveOpacity = 0.85f;      // прозрачность активного элемента (стик/кнопка под пальцем)
 
@@ -549,6 +549,7 @@ private:
 
 	// Возвращает «шляпку» в центр, вектор в ноль.
 	void ResetStick();
+	void SetStickThumbOpacity(float NormalOpacity);
 
 	// Строит кнопки по конфигу — только для кодового дерева (зовётся из InitTouch).
 	void BuildButtons();
@@ -596,6 +597,7 @@ private:
 	// Глава 2: стик-локатор и стекло маски (см. SetLocatorMode / SetUnderMaskGlass).
 	bool bLocatorMode = false;
 	float LocatorScale = 1.0f;
+	float StickThumbNormalOpacity = 1.0f;
 	bool bUnderMaskGlass = false;
 	TArray<ESlateVisibility> CompassVisibilityBeforeLocator;
 

@@ -283,11 +283,8 @@ public:
 			Place.Kind = Kind;
 		};
 		AddPlace(NSLOCTEXT("Pda", "PlaceVillage", "Деревня"), -3950.0, -4650.0, EPdaMapPlaceKind::Friendly);
-		AddPlace(NSLOCTEXT("Pda", "PlaceBanditCamp", "Лагерь бандитов"), 6940.0, 9070.0, EPdaMapPlaceKind::Enemy);
-		AddPlace(NSLOCTEXT("Pda", "PlaceWolfDenEast", "Логово волков"), 13943.0, -5998.0, EPdaMapPlaceKind::Enemy);
-		AddPlace(NSLOCTEXT("Pda", "PlaceWolfDenSouth", "Логово волков"), -6080.0, -13940.0, EPdaMapPlaceKind::Enemy);
 		AddPlace(NSLOCTEXT("Pda", "PlaceScientistBase", "База учёных"), 8700.0, -16000.0, EPdaMapPlaceKind::Friendly);
-		AddPlace(NSLOCTEXT("Pda", "PlaceAbandonedCamp", "Брошенный лагерь"), 650.0, 1400.0, EPdaMapPlaceKind::Neutral);
+		AddPlace(NSLOCTEXT("Pda", "PlaceAbandonedCamp", "Брошенный лагерь"), 960.0, -350.0, EPdaMapPlaceKind::Neutral);
 	}
 
 	FLinearColor GetQuestKindColor(EQuestKind Kind) const

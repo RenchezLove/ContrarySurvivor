@@ -1722,7 +1722,7 @@ void AContrarySurvivorPlayerController::OpenSupportScreen(const FString& Source)
 	// Готовность ролика перечитываем при КАЖДОМ открытии: между показами окна ролик мог и
 	// загрузиться, и разгрузиться. Порог по времени тут не спрашиваем намеренно.
 	const IAdService* Ads = AdService::Get(this);
-	const bool bAdReady = Ads && Ads->IsRewardedReady();
+	const bool bAdReady = Ads && Ads->IsRewardedReadyFor(AdPlacements::SupportAuthor);
 	SupportScreenWidget->SetAdAvailable(bAdReady);
 	SupportScreenWidget->SetAdInProgress(false);
 
@@ -1803,7 +1803,7 @@ void AContrarySurvivorPlayerController::CloseSupportScreen()
 void AContrarySurvivorPlayerController::HandleSupportWatchAd()
 {
 	IAdService* Ads = AdService::Get(this);
-	if (!Ads || !Ads->IsRewardedReady())
+	if (!Ads || !Ads->IsRewardedReadyFor(AdPlacements::SupportAuthor))
 	{
 		// Ролик разгрузился между показом кнопки и нажатием — честно убираем кнопку.
 		if (SupportScreenWidget)
@@ -1840,7 +1840,7 @@ void AContrarySurvivorPlayerController::HandleSupportAdSuccess()
 		SupportScreenWidget->ShowThanks();
 		// Ролик мог разгрузиться после показа — освежаем видимость кнопки честно.
 		const IAdService* Ads = AdService::Get(this);
-		SupportScreenWidget->SetAdAvailable(Ads && Ads->IsRewardedReady());
+		SupportScreenWidget->SetAdAvailable(Ads && Ads->IsRewardedReadyFor(AdPlacements::SupportAuthor));
 	}
 
 	if (UAnalyticsSubsystem* Analytics = UAnalyticsSubsystem::Get(this))
@@ -1860,7 +1860,7 @@ void AContrarySurvivorPlayerController::HandleSupportAdFail()
 		SupportScreenWidget->SetAdInProgress(false);
 		SupportScreenWidget->ShowThanks();
 		const IAdService* Ads = AdService::Get(this);
-		SupportScreenWidget->SetAdAvailable(Ads && Ads->IsRewardedReady());
+		SupportScreenWidget->SetAdAvailable(Ads && Ads->IsRewardedReadyFor(AdPlacements::SupportAuthor));
 	}
 
 	// Датчик «отказ от ролика» (сводное ТЗ издателя 13.08, задача 3). Сюда приходит ТОЛЬКО
@@ -4258,6 +4258,22 @@ void AContrarySurvivorPlayerController::OnMeleeAttack()
 	}
 }
 
+FVector AContrarySurvivorPlayerController::BuildMovementInput(const FVector2D& Input, float BasisYaw)
+{
+	FVector2D ClampedInput = Input;
+	if (ClampedInput.SizeSquared() > 1.0) { ClampedInput.Normalize(); }
+	const FRotator BasisRot(0.0f, BasisYaw, 0.0f);
+	FVector Forward = BasisRot.Vector();
+	FVector Right = BasisRot.RotateVector(FVector::RightVector);
+	Forward.Z = 0.0f;
+	Right.Z = 0.0f;
+	Forward = Forward.GetSafeNormal();
+	Right = Right.GetSafeNormal();
+	if (Forward.IsNearlyZero()) { Forward = FVector::ForwardVector; }
+	if (Right.IsNearlyZero()) { Right = FVector::RightVector; }
+	return Forward * ClampedInput.Y + Right * ClampedInput.X;
+}
+
 void AContrarySurvivorPlayerController::Move(const FInputActionValue& Value)
 {
 	// Пока открыт инвентарь/магазин/диалог/обыск трупа/экран смерти/меню паузы/стартовый экран
@@ -4281,17 +4297,7 @@ void AContrarySurvivorPlayerController::Move(const FInputActionValue& Value)
 	// ПОСТОЯННОГО горизонтального yaw (MovementBasisYaw, дефолт 90 = совпадает с CameraBoomRotation.Yaw,
 	// экранное «вверх» сохраняется), forward/right строго в плоскости Z=0, нормализованы — ненулевой
 	// горизонтальный вектор гарантирован независимо от pitch/состояния камеры.
-	const FRotator BasisRot(0.0f, MovementBasisYaw, 0.0f);
-	FVector Forward = BasisRot.Vector();                             // forward (ось X yaw-базиса)
-	FVector Right   = BasisRot.RotateVector(FVector::RightVector);   // right (ось Y yaw-базиса)
-	Forward.Z = 0.0f;
-	Right.Z   = 0.0f;
-	Forward = Forward.GetSafeNormal();
-	Right   = Right.GetSafeNormal();
-	if (Forward.IsNearlyZero()) { Forward = FVector::ForwardVector; } // фолбэк (теоретически не нужен)
-	if (Right.IsNearlyZero())   { Right   = FVector::RightVector; }
-
-	const FVector MoveDir = (Forward * MovementVector.Y) + (Right * MovementVector.X);
+	const FVector MoveDir = BuildMovementInput(MovementVector, MovementBasisYaw);
 
 	// === BugReport12 Этап1 (ДОБИВ): ввод движения ИГНОРИРУЕТСЯ ============================
 	// PIE-лог показал: MoveDir валиден (0,1,0), mode=Walking, onGround=1, maxWS=600 — но vel2D=0.

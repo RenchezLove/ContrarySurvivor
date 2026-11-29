@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 
 class AActor;
+class APlayerCharacter;
 class UWorld;
 struct FQuest;
 enum class EQuestKind : uint8;
@@ -25,7 +26,9 @@ namespace QuestTargets
 
 	// Актор, к которому сейчас ведёт задание. null — цель не размещена на уровне, у задания
 	// нет метки цели либо задание не идёт. Перебирает акторы мира — не звать каждый кадр.
-	CONTRARYSURVIVOR_API AActor* FindTargetActor(UWorld* World, const FQuest& Quest);
+	CONTRARYSURVIVOR_API AActor* FindTargetActor(UWorld* World, const FQuest& Quest, bool bMeetMercenary = false);
+	CONTRARYSURVIVOR_API bool NeedsMercenaryEncounter(const FQuest& Quest, const APlayerCharacter* Player);
+	CONTRARYSURVIVOR_API FText MercenaryObjective();
 
 	// Какое задание показывает метку в мире (Ринат 11.10.2026: «у игрока на экране 2 маркера.
 	// Один - маркер основного квеста (оранжевый/желтый как сейчас), второй - маркер

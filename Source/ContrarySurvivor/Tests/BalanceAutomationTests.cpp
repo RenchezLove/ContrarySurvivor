@@ -38,10 +38,8 @@ bool FBalanceWolfCatchesSprinterTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Волк на погоне быстрее спринта игрока (от волка не убежать)"),
 		Wolf->GetChaseSpeed() > Player->GetSprintSpeed());
 
-	// «Чуть» быстрее, а не вдвое: перевес не больше 10% — иначе погоня превращается в мгновенную
-	// смерть без шанса дотянуть до края «поводка».
-	TestTrue(TEXT("Перевес волка над спринтом — в пределах 10%"),
-		Wolf->GetChaseSpeed() <= Player->GetSprintSpeed() * 1.1f);
+	TestEqual(TEXT("Спринт игрока на 25% медленнее прежнего"),
+		Player->GetSprintSpeed(), Player->GetWalkSpeed() * 1.7f * 0.75f);
 	return true;
 }
 

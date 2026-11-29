@@ -141,7 +141,7 @@ bool FAdr063SurvivalBalanceTest::RunTest(const FString& Parameters)
 	}
 	if (TestTrue(TEXT("Поле критического порога существует"), ReadFloat(TEXT("CriticalThreshold"), Value)))
 	{
-		TestEqual(TEXT("Критический порог 20 не тронут"), Value, 20.0f);
+		TestEqual(TEXT("Порог для остальных персонажей"), Value, 20.0f);
 	}
 	if (TestTrue(TEXT("Поле порога приглушения существует"), ReadFloat(TEXT("StarvationGraceMinutes"), Value)))
 	{
@@ -200,6 +200,17 @@ bool FAdr063StarvationGraceTest::RunTest(const FString& Parameters)
 				Player->HasTurnedInFirstQuest());
 			TestFalse(TEXT("После сдачи первого квеста приглушение снято"),
 				Stats->IsStarvationDamageSuppressed());
+
+			const float CriticalLevel = Stats->GetSurvivalMax() * 0.03f;
+			const float BelowCriticalLevel = Stats->GetSurvivalMax() * 0.029f;
+			Stats->SetHunger(CriticalLevel);
+			Stats->SetThirst(BelowCriticalLevel);
+			TestFalse(TEXT("Голод при 3% без урона"), Stats->IsHungerCritical());
+			TestTrue(TEXT("Жажда ниже 3% в критической зоне"), Stats->IsThirstCritical());
+			Stats->SetHunger(BelowCriticalLevel);
+			Stats->SetThirst(CriticalLevel);
+			TestTrue(TEXT("Голод ниже 3% в критической зоне"), Stats->IsHungerCritical());
+			TestFalse(TEXT("Жажда при 3% без урона"), Stats->IsThirstCritical());
 		}
 		else
 		{

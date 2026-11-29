@@ -466,8 +466,19 @@ void UCorpseLootWidget::RefreshList()
 			? WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass()) : nullptr)
 		{
 			Empty->SetText(EmptyLabel);
-			Empty->SetFont(FCoreStyle::GetDefaultFontStyle("Italic", 14));
-			Empty->SetColorAndOpacity(FSlateColor(FLinearColor(0.7f, 0.7f, 0.7f, 1.0f)));
+			if (!bCodeTreeBuilt && SearchObjectsListText)
+			{
+				// Match the designer's secondary text while keeping the empty label's size.
+				FSlateFontInfo EmptyFont = SearchObjectsListText->GetFont();
+				EmptyFont.Size = 14.0f;
+				Empty->SetFont(EmptyFont);
+				Empty->SetColorAndOpacity(SearchObjectsListText->GetColorAndOpacity());
+			}
+			else
+			{
+				Empty->SetFont(FCoreStyle::GetDefaultFontStyle("Italic", 14));
+				Empty->SetColorAndOpacity(FSlateColor(FLinearColor(0.7f, 0.7f, 0.7f, 1.0f)));
+			}
 			Empty->SetJustification(ETextJustify::Center);
 			LootList->AddChild(Empty);
 		}

@@ -137,7 +137,14 @@ void AWolfCharacter::BeginPlay()
 float AWolfCharacter::GetChaseSpeedForFirstFight(bool bFirstQuestTurnedIn) const
 {
 	const bool bSlowed = !FirstFightQuestId.IsNone() && !bFirstQuestTurnedIn;
-	return GetChaseSpeed() * (bSlowed ? FMath::Clamp(FirstFightSpeedMultiplier, 0.1f, 1.0f) : 1.0f);
+	return GetChaseSpeed() * (bSlowed ? FMath::Clamp(FirstFightSpeedMultiplier, 0.1f, 1.0f) : 1.0f)
+		* EncounterSpeedMultiplier;
+}
+
+void AWolfCharacter::SetEncounterSpeedMultiplier(float Multiplier)
+{
+	EncounterSpeedMultiplier = FMath::Clamp(Multiplier, 0.1f, 1.0f);
+	RefreshFirstFightSpeed();
 }
 
 void AWolfCharacter::ApplyFirstFightSpeed(const UQuestComponent* PlayerQuests)

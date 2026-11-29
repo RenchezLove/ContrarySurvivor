@@ -48,6 +48,20 @@ class CONTRARYSURVIVOR_API APlayerCharacter : public AMasterHumanoidCharacter
 public:
     APlayerCharacter();
 
+    // Отзывчивость игрока (03.11.2026). Скорость ходьбы/спринта и враги не меняются.
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Response", meta = (ClampMin = "1.0", DisplayName = "Ускорение игрока (см/с²)"))
+    float MovementResponseAcceleration = 8192.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Response", meta = (ClampMin = "1.0", DisplayName = "Торможение игрока (см/с²)"))
+    float MovementResponseBraking = 8192.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Response", meta = (ClampMin = "1.0", DisplayName = "Скорость поворота игрока (град/с)"))
+    float MovementResponseTurnRate = 1080.0f;
+
+    // Поверх унаследованных настроек CMC после загрузки BP. Не меняет режим доворота
+    // при стрельбе: bOrientRotationToMovement и боевое прицеливание остаются прежними.
+    void ApplyMovementResponseSettings();
+
 
 protected:
 

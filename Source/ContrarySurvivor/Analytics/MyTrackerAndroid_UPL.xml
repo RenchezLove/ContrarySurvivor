@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<buildGradleAdditions>
+		<insert>
+dependencies {
+    implementation 'com.my.tracker:mytracker-sdk:3.5.0'
+}
+		</insert>
+	</buildGradleAdditions>
+	<gameActivityClassAdditions>
+		<insert><![CDATA[
+    private static boolean contraryMyTrackerStarted;
+
+    public synchronized void startContraryMyTracker(String sdkKey) {
+        if (contraryMyTrackerStarted) {
+            return;
+        }
+        com.my.tracker.MyTracker.getTrackerConfig()
+            .setTrackingLocationEnabled(false)
+            .setAutotrackingPurchaseEnabled(false)
+            .setBufferingPeriod(30);
+        com.my.tracker.MyTracker.initTracker(sdkKey, getApplication());
+        com.my.tracker.MyTracker.trackLaunchManually(this);
+        contraryMyTrackerStarted = true;
+    }
+
+    public void trackContraryMyTrackerEvent(String name, float value, boolean hasValue) {
+        if (hasValue) {
+            com.my.tracker.MyTracker.trackEvent(name,
+                java.util.Collections.singletonMap("value", Float.toString(value)));
+        } else {
+            com.my.tracker.MyTracker.trackEvent(name);
+        }
+    }
+		]]></insert>
+	</gameActivityClassAdditions>
+	<proguardAdditions>
+		<insert>
+-keepclassmembers class com.epicgames.unreal.GameActivity {
+    public void startContraryMyTracker(java.lang.String);
+    public void trackContraryMyTrackerEvent(java.lang.String, float, boolean);
+}
+		</insert>
+	</proguardAdditions>
+</root>

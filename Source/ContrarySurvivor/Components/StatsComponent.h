@@ -128,7 +128,8 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stats|Survival|Tuning", meta = (ClampMin = "1.0"))
 	float SprintDrainMultiplier = 1.8f;
 
-	// Критический порог: при значении <= этого начинает падать HP (GDD §7.3: <= 20).
+	// Критический порог для остальных персонажей с включённым выживанием.
+	// У игрока урон начинается строго ниже 3% от максимума шкалы.
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stats|Survival|Tuning")
 	float CriticalThreshold = 20.0f;
 
@@ -316,12 +317,16 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Stats|Survival")
 	bool IsStarvationDamageSuppressed() const;
 
-	// Голод/жажда в критической зоне (<= порога) — для HUD-индикаторов и логики.
+	// Голод/жажда в критической зоне — для HUD-индикаторов и логики.
 	UFUNCTION(BlueprintPure, Category = "Stats|Survival")
-	bool IsHungerCritical() const { return Hunger <= CriticalThreshold; }
+	bool IsHungerCritical() const { return IsSurvivalLevelCritical(Hunger); }
 
 	UFUNCTION(BlueprintPure, Category = "Stats|Survival")
-	bool IsThirstCritical() const { return Thirst <= CriticalThreshold; }
+	bool IsThirstCritical() const { return IsSurvivalLevelCritical(Thirst); }
+
+	// Число тиков каждого источника, действительно снявших здоровье. Для вспышек HUD.
+	uint32 GetHungerDamageCount() const { return HungerDamageCount; }
+	uint32 GetThirstDamageCount() const { return ThirstDamageCount; }
 
 	// --- Выживание: восстановление (задел под предметы, GDD §7.3) ---
 
@@ -380,6 +385,10 @@ public:
 	void RemoveModifiersBySource(FName SourceTag);
 
 private:
+	uint32 HungerDamageCount = 0;
+	uint32 ThirstDamageCount = 0;
+	bool IsSurvivalLevelCritical(float Level) const;
+
 	// --- Таймеры деградации (запускаются в BeginPlay, если bEnableSurvivalDegradation) ---
 	FTimerHandle ThirstDrainTimer;
 	FTimerHandle HungerDrainTimer;

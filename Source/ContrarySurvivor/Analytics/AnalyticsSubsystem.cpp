@@ -12,16 +12,61 @@
 #include "GameAnalytics.h" // официальный плагин GameAnalytics (Plugins/GameAnalytics, ADR-038)
 #endif
 
+#if defined(CONTRARY_MYTRACKER_SDK_KEY)
+#include "Android/AndroidJavaEnv.h"
+
+namespace
+{
+jmethodID FindActivityMethod(JNIEnv* Env, jobject Activity, const char* Name, const char* Signature)
+{
+	if (!Env || !Activity)
+	{
+		return nullptr;
+	}
+	FScopedJavaObject<jclass> ActivityClass(Env, Env->GetObjectClass(Activity));
+	const jmethodID Method = Env->GetMethodID(*ActivityClass, Name, Signature);
+	AndroidJavaEnv::CheckJavaException();
+	return Method;
+}
+
+bool StartMyTracker()
+{
+	JNIEnv* Env = AndroidJavaEnv::GetJavaEnv();
+	jobject Activity = AndroidJavaEnv::GetGameActivityThis();
+	const jmethodID Method = FindActivityMethod(Env, Activity, "startContraryMyTracker", "(Ljava/lang/String;)V");
+	if (!Method)
+	{
+		return false;
+	}
+	auto Key = FJavaHelper::ToJavaString(Env, TEXT(CONTRARY_MYTRACKER_SDK_KEY));
+	Env->CallVoidMethod(Activity, Method, *Key);
+	return !AndroidJavaEnv::CheckJavaException();
+}
+
+void TrackMyTrackerEvent(const FString& EventId, float Value, bool bWithValue)
+{
+	JNIEnv* Env = AndroidJavaEnv::GetJavaEnv();
+	jobject Activity = AndroidJavaEnv::GetGameActivityThis();
+	static const jmethodID Method = FindActivityMethod(Env, Activity, "trackContraryMyTrackerEvent", "(Ljava/lang/String;FZ)V");
+	if (Env && Activity && Method)
+	{
+		auto Name = FJavaHelper::ToJavaString(Env, EventId);
+		Env->CallVoidMethod(Activity, Method, *Name, static_cast<jfloat>(Value), static_cast<jboolean>(bWithValue));
+		AndroidJavaEnv::CheckJavaException();
+	}
+}
+}
+#endif
+
 void UAnalyticsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 
 #if WITH_GAMEANALYTICS
-	if (!ResolveKeys())
-	{
-		return; // без ключей отправлять некуда, причина уже написана в журнал
-	}
+	ResolveKeys();
+#endif
 
+#if WITH_GAMEANALYTICS || defined(CONTRARY_MYTRACKER_SDK_KEY)
 	// Б6: до ответа игрока на экране согласия SDK не поднимаем и НИЧЕГО не отправляем —
 	// согласие за игрока не ставится (условие издателя по РИ-30). Ответ придёт от
 	// UDataConsentSubsystem вызовом SetDataConsent.
@@ -36,7 +81,7 @@ void UAnalyticsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 			Consent == EDataConsentState::Declined ? TEXT("отказ") : TEXT("ещё не спрашивали"));
 	}
 #else
-	UE_LOG(LogTemp, Display, TEXT("Analytics: built without GameAnalytics plugin - disabled"));
+	UE_LOG(LogTemp, Display, TEXT("Analytics: built without an analytics provider"));
 #endif
 }
 
@@ -69,6 +114,8 @@ bool UAnalyticsSubsystem::ResolveKeys()
 		UE_LOG(LogTemp, Warning,
 			TEXT("Analytics: КЛЮЧИ НЕ НАЙДЕНЫ - в сборку не вшиты (CONTRARY_GA_KEYS_COMPILED_IN=%d) и файлов GameKey.txt/SecretKey.txt нет в '%s'. Аналитика выключена, события не отправляются."),
 			static_cast<int32>(CONTRARY_GA_KEYS_COMPILED_IN), *KeysFolder);
+		ResolvedGameKey.Reset();
+		ResolvedSecretKey.Reset();
 		return false;
 	}
 
@@ -80,16 +127,20 @@ bool UAnalyticsSubsystem::ResolveKeys()
 
 void UAnalyticsSubsystem::StartSdkAndEnable()
 {
-#if WITH_GAMEANALYTICS
-	if (ResolvedGameKey.IsEmpty() || ResolvedSecretKey.IsEmpty())
+#if defined(CONTRARY_MYTRACKER_SDK_KEY)
+	if (!bMyTrackerEnabled)
 	{
-		return;
+		bMyTrackerEnabled = StartMyTracker();
+		UE_LOG(LogTemp, Display, TEXT("Analytics: MyTracker initialized=%d"), bMyTrackerEnabled);
 	}
+#endif
 
+#if WITH_GAMEANALYTICS
 	// GA-синглтон живёт на процесс: повторный Initialize (второй PIE-запуск в той же сессии
 	// редактора) SDK не нужен — просто включаем отправку у уже настроенного инстанса.
 	static bool bSDKInitializedThisProcess = false;
-	if (UGameAnalytics* GA = UGameAnalytics::GetInstance())
+	UGameAnalytics* GA = ResolvedGameKey.IsEmpty() ? nullptr : UGameAnalytics::GetInstance();
+	if (GA)
 	{
 		if (!bSDKInitializedThisProcess)
 		{
@@ -98,13 +149,15 @@ void UAnalyticsSubsystem::StartSdkAndEnable()
 			GA->Initialize(ResolvedGameKey, ResolvedSecretKey); // старт сессии SDK делает сам
 			bSDKInitializedThisProcess = true;
 		}
-		bEnabled = true;
-
-		// Б4: самый первый запуск игры на устройстве — ровно один раз за установку. Если
-		// согласие дано не сразу, событие уходит именно сейчас, а не теряется.
-		RecordFirstLaunchIfNeeded();
+		bGameAnalyticsEnabled = true;
 	}
 #endif
+
+	bEnabled = bGameAnalyticsEnabled || bMyTrackerEnabled;
+	if (bEnabled)
+	{
+		RecordFirstLaunchIfNeeded();
+	}
 }
 
 EDataConsentState UAnalyticsSubsystem::GetStoredConsentState()
@@ -460,8 +513,15 @@ void UAnalyticsSubsystem::SendDesignEvent(const FString& EventId, float Value, b
 	{
 		return; // тихо: без ключей/плагина события не отправляются и не спамят лог
 	}
+#if defined(CONTRARY_MYTRACKER_SDK_KEY)
+	if (bMyTrackerEnabled)
+	{
+		TrackMyTrackerEvent(EventId, Value, bWithValue);
+	}
+#endif
 #if WITH_GAMEANALYTICS
-	if (UGameAnalytics* GA = UGameAnalytics::GetInstance())
+	UGameAnalytics* GA = bGameAnalyticsEnabled ? UGameAnalytics::GetInstance() : nullptr;
+	if (GA)
 	{
 		if (bWithValue)
 		{

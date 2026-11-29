@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySurvivorHUD.h"
+#include "ContrarySurvivor/UI/DialoguePresentation.h"
 #include "ContrarySurvivor/UI/GameScreenLayer.h" // окна — в область игры (сжимается под баннер)
 #include "Engine/Canvas.h"
 #include "CanvasItem.h"    // FCanvasTextItem (текст с тенью/обводкой, #18)
@@ -1836,7 +1837,7 @@ void AContrarySurvivorHUD::DrawDialog(APlayerCharacter* Player)
 	const float TextToButtonsGap = 12.0f;
 
 	TArray<FString> ReplicaLines;
-	const float ReplicaLineStep = WrapTextIntoLines(NPCText, Font, PanelW - Pad * 2.0f,
+	const float ReplicaLineStep = WrapTextIntoLines(ContraryDialogue::WithShortDashes(MoveTemp(NPCText)), Font, PanelW - Pad * 2.0f,
 		/*ScaleXY=*/1.0f, ReplicaLines);
 
 	const float PanelHNeeded = TextTop + ReplicaLines.Num() * ReplicaLineStep
@@ -1873,7 +1874,7 @@ void AContrarySurvivorHUD::DrawDialog(APlayerCharacter* Player)
 
 	auto AddButton = [&](float X, float W, const FString& Label, EDialogAction Action, const FLinearColor& Color)
 	{
-		DrawInvBox(X, BtnY, W, BtnH, Color, Mouse, Label, Font);
+		DrawInvBox(X, BtnY, W, BtnH, Color, Mouse, ContraryDialogue::WithShortDashes(Label), Font);
 		FDialogHitRegion R;
 		R.Min = FVector2D(X, BtnY);
 		R.Max = FVector2D(X + W, BtnY + BtnH);
@@ -2479,6 +2480,29 @@ void AContrarySurvivorHUD::DrawPlayerStats(APlayerCharacter* Player)
 	const float BarX = PlayerHudMarginX;
 	float CurY = PlayerHudMarginY;
 	const float SurvivalMax = FMath::Max(Stats->GetSurvivalMax(), 1.0f);
+	const double Now = GetWorld()->GetTimeSeconds();
+	const uint32 HungerDamageCount = Stats->GetHungerDamageCount();
+	const uint32 ThirstDamageCount = Stats->GetThirstDamageCount();
+	const UPlayerStatsWidget* FlashSettings = GetDefault<UPlayerStatsWidget>();
+	if (CanvasSurvivalFlashStats.Get() != Stats)
+	{
+		CanvasSurvivalFlashStats = Stats;
+		CanvasHungerFlashUntil = Now;
+		CanvasThirstFlashUntil = Now;
+	}
+	else
+	{
+		if (HungerDamageCount != CanvasHungerDamageCount)
+		{
+			CanvasHungerFlashUntil = Now + FlashSettings->HealthDamageFlashDuration;
+		}
+		if (ThirstDamageCount != CanvasThirstDamageCount)
+		{
+			CanvasThirstFlashUntil = Now + FlashSettings->HealthDamageFlashDuration;
+		}
+	}
+	CanvasHungerDamageCount = HungerDamageCount;
+	CanvasThirstDamageCount = ThirstDamageCount;
 
 	// --- HP-бар (слева вверху, GDD §7.7; #18: крупнее + текст с обводкой) ---
 	DrawRect(BackgroundColor, BarX, CurY, PlayerHealthBarWidth, PlayerHealthBarHeight);
@@ -2496,7 +2520,8 @@ void AContrarySurvivorHUD::DrawPlayerStats(APlayerCharacter* Player)
 	const float SurvBarH = PlayerSurvivalBarHeight;
 
 	// --- Голод (всегда) ---
-	DrawRect(BackgroundColor, BarX, CurY, PlayerHealthBarWidth, SurvBarH);
+	DrawRect(Now < CanvasHungerFlashUntil ? FlashSettings->HealthDamageFlashColor : BackgroundColor,
+		BarX, CurY, PlayerHealthBarWidth, SurvBarH);
 	const float HungerFillW = PlayerHealthBarWidth * FMath::Clamp(Stats->GetHunger() / SurvivalMax, 0.0f, 1.0f);
 	if (HungerFillW > 0.0f)
 	{
@@ -2507,7 +2532,8 @@ void AContrarySurvivorHUD::DrawPlayerStats(APlayerCharacter* Player)
 	CurY += SurvBarH + 4.0f;
 
 	// --- Жажда (всегда) ---
-	DrawRect(BackgroundColor, BarX, CurY, PlayerHealthBarWidth, SurvBarH);
+	DrawRect(Now < CanvasThirstFlashUntil ? FlashSettings->HealthDamageFlashColor : BackgroundColor,
+		BarX, CurY, PlayerHealthBarWidth, SurvBarH);
 	const float ThirstFillW = PlayerHealthBarWidth * FMath::Clamp(Stats->GetThirst() / SurvivalMax, 0.0f, 1.0f);
 	if (ThirstFillW > 0.0f)
 	{
@@ -2733,7 +2759,8 @@ void AContrarySurvivorHUD::DrawQuestTargetMarker(APlayerCharacter* Player)
 
 	// Фикс меты (фидбек Рината 07-05): пока цели квеста НЕ выполнены — метка на цель (базу);
 	// квест ГОТОВ К СДАЧЕ (Completed: все убиты/собрано) — метка ведёт к квестодателю (старосте).
-	const bool bToGiver = (Tracked->State == EQuestState::Completed);
+	const bool bMeetMercenary = QuestTargets::NeedsMercenaryEncounter(*Tracked, Player);
+	const bool bToGiver = Tracked->State == EQuestState::Completed && !bMeetMercenary;
 
 	// Подготовительный шаг задания меняет цель (торговец вместо базы) — он тоже ключ кэша.
 	const uint8 PrepStepKey = UQuestComponent::IsPrepStepShown(*Tracked) ? static_cast<uint8>(Tracked->PrepStep) : 0;
@@ -2742,13 +2769,13 @@ void AContrarySurvivorHUD::DrawQuestTargetMarker(APlayerCharacter* Player)
 	AActor* Target = QuestMarkerTargetCache.Get();
 	if (!Target || QuestMarkerCachedQuestId != Tracked->QuestId
 		|| QuestMarkerCachedTag != Tracked->MapMarkerTag || bQuestMarkerCachedToGiver != bToGiver
-		|| QuestMarkerCachedPrepStep != PrepStepKey)
+		|| bQuestMarkerCachedMeetMercenary != bMeetMercenary || QuestMarkerCachedPrepStep != PrepStepKey)
 	{
 		const float Now = World->GetTimeSeconds();
 		const bool bSameSearch = (QuestMarkerCachedQuestId == Tracked->QuestId
 			&& QuestMarkerCachedTag == Tracked->MapMarkerTag
 			&& bQuestMarkerCachedToGiver == bToGiver
-			&& QuestMarkerCachedPrepStep == PrepStepKey);
+			&& bQuestMarkerCachedMeetMercenary == bMeetMercenary && QuestMarkerCachedPrepStep == PrepStepKey);
 		if (!Target && bSameSearch && Now < QuestMarkerNextSearchTime)
 		{
 			return; // недавно искали и не нашли (цель не размещена/тег не проставлен) — ждём
@@ -2756,7 +2783,8 @@ void AContrarySurvivorHUD::DrawQuestTargetMarker(APlayerCharacter* Player)
 
 		// Куда ведёт задание — общий источник с отметками карты КПК (QuestTargets, 10.10.2026):
 		// цель по метке, а готовое задание — к тому, кто его принимает.
-		Target = QuestTargets::FindTargetActor(World, *Tracked);
+		Target = QuestTargets::FindTargetActor(World, *Tracked, bMeetMercenary);
+		bQuestMarkerCachedMeetMercenary = bMeetMercenary;
 
 		QuestMarkerTargetCache = Target;
 		QuestMarkerCachedQuestId = Tracked->QuestId;
@@ -2775,7 +2803,8 @@ void AContrarySurvivorHUD::DrawQuestTargetMarker(APlayerCharacter* Player)
 	// подпись — «Сдать: <квест>»; на цели — обычный подъём и ТЕКУЩАЯ невыполненная цель.
 	// Правила подписи и подъёма — общие с синей меткой побочного задания (QuestTargets).
 	const float ZOff = QuestTargets::GetMarkerZOffset(*Tracked, Target, QuestTargetMarkerZOffset);
-	const FString Label = QuestTargets::BuildMarkerLabel(*Tracked, QuestTurnInMarkerPrefix);
+	const FString Label = bMeetMercenary ? QuestTargets::MercenaryObjective().ToString()
+		: QuestTargets::BuildMarkerLabel(*Tracked, QuestTurnInMarkerPrefix);
 
 	// Д3: своя картинка типа Quest (пуста — ромб). Цвет метки — по виду задания (10.10.2026):
 	// основное оранжевым, побочное синим (UContraryPdaSettings).

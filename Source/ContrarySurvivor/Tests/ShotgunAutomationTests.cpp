@@ -175,6 +175,7 @@ bool FShotgunPelletConeTest::RunTest(const FString& Parameters)
 
 	// Двустволка стреляет дробью, пистолет — нет (значения по умолчанию базы не тронуты).
 	TestTrue(TEXT("Двустволка стреляет дробью"), ShotgunCDO->IsPelletWeapon());
+	TestEqual(TEXT("Урон одной дробины увеличен с 8 до 10"), ShotgunCDO->GetDamage(), 10.0f);
 	TestTrue(TEXT("У двустволки больше одной дробины"), ShotgunCDO->GetPelletsPerShot() > 1);
 	TestTrue(TEXT("У двустволки ненулевой угол разброса"), ShotgunCDO->GetPelletSpreadAngle() > 0.0f);
 	TestEqual(TEXT("В стволах двустволки два патрона"), ShotgunCDO->GetMaxAmmoInClip(), 2);

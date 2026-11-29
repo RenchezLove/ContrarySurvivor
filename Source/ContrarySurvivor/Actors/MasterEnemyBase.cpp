@@ -23,12 +23,20 @@
 #include "ContrarySurvivor/Components/StatsComponent.h"     // прибавка здоровья от базы (§3)
 #include "ContrarySurvivor/Save/ContrarySaveGame.h"         // память базы в сейве (§1)
 #include "ContrarySurvivor/Characters/PlayerCharacter.h"    // имя боевого слота сейва (статики)
+#include "ContrarySurvivor/Characters/WolfCharacter.h"
+#include "ContrarySurvivor/Characters/EnemyCharacter.h"
 #include "ContrarySurvivor/UI/BaseEntryAnnounceWidget.h"    // надпись при входе (§5)
 #include "ContrarySurvivor/Components/CorpseLootComponent.h" // хранилище базы (Report1 п.11)
 #include "ContrarySurvivor/ContrarySurvivor.h"              // LogQA
 #include "Components/AudioComponent.h"                      // шум занятой базы (§5)
 #include "Sound/SoundBase.h"
 #include "Blueprint/UserWidget.h"                           // CreateWidget (надпись входа)
+
+bool AMasterEnemyBase::IsFirstStoryEncounter(FName BaseMarkerTag, int32 Tier, int32 ClearedTier)
+{
+	return Tier == 1 && ClearedTier == 0
+		&& (BaseMarkerTag == FName(TEXT("WolfDen")) || BaseMarkerTag == FName(TEXT("BanditBase")));
+}
 
 AMasterEnemyBase::AMasterEnemyBase()
 {
@@ -315,6 +323,24 @@ void AMasterEnemyBase::SpawnOneEnemy(const FTransform& SpawnTransform)
 		if (AEnemyAIController* AI = Cast<AEnemyAIController>(Enemy->GetController()))
 		{
 			AI->SetLeash(GetActorLocation(), LeashRadius);
+			if (IsFirstStoryEncounter(QuestMarkerTag, CurrentTier, LastClearedTier))
+			{
+				if (AWolfCharacter* Wolf = Cast<AWolfCharacter>(Enemy);
+					Wolf && QuestMarkerTag == FName(TEXT("WolfDen")))
+				{
+					const float PreviousSpeed = Wolf->GetChaseSpeedForFirstFight(false);
+					Wolf->SetEncounterSpeedMultiplier(0.65f);
+					AI->SetEncounterDamageMultipliers(0.8f, 1.0f);
+					UE_LOG(LogTemp, Log, TEXT("FirstEncounter: %s wolf speed %.2f -> %.2f, bite %.2f"),
+						*GetName(), PreviousSpeed, Wolf->GetChaseSpeedForFirstFight(false), AI->GetEffectiveMeleeDamage());
+				}
+				else if (Cast<AEnemyCharacter>(Enemy) && QuestMarkerTag == FName(TEXT("BanditBase")))
+				{
+					AI->SetEncounterDamageMultipliers(1.0f, 0.6f);
+					UE_LOG(LogTemp, Log, TEXT("FirstEncounter: %s bandit shot %.2f"),
+						*GetName(), AI->GetEffectiveRangedDamage());
+				}
+			}
 		}
 		else
 		{

@@ -10,6 +10,7 @@
 #include "ContrarySurvivor/Debug/QADebug.h" // force-drop (Z) + QA-лог дропа
 #include "AConsumableItem.h"
 #include "ContrarySurvivor/Data/ContraryItemLibrary.h" // ADR-088: единая дверь создания предметов
+#include "AMeleeWeapon.h"
 #include "APistol.h" // D1/D6: пистолет в руке бандита (дефолт SidearmWeaponClass)
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -170,8 +171,11 @@ float AEnemyCharacter::TakeDamage(float DamageAmount, struct FDamageEvent const&
 	// Final = Incoming * (1 - clamp(SumArmorFraction, 0, Cap)). У бандита брони нет
 	// (сумма 0 → урон без изменений); формула общая для всех гуманоидов.
 	const float Reduced = ComputeArmoredDamage(DamageAmount);
+	const AMeleeWeapon* Knife = Cast<AMeleeWeapon>(DamageCauser);
+	const bool bPlayerKnife = Knife && Cast<APlayerCharacter>(Knife->GetInstigator());
+	const float FinalDamage = bPlayerKnife ? FMath::Max(Reduced, Stats->GetMaxHealth() * 0.5f) : Reduced;
 
-	const float Applied = Stats->ApplyDamage(Reduced);
+	const float Applied = Stats->ApplyDamage(FinalDamage);
 
 	// Звук боли (Демо) — только от боевого урона (эта точка).
 	if (Applied > 0.0f)

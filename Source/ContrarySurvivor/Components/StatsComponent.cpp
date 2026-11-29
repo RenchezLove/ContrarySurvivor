@@ -417,26 +417,36 @@ void UStatsComponent::TickHungerDrain()
 	ModifyHunger(-Step);
 }
 
+bool UStatsComponent::IsSurvivalLevelCritical(float Level) const
+{
+	constexpr float PlayerCriticalSurvivalFraction = 0.03f;
+	if (Cast<APlayerCharacter>(GetOwner()))
+	{
+		return Level < SurvivalMax * PlayerCriticalSurvivalFraction;
+	}
+	return Level <= CriticalThreshold;
+}
+
 void UStatsComponent::TickHungerHealthDrain()
 {
 	// При критическом голоде HP падает. Суммирование с жаждой — за счёт двух
 	// независимых таймеров, каждый снимает HP отдельно (GDD §7.3).
 	// God-mode (T) замораживает и критический урон от голода.
 	// На обучении урон истощения приглушён (ADR-063: шкалы убывают, HP цел).
-	if (!bIsDead && !FQADebug::bGodMode && Hunger <= CriticalThreshold
-		&& !IsStarvationDamageSuppressed())
+	if (!bIsDead && !FQADebug::bGodMode && IsHungerCritical()
+		&& !IsStarvationDamageSuppressed() && ApplyDamage(CriticalHealthDrainStep) > 0.0f)
 	{
-		ApplyDamage(CriticalHealthDrainStep);
+		++HungerDamageCount;
 	}
 }
 
 void UStatsComponent::TickThirstHealthDrain()
 {
 	// На обучении урон истощения приглушён (ADR-063: шкалы убывают, HP цел).
-	if (!bIsDead && !FQADebug::bGodMode && Thirst <= CriticalThreshold
-		&& !IsStarvationDamageSuppressed())
+	if (!bIsDead && !FQADebug::bGodMode && IsThirstCritical()
+		&& !IsStarvationDamageSuppressed() && ApplyDamage(CriticalHealthDrainStep) > 0.0f)
 	{
-		ApplyDamage(CriticalHealthDrainStep);
+		++ThirstDamageCount;
 	}
 }
 

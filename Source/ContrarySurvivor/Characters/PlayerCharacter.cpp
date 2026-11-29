@@ -65,7 +65,8 @@
 
 APlayerCharacter::APlayerCharacter()
 {
-    
+    // Спринт игрока на 25% медленнее исходного; скорость обычной ходьбы сохраняется.
+    SprintMultiplier *= 0.75f;
 
     // Камера в стиле Last Day on Earth (#20): пологий угол сверху, узкий FOV, плавный lag.
     // Конкретные значения берутся из тюнингуемых UPROPERTY (дефолты заданы в заголовке) и
@@ -192,11 +193,13 @@ APlayerCharacter::APlayerCharacter()
         : TSubclassOf<APickup>(APickup::StaticClass());
 
     SetUpMovement();
+    ApplyMovementResponseSettings();
 }
 
 void APlayerCharacter::BeginPlay()
 {
     Super::BeginPlay();
+    ApplyMovementResponseSettings();
 
     // Ход задания пишется в сохранение сразу, не дожидаясь костра (11.10.2026).
     if (Quests)
@@ -3708,4 +3711,14 @@ void APlayerCharacter::SetUpMovement()
     GetCharacterMovement()->bOrientRotationToMovement = false; // Character moves in the direction of input...
     GetCharacterMovement()->RotationRate = FRotator(0.0f, 380.0f, 0.0f); // ...at this rotation rate
     GetCharacterMovement()->bUseControllerDesiredRotation = false;
+}
+
+void APlayerCharacter::ApplyMovementResponseSettings()
+{
+    if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
+    {
+        MoveComp->MaxAcceleration = FMath::Max(1.0f, MovementResponseAcceleration);
+        MoveComp->BrakingDecelerationWalking = FMath::Max(1.0f, MovementResponseBraking);
+        MoveComp->RotationRate.Yaw = FMath::Max(1.0f, MovementResponseTurnRate);
+    }
 }

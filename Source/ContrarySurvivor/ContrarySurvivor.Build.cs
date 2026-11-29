@@ -61,7 +61,7 @@ public class ContrarySurvivor : ModuleRules
 				Path.Combine(ModuleRelativePath, "ContrarySurvivorAndroid_UPL.xml"));
 		}
 
-		AddAnalyticsKeyDefinitions();
+		AddAnalyticsKeyDefinitions(Target);
 
 		// Uncomment if you are using online features
 		// PrivateDependencyModuleNames.Add("OnlineSubsystem");
@@ -82,12 +82,26 @@ public class ContrarySurvivor : ModuleRules
 	/// собирается без вшитых ключей, и аналитика в игре откатывается на прежний поиск файлов
 	/// по диску (у разработчика локально ничего не ломается).
 	/// </summary>
-	private void AddAnalyticsKeyDefinitions()
+	private void AddAnalyticsKeyDefinitions(ReadOnlyTargetRules Target)
 	{
 		string KeysFolder = System.Environment.GetEnvironmentVariable("CONTRARY_ANALYTICS_KEYS_DIR");
 		if (string.IsNullOrWhiteSpace(KeysFolder))
 		{
 			KeysFolder = "E:/game-dev-team/keys";
+		}
+
+		if (Target.Platform == UnrealTargetPlatform.Android)
+		{
+			string MyTrackerKeyFile = Path.Combine(KeysFolder, "MyTrackerSdkKey.txt");
+			string MyTrackerKey = ReadAnalyticsKeyFile(MyTrackerKeyFile);
+			if (MyTrackerKey.Length > 0)
+			{
+				ExternalDependencies.Add(MyTrackerKeyFile);
+				PrivateDefinitions.Add("CONTRARY_MYTRACKER_SDK_KEY=\"" + MyTrackerKey + "\"");
+				string ModuleRelativePath = Utils.MakePathRelativeTo(ModuleDirectory, Target.RelativeEnginePath);
+				AdditionalPropertiesForReceipt.Add("AndroidPlugin",
+					Path.Combine(ModuleRelativePath, "Analytics", "MyTrackerAndroid_UPL.xml"));
+			}
 		}
 
 		string GameKeyFile = Path.Combine(KeysFolder, "GameKey.txt");

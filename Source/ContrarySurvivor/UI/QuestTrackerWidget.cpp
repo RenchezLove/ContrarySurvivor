@@ -88,8 +88,10 @@ void UQuestTrackerWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaT
 
 	const bool bDone = (Tracked->State == EQuestState::Completed);
 	// У задания своя подсказка, куда нести готовое, — общая строка «вернись к старосте» соврала бы.
-	const bool bOwnHint = bDone && !Tracked->TurnInHintText.IsEmpty();
-	Args.Add(TEXT("Hint"), Tracked->TurnInHintText);
+	const FText Hint = QuestTargets::NeedsMercenaryEncounter(*Tracked, Player)
+		? QuestTargets::MercenaryObjective() : Tracked->TurnInHintText;
+	const bool bOwnHint = bDone && !Hint.IsEmpty();
+	Args.Add(TEXT("Hint"), Hint);
 	const FText QuestLine = FText::Format(bOwnHint ? DoneWithHintFormat : (bDone ? DoneFormat : TrackerFormat), Args);
 	TrackerText->SetText(WaitLine.IsEmpty() ? QuestLine
 		: FText::Join(FText::FromString(TEXT("\n")), QuestLine, WaitLine));

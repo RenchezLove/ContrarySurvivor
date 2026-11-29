@@ -285,4 +285,6 @@ private:
 	TObjectPtr<UAnalyticsProfileSave> ProfileSave;
 
 	bool bEnabled = false;
+	bool bGameAnalyticsEnabled = false;
+	bool bMyTrackerEnabled = false;
 };

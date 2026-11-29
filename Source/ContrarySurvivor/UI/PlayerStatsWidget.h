@@ -9,6 +9,7 @@
 
 class UTextBlock;
 class UProgressBar;
+class UStatsComponent;
 class UWidget;
 
 /**
@@ -176,6 +177,22 @@ protected:
 	TObjectPtr<UTextBlock> MoneyText;     // значение «150»
 
 private:
+	struct FSurvivalDamageFlash
+	{
+		uint32 LastDamageCount = 0;
+		float TimeRemaining = 0.0f;
+		TOptional<FProgressBarStyle> IdleStyle;
+
+		void Reset(UProgressBar* Bar, uint32 DamageCount);
+		void Update(UProgressBar* Bar, uint32 DamageCount, float DeltaTime, float Duration, const FLinearColor& Color);
+	};
+
+	void UpdateSurvivalDamageFlash(UStatsComponent* Stats, float DeltaTime);
+
+	TWeakObjectPtr<UStatsComponent> SurvivalFlashStats;
+	FSurvivalDamageFlash HungerFlash;
+	FSurvivalDamageFlash ThirstFlash;
+
 	// Вспышка урона: красим полоску и число, по окончании возвращаем цвета владельца окна.
 	void UpdateHealthDamageFlash(float DeltaTime);
 

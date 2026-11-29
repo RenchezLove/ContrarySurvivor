@@ -69,6 +69,8 @@ public:
 	// QA-доступ (паттерн *ForQA): автопроверка проходит первую встречу со старостой настоящим
 	// окном, без кнопок на экране. В игровом коде не вызывается.
 	void PressPrimaryForQA() { HandleAcceptClicked(); }
+	void PressTurnInForQA() { HandleTurnInClicked(); }
+	void PresentReplicaForQA(const FText& Text) { SetReplica(Text); UpdateReplicaPresentation(); }
 	bool IsInIntroForQA() const { return bInIntroSequence; }
 	int32 GetIntroStepForQA() const { return IntroStep; }
 
@@ -300,4 +302,15 @@ private:
 
 	// Какая реплика сценки уже на экране (защита от переустановки текста каждый кадр).
 	int32 LastShownNotebookHintStep = INDEX_NONE;
+
+	// Presentation is independent of quest actions: a page turn never accepts or
+	// hands in a quest, gives items or advances an authored dialogue step.
+	FString LastReplicaSource;
+	TArray<FString> ReplicaPages;
+	int32 ReplicaPage = 0;
+	bool bCaptureReplicaButtons = false;
+	TArray<ESlateVisibility> ReplicaFinalVisibility;
+	FText ReplicaFinalAcceptLabel;
+	void UpdateReplicaPresentation();
+	bool AdvanceReplicaPage();
 };

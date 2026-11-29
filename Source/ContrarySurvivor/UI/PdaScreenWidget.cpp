@@ -1100,6 +1100,7 @@ uint32 UPdaScreenWidget::ComputeJournalStamp() const
 		Stamp = HashCombine(Stamp, GetTypeHash(static_cast<uint8>(Quest.Kind)));
 		Stamp = HashCombine(Stamp, GetTypeHash(Quest.Progress));
 		Stamp = HashCombine(Stamp, GetTypeHash(Quest.ItemProgress));
+		Stamp = HashCombine(Stamp, GetTypeHash(QuestTargets::NeedsMercenaryEncounter(Quest, Player.Get())));
 	}
 	return Stamp;
 }
@@ -1472,7 +1473,8 @@ void UPdaScreenWidget::RefreshDetails()
 		}
 		if (Quest->State == EQuestState::Completed)
 		{
-			Lines.Add(ReadyText);
+			Lines.Add(QuestTargets::NeedsMercenaryEncounter(*Quest, Player.Get())
+				? QuestTargets::MercenaryObjective() : ReadyText);
 		}
 		else if (Quest->State == EQuestState::TurnedIn)
 		{
@@ -1803,7 +1805,7 @@ void UPdaScreenWidget::RebuildMap()
 			continue;
 		}
 		// Тот же источник, что у метки-указателя в мире.
-		const AActor* Target = QuestTargets::FindTargetActor(World, Quest);
+		const AActor* Target = QuestTargets::FindTargetActor(World, Quest, QuestTargets::NeedsMercenaryEncounter(Quest, Player.Get()));
 		if (!Target)
 		{
 			continue;

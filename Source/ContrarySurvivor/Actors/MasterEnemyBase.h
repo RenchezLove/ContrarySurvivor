@@ -124,6 +124,10 @@ public:
 	// (вызывающий громко предупреждает и мешок не спавнит).
 	static int32 PickRewardTierIndex(const TArray<FEnemyBaseTierReward>& Rewards, int32 Tier);
 
+	// Первые сюжетные базы — по тем же маркерам, что у первых заданий старосты.
+	// Повторная зачистка/возрождение и любые другие базы сохраняют прежний баланс.
+	static bool IsFirstStoryEncounter(FName BaseMarkerTag, int32 Tier, int32 ClearedTier);
+
 	// Текущая ступень — для автотестов/отладки.
 	int32 GetCurrentTierForQA() const { return CurrentTier; }
 	EEnemyBaseOccupancy GetOccupancyForQA() const { return Occupancy; }

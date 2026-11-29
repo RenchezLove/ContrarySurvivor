@@ -228,10 +228,10 @@ bool AEnemyAIController::PerformAttack(APawn* Player)
 
 	// Урон игроку через стандартный пайплайн UE.
 	FDamageEvent DamageEvent;
-	Player->TakeDamage(AttackDamage, DamageEvent, this, GetPawn());
+	Player->TakeDamage(GetEffectiveMeleeDamage(), DamageEvent, this, GetPawn());
 
 	UE_LOG(LogTemp, Log, TEXT("%s attacks player for %.1f"),
-		GetPawn() ? *GetPawn()->GetName() : TEXT("Enemy"), AttackDamage);
+		GetPawn() ? *GetPawn()->GetName() : TEXT("Enemy"), GetEffectiveMeleeDamage());
 
 	return true;
 }
@@ -296,7 +296,7 @@ bool AEnemyAIController::PerformRangedAttack(APawn* Player)
 	{
 		// Урон штатным пайплайном (у игрока сработают броня/звук боли/тряска камеры).
 		FDamageEvent DamageEvent;
-		Player->TakeDamage(RangedAttackDamage, DamageEvent, this, Self);
+		Player->TakeDamage(GetEffectiveRangedDamage(), DamageEvent, this, Self);
 	}
 
 	// Визуал + звук выстрела — через пистолет в руке пешки (D1/D2: тот же SM_Pistol и
@@ -317,7 +317,7 @@ bool AEnemyAIController::PerformRangedAttack(APawn* Player)
 	}
 
 	UE_LOG(LogTemp, Log, TEXT("%s shoots player: %s (dmg %.1f, chance %.2f)"),
-		*Self->GetName(), bHit ? TEXT("HIT") : TEXT("miss"), RangedAttackDamage, RangedHitChance);
+		*Self->GetName(), bHit ? TEXT("HIT") : TEXT("miss"), GetEffectiveRangedDamage(), RangedHitChance);
 
 	return true;
 }
