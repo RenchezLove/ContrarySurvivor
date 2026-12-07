@@ -28,6 +28,7 @@
 #include "ContrarySurvivor/Chapter2/Chapter2Rules.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Settings.h"
 #include "ContrarySurvivor/Chapter2/ToxicAnomalyZone.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
 #include "ContrarySurvivor/Chapter2/VeraNPC.h"
 #include "ContrarySurvivor/Actors/ScientistNPCs.h"
 #include "ContrarySurvivor/Characters/MasterTrader.h"
@@ -565,19 +566,30 @@ bool FChapter2ZoneRedirectsTest::RunTest(const FString& Parameters)
 		return false;
 	}
 	TArray<AToxicAnomalyZone*> Zones;
+	int32 RoadHazards = 0;
 	const AVeraNPC* LevelVera = nullptr;
 	for (AActor* Actor : Map->PersistentLevel->Actors)
 	{
 		if (AToxicAnomalyZone* Zone = Cast<AToxicAnomalyZone>(Actor))
 		{
-			Zones.Add(Zone);
+			if (Zone->ActorHasTag(LastShift::RoadHazard))
+			{
+				++RoadHazards;
+				TestTrue(TEXT("Низина на дороге использует тот же чертёж"), BpClass && Zone->GetClass() == BpClass);
+				TestEqual(TEXT("Дорожная низина не создаёт образцы задания Веры"), Zone->SpawnFormationsAtSpots(), 0);
+			}
+			else
+			{
+				Zones.Add(Zone);
+			}
 		}
 		if (const AVeraNPC* V = Cast<AVeraNPC>(Actor))
 		{
 			LevelVera = V;
 		}
 	}
-	TestEqual(TEXT("На уровне одна зона отравленного воздуха"), Zones.Num(), 1);
+	TestEqual(TEXT("На уровне одна низина с образцами Веры"), Zones.Num(), 1);
+	TestEqual(TEXT("На дороге к насосной вторая отравленная низина"), RoadHazards, 1);
 	if (Zones.Num() > 0)
 	{
 		const AToxicAnomalyZone* Zone = Zones[0];

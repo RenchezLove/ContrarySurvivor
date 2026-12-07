@@ -668,7 +668,7 @@ bool FChapter2FixesRulesTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("[235]"), S->StoryItemLockedText.ToString(), FString(TEXT("Это снаряжение учёных: его нельзя продать или выбросить.")));
 	TestTrue(TEXT("[236] начало"), S->SamplesGuideText.ToString().StartsWith(TEXT("Отравленная низина лежит к востоку от лагеря учёных.")));
 	TestTrue(TEXT("[236] про детектор"), S->SamplesGuideText.ToString().Contains(TEXT("В низине левый стик превращается в детектор.")));
-	TestEqual(TEXT("[253]"), S->ChapterEndText.ToString(), FString(TEXT("Конец первой главы. Продолжение следует…")));
+	TestEqual(TEXT("После разговора с Верой начинается следующее утро"), S->ChapterEndText.ToString(), FString(TEXT("На следующее утро")));
 	TestEqual(TEXT("[225] надпись над локатором"), S->DetectorLabelText.ToString(), FString(TEXT("Детектор")));
 
 	// «Интерфейс балона подними чуть выше»: было 170 точек от верха экрана.
