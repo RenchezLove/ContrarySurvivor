@@ -410,6 +410,7 @@ namespace
 			Save->bElderNotebookHintShown = false;
 			Save->ElderNotebookWaitEndPlayTime = -1.0f;
 			Save->bEndOfStoryShown = false;
+			Save->bLastShiftEpilogueShown = false;
 			// Вступительная сценка старосты и его подарок к этому месту сюжета уже позади.
 			Save->bElderHookShown = true;
 			Save->bElderFirstGiftGiven = true;
@@ -704,6 +705,7 @@ bool SetStoryChapter2(APlayerCharacter* Player, EChapter2DebugPoint Point)
 		Save->bElderNotebookHintShown = true;
 		Save->ElderNotebookWaitEndPlayTime = -1.0f;
 		Save->bEndOfStoryShown = false;
+		Save->bLastShiftEpilogueShown = false;
 		Save->bElderHookShown = true;
 		Save->bElderFirstGiftGiven = true;
 		Player->WriteSaveObject(Save);

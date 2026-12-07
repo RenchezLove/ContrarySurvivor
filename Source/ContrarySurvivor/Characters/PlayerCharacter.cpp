@@ -922,6 +922,23 @@ float APlayerCharacter::TakeDamage(float DamageAmount, struct FDamageEvent const
     if (Applied > 0.0f)
     {
         Stats->PlayHurtSound();
+        if (Onboarding && !Onboarding->IsHintShown(EOnboardingHint::Heal) && !Stats->IsDead()
+            && Cast<AWolfCharacter>(DamageCauser) && Quests && Inventory)
+        {
+            const FQuest* FirstHunt = Quests->FindQuest(TEXT("KillWolves"));
+            if (FirstHunt && FirstHunt->State == EQuestState::Active)
+            {
+                for (const AMasterInventoryItem* Item : Inventory->GetInventoryItems())
+                {
+                    const AConsumableItem* Medicine = Cast<AConsumableItem>(Item);
+                    if (IsValid(Medicine) && Medicine->ConsumableType == EConsumableType::Medkit)
+                    {
+                        Onboarding->TryShowHint(EOnboardingHint::Heal);
+                        break;
+                    }
+                }
+            }
+        }
 
         // D5: тряска камеры при получении урона (голод/жажда сюда не приходят — они бьют
         // напрямую в Stats, минуя TakeDamage).
@@ -2448,6 +2465,12 @@ void APlayerCharacter::FireCurrentWeapon(AActor* Target)
         return;
     }
     Super::FireCurrentWeapon(Target);
+    const ARangedWeapon* Gun = Cast<ARangedWeapon>(GetCurrentWeapon());
+    if (Gun && Gun->GetCurrentAmmoInClip() == 0
+        && (Gun->GetCurrentAmmoReserve() > 0 || GetReserveAmmoInInventory(Gun->GetAmmoType()) > 0))
+    {
+        ReloadCurrentWeapon();
+    }
 }
 
 AMeleeWeapon* APlayerCharacter::GetSwingMeleeWeapon() const

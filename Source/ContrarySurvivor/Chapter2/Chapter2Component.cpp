@@ -22,12 +22,19 @@
 #include "ContrarySurvivor/Debug/QADebug.h"
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA
 #include "EngineUtils.h"
+#include "Engine/TargetPoint.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
+#include "ContrarySurvivor/Analytics/AnalyticsSubsystem.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundBase.h"
+#include "UObject/ConstructorHelpers.h"
+#include "ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.h"
 
 UChapter2Component::UChapter2Component()
 {
+	static ConstructorHelpers::FObjectFinder<USoundBase> Recording(TEXT("/Game/Audio/Story/SychRadio.SychRadio"));
+	PumpRecording = Recording.Object;
 	PrimaryComponentTick.bCanEverTick = true;
 	PrimaryComponentTick.bStartWithTickEnabled = true;
 	// Правила считаются по секундам: десяти раз в секунду хватает и писку, и шкалам.
@@ -38,6 +45,11 @@ UChapter2Component::UChapter2Component()
 void UChapter2Component::BeginPlay()
 {
 	Super::BeginPlay();
+	for (TActorIterator<ATargetPoint> It(GetWorld()); It; ++It)
+	{
+		if (It->ActorHasTag(LastShift::Generator)) { PumpGenerator = *It; }
+		if (It->ActorHasTag(LastShift::Radio)) { PumpRadio = *It; }
+	}
 	RefreshSampleActors();
 }
 
@@ -378,7 +390,10 @@ int32 UChapter2Component::GetZoneSampleTotal(const UWorld* World)
 	{
 		for (TActorIterator<AToxicAnomalyZone> It(World); It; ++It)
 		{
-			Total += It->GetFormationCount();
+			if (!It->ActorHasTag(LastShift::RoadHazard))
+			{
+				Total += It->GetFormationCount();
+			}
 		}
 	}
 	return Total;
@@ -457,6 +472,12 @@ void UChapter2Component::SyncStoryState()
 	if (!Quests)
 	{
 		return;
+	}
+	const FQuest* Pump = Quests->FindQuest(LastShift::QuestId);
+	if (bChapterEndShown && (!Pump || Pump->State == EQuestState::NotStarted)
+		&& !Quests->FindQuest(LastShift::Invitation))
+	{
+		Quests->AddActiveQuest(LastShift::MakeInvitation());
 	}
 	const FQuest* Samples = FindSamplesQuest();
 
@@ -741,14 +762,56 @@ void UChapter2Component::StartChapterEnd()
 
 void UChapter2Component::FinishChapterEndCard()
 {
-	// После экрана «Конец первой главы» — прежнее сообщение о конце сюжета текущей версии
-	// ([123]) со своей задержкой и правилом «один раз за сохранение».
-	const APlayerCharacter* Player = GetPlayer();
-	if (const APlayerController* PC = Player ? Cast<APlayerController>(Player->GetController()) : nullptr)
+	SyncStoryState();
+}
+
+AActor* UChapter2Component::GetPumpInteraction() const
+{
+	const UQuestComponent* Quests = GetQuests();
+	const FQuest* Quest = Quests ? Quests->FindQuest(LastShift::QuestId) : nullptr;
+	if (!Quest) { return nullptr; }
+	if (Quest->State == EQuestState::Active) { return PumpGenerator.Get(); }
+	if (Quest->State == EQuestState::Completed) { return PumpRadio.Get(); }
+	return nullptr;
+}
+
+void UChapter2Component::UsePumpInteraction(AActor* Target, float Range)
+{
+	APlayerCharacter* Player = GetPlayer();
+	if (!Player || !IsValid(Target) || Target != GetPumpInteraction()
+		|| FVector::DistSquared(Player->GetActorLocation(), Target->GetActorLocation()) > FMath::Square(Range))
 	{
-		if (AContrarySurvivorHUD* CSHUD = PC->GetHUD<AContrarySurvivorHUD>())
+		return;
+	}
+	UQuestComponent* Quests = GetQuests();
+	if (Target == PumpGenerator.Get())
+	{
+		Quests->NotifyObjectiveEvent(LastShift::Generator);
+		if (UAnalyticsSubsystem* Analytics = UAnalyticsSubsystem::Get(this))
 		{
-			CSHUD->NotifyStoryEpilogueFinished();
+			Analytics->RecordQuestStep(LastShift::QuestId, TEXT("generator_powered"));
+		}
+		ShowMessage(NSLOCTEXT("LastShift", "PowerOn", "Питание есть. В радиоузле загорелся индикатор записи."));
+		Player->RequestAutoSave(TEXT("Последняя смена: питание включено"));
+	}
+	else if (Quests->TurnInQuest(LastShift::QuestId, LastShift::Radio))
+	{
+		if (UAnalyticsSubsystem* Analytics = UAnalyticsSubsystem::Get(this))
+		{
+			Analytics->RecordQuestStep(LastShift::QuestId, TEXT("radio_played"));
+		}
+		if (PumpRecording)
+		{
+			UGameplayStatics::PlaySound2D(this, PumpRecording, UContrarySurvivorGameUserSettings::GetEffectsVolumeSafe());
+		}
+		AddNote(LastShift::Recording, false);
+		ShowMessage(NSLOCTEXT("LastShift", "RadioClue", "Мой голос… Третий ящик под настилом у старой переправы. Запись сохранена в КПК."));
+		if (const APlayerController* Controller = Cast<APlayerController>(Player->GetController()))
+		{
+			if (AContrarySurvivorHUD* HUD = Controller->GetHUD<AContrarySurvivorHUD>())
+			{
+				HUD->NotifyStoryEpilogueFinished();
+			}
 		}
 	}
 }

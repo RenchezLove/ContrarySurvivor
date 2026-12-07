@@ -25,6 +25,7 @@ enum class EOnboardingHint : uint8
 	Attack,       // рядом впервые оказался враг: «Нажми на врага, чтобы ударить»
 	WeaponSwitch, // у игрока впервые появилось второе оружие: как его сменить
 	Armor,        // сумка впервые открыта при наличии брони: слоты брони и строка «Защита»
+	Heal,
 	Count UMETA(Hidden)
 };
 
@@ -264,7 +265,11 @@ public:
 	// управления: и мышью, и пальцем по врагу именно нажимают.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Onboarding|Texts", meta = (DisplayPriority = "4"))
 	FText HintTextAttack = NSLOCTEXT("OnboardingComponent", "HintAttack",
-		"Нажми на врага, чтобы ударить");
+		"Нажми на врага, чтобы выбрать цель для атаки.");
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Onboarding|Texts")
+	FText HintTextHeal = NSLOCTEXT("OnboardingComponent", "HintHealFirstWolf",
+		"Волк тебя ранил. Открой рюкзак и нажми на аптечку.");
 
 	// Про смену оружия — когда у игрока впервые появилось второе оружие.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Onboarding|Texts", meta = (DisplayPriority = "4"))

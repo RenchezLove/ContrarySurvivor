@@ -3,6 +3,7 @@
 #include "ContrarySurvivor/Chapter2/ToxicAnomalyZone.h"
 #include "ContrarySurvivor/Chapter2/AnomalyFormation.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Rules.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA
 #include "Components/BillboardComponent.h"
 #include "Components/BoxComponent.h"
@@ -272,7 +273,14 @@ void AToxicAnomalyZone::PostInitializeComponents()
 {
 	Super::PostInitializeComponents();
 	// На эту метку ведёт метка задания «Образцы из аномалий».
-	Tags.AddUnique(Chapter2Ids::LowlandMarkerTag);
+	if (ActorHasTag(LastShift::RoadHazard))
+	{
+		Tags.Remove(Chapter2Ids::LowlandMarkerTag);
+	}
+	else
+	{
+		Tags.AddUnique(Chapter2Ids::LowlandMarkerTag);
+	}
 }
 
 void AToxicAnomalyZone::BeginPlay()
@@ -423,7 +431,7 @@ void AToxicAnomalyZone::ComputeFormationPlaces(TArray<FVector>& OutLocations, TA
 int32 AToxicAnomalyZone::SpawnFormationsAtSpots()
 {
 	UWorld* World = GetWorld();
-	if (!World)
+	if (!World || ActorHasTag(LastShift::RoadHazard))
 	{
 		return 0;
 	}

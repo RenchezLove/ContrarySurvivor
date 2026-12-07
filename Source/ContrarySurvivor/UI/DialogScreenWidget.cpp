@@ -10,6 +10,7 @@
 #include "ContrarySurvivor/Save/ContrarySaveGame.h" // признак «крючок показан» (bElderHookShown)
 #include "ContrarySurvivor/HUD/ContrarySurvivorHUD.h" // Build 1.2: запуск сообщения конца сюжета
 #include "Components/TextBlock.h"
+#include "ContrarySurvivor/Chapter2/VeraNPC.h"
 #include "Components/Button.h"
 #include "Components/CanvasPanel.h"     // корневая канва — крестик закрытия кодом (ADR-076 п.3)
 #include "Components/CanvasPanelSlot.h" // геометрия кнопок: размер/позиция/Size to content
@@ -262,6 +263,18 @@ void UDialogScreenWidget::BindCloseCross()
 	}
 }
 
+void UDialogScreenWidget::SetSpeakerPortrait(bool bElder, bool bVera)
+{
+    if (UWidget* Icon = GetWidgetFromName(TEXT("ElderPortrait")))
+    {
+        Icon->SetVisibility(bElder ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+    }
+    if (UWidget* Icon = GetWidgetFromName(TEXT("VeraPortrait")))
+    {
+        Icon->SetVisibility(bVera ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+    }
+}
+
 void UDialogScreenWidget::InitDialog(AElderNPC* InElder, APlayerCharacter* InPlayer)
 {
 	LastReplicaSource.Reset();
@@ -269,6 +282,7 @@ void UDialogScreenWidget::InitDialog(AElderNPC* InElder, APlayerCharacter* InPla
 	ReplicaPage = 0;
 	SetPhotoSqueezeTop(0.0); // окно открывается таким, как в файле
 	Elder = InElder;
+	SetSpeakerPortrait(InElder != nullptr, false);
 	Talker = nullptr; // окно одно на всех: прошлый разговор мог быть с собеседником базы учёных
 	Player = InPlayer;
 	bEverRefreshed = false; // форс-обновление на первом тике/сразу
@@ -309,6 +323,7 @@ void UDialogScreenWidget::InitTalk(ATalkerNPC* InTalker, APlayerCharacter* InPla
 	ReplicaPage = 0;
 	SetPhotoSqueezeTop(0.0); // окно открывается таким, как в файле
 	Talker = InTalker;
+	SetSpeakerPortrait(false, IsValid(Cast<AVeraNPC>(InTalker)));
 	Elder = nullptr;
 	Player = InPlayer;
 

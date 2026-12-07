@@ -9,6 +9,7 @@
 class APlayerCharacter;
 class UContrarySaveGame;
 class UQuestComponent;
+class USoundBase;
 struct FQuest;
 
 /**
@@ -164,6 +165,8 @@ public:
 
 	// Последний разговор с Верой закрыт: экран «Конец первой главы» и запись в сохранение.
 	void StartChapterEnd();
+	AActor* GetPumpInteraction() const;
+	void UsePumpInteraction(AActor* Target, float Range);
 	bool IsChapterEndShown() const { return bChapterEndShown; }
 	float GetChapterEndCardRemaining() const { return ChapterEndCardRemaining; }
 
@@ -181,6 +184,10 @@ private:
 	void ShowMessage(const FText& Text) const;
 	void PlayBeep() const;
 	void FinishChapterEndCard();
+	TWeakObjectPtr<AActor> PumpGenerator;
+	TWeakObjectPtr<AActor> PumpRadio;
+	UPROPERTY(EditDefaultsOnly, Category = "Последняя смена")
+	TObjectPtr<USoundBase> PumpRecording;
 
 	// Положить в сумку недостающее снаряжение (bWant) либо забрать его оттуда.
 	void SyncGearInBag(bool bWant);

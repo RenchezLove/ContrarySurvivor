@@ -3,6 +3,7 @@
 #include "ContrarySurvivor/Chapter2/VeraNPC.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Component.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Rules.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
 #include "ContrarySurvivor/Characters/PlayerCharacter.h"
 #include "ContrarySurvivor/Components/QuestComponent.h"
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA
@@ -154,6 +155,10 @@ void AVeraNPC::OnTalkOpened(APlayerCharacter* Player)
 
 	Stage = ComputeOpeningStage(bLaptop, Quests ? Quests->FindQuest(SamplesQuest.QuestId) : nullptr,
 		Chapter2 && Chapter2->IsMercenaryDefeated(), Chapter2 && Chapter2->IsChapterEndShown());
+	if (Stage == EVeraTalkStage::After && Quests && !Quests->FindQuest(LastShift::QuestId))
+	{
+		Quests->OfferQuest(LastShift::MakeQuest());
+	}
 	if (Stage == EVeraTalkStage::WaitMerc && WaitMercenaryText.IsEmpty())
 	{
 		Stage = EVeraTalkStage::Samples;
@@ -213,8 +218,24 @@ void AVeraNPC::BuildTalkView(APlayerCharacter* Player, FNpcTalkView& OutView) co
 			OutView.Replica = ChapterEndText;
 			break;
 		case EVeraTalkStage::After:
-			OutView.Replica = AfterText;
+		{
+			const UQuestComponent* Quests = Player ? Player->GetQuests() : nullptr;
+			const FQuest* Quest = Quests ? Quests->FindQuest(LastShift::QuestId) : nullptr;
+			if (!Quest || Quest->State == EQuestState::NotStarted)
+			{
+				OutView.Replica = NSLOCTEXT("LastShift", "VeraOffer", "На снимке мы у старой насосной. Там была наша лаборатория, а ты водил меня в низину. В тот день кто-то забрал со склада три ящика с образцами. У нас даже бланка на вывоз не было. Ты вывел меня из низины и вернулся узнать, кто их забрал. Больше я тебя не видела, Сыч.\n\nРадиоузел записывал весь эфир. Включи резервное питание и послушай последнюю запись.");
+				OutView.PrimaryLabel = NSLOCTEXT("LastShift", "VeraAccept", "Проверю запись на насосной.");
+			}
+			else if (Quest->State == EQuestState::TurnedIn)
+			{
+				OutView.Replica = NSLOCTEXT("LastShift", "VeraAfterRadio", "Старая переправа… Значит, туда ты отвёз третий ящик. Теперь хоть знаем, где искать.");
+			}
+			else
+			{
+				OutView.Replica = NSLOCTEXT("LastShift", "VeraReminder", "Насосная стоит западнее базы бандитов. Держись края низины. Щит резервного питания рядом с радиоузлом.");
+			}
 			break;
+		}
 		default:
 			break; // Idle — реплика без повода
 	}
@@ -230,6 +251,14 @@ bool AVeraNPC::HandleTalkPrimary(APlayerCharacter* Player)
 	}
 	switch (Stage)
 	{
+		case EVeraTalkStage::After:
+			if (Quests->AcceptQuest(LastShift::QuestId))
+			{
+				Quests->RemoveQuest(LastShift::Invitation);
+				Quests->SetTrackedQuest(LastShift::QuestId);
+				Player->RequestAutoSave(TEXT("Последняя смена: разговор с Верой"));
+			}
+			return true;
 		case EVeraTalkStage::Deal:
 			Stage = EVeraTalkStage::Offer;
 			return false;

@@ -275,7 +275,7 @@ public:
 	FText DetectorLabelText = NSLOCTEXT("Chapter2", "DetectorLabel", "Детектор");
 
 	UPROPERTY(config, EditAnywhere, Category = "Надписи", meta = (DisplayName = "[253] Экран конца главы"))
-	FText ChapterEndText = NSLOCTEXT("Chapter2", "ChapterEnd", "Конец первой главы. Продолжение следует…");
+	FText ChapterEndText = NSLOCTEXT("LastShift", "NextMorning", "На следующее утро");
 
 	UPROPERTY(config, EditAnywhere, Category = "Надписи", meta = (DisplayName = "[230] Цель: учёный передал героя Вере"))
 	FText TalkToVeraText = NSLOCTEXT("Chapter2", "TalkToVera", "Поговорить с Верой");

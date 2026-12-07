@@ -1,6 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySurvivorHUD.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
+#include "ContrarySurvivor/Chapter2/Chapter2Component.h"
 #include "ContrarySurvivor/UI/DialoguePresentation.h"
 #include "ContrarySurvivor/UI/GameScreenLayer.h" // окна — в область игры (сжимается под баннер)
 #include "Engine/Canvas.h"
@@ -1964,20 +1966,13 @@ void AContrarySurvivorHUD::DrawIntroDirectionMarker()
 
 void AContrarySurvivorHUD::NotifyStoryEpilogueFinished()
 {
-	// Ноутбук учёному сдали только что — «показано ли уже» берём из сейва (страховка от повторов
-	// при пересоздании HUD в той же сессии).
-	bool bShownInSave = false;
-	if (APlayerController* PC = GetOwningPlayerController())
+	const APlayerController* PC = GetOwningPlayerController();
+	APlayerCharacter* Hero = PC ? Cast<APlayerCharacter>(PC->GetPawn()) : nullptr;
+	if (Hero && Hero->GetChapter2() && Hero->GetChapter2()->HasNote(LastShift::Recording))
 	{
-		if (APlayerCharacter* Player = Cast<APlayerCharacter>(PC->GetPawn()))
-		{
-			if (const UContrarySaveGame* Save = Player->LoadOrCreateSaveObject())
-			{
-				bShownInSave = Save->bEndOfStoryShown;
-			}
-		}
+		const UContrarySaveGame* Save = Hero->LoadOrCreateSaveObject();
+		ScheduleEndOfStoryMessage(true, Save && Save->bLastShiftEpilogueShown);
 	}
-	ScheduleEndOfStoryMessage(/*bEpilogueSeen=*/true, bShownInSave);
 }
 
 void AContrarySurvivorHUD::MaybeScheduleEndOfStoryFromSave(APlayerCharacter* Player)
@@ -1990,16 +1985,14 @@ void AContrarySurvivorHUD::MaybeScheduleEndOfStoryFromSave(APlayerCharacter* Pla
 
 	if (const UContrarySaveGame* Save = Player->LoadOrCreateSaveObject())
 	{
-		// 25.10.2026: сюжет текущей версии кончается второй главой — последним разговором с Верой
-		// (раньше, с 10.10.2026, — сдачей ноутбука квестовому учёному). Кто сообщение уже видел,
-		// второй раз его не увидит (признак bEndOfStoryShown прежний).
-		ScheduleEndOfStoryMessage(Save->bChapter2EndShown, Save->bEndOfStoryShown);
+		ScheduleEndOfStoryMessage(Save->StoryNotes.Contains(LastShift::Recording), Save->bLastShiftEpilogueShown);
 	}
 }
 
 void AContrarySurvivorHUD::ResetEndOfStoryState()
 {
 	GetWorldTimerManager().ClearTimer(EndOfStoryTimer);
+	bEndOfStorySaveChecked = false;
 	EndOfStoryGate = FEndOfStoryGate();
 	if (EndOfStoryWidgetInstance && EndOfStoryWidgetInstance->IsInViewport())
 	{
@@ -2023,6 +2016,13 @@ void AContrarySurvivorHUD::ScheduleEndOfStoryMessage(bool bEpilogueSeen, bool bS
 	UE_LOG(LogQA, Display, TEXT("QA: end-of-story message scheduled in %.0f s"), EndOfStoryDelaySeconds);
 }
 
+#if WITH_DEV_AUTOMATION_TESTS
+bool AContrarySurvivorHUD::IsEpilogueTimerActiveForTest() const
+{
+	return GetWorldTimerManager().IsTimerActive(EndOfStoryTimer);
+}
+#endif
+
 void AContrarySurvivorHUD::ShowEndOfStoryMessage()
 {
 	APlayerController* PC = GetOwningPlayerController();
@@ -2037,11 +2037,11 @@ void AContrarySurvivorHUD::ShowEndOfStoryMessage()
 	{
 		if (UContrarySaveGame* Save = Player->LoadOrCreateSaveObject())
 		{
-			if (Save->bEndOfStoryShown)
+			if (Save->bLastShiftEpilogueShown)
 			{
 				return; // другой путь успел показать раньше
 			}
-			Save->bEndOfStoryShown = true;
+			Save->bLastShiftEpilogueShown = true;
 			Player->WriteSaveObject(Save);
 		}
 	}

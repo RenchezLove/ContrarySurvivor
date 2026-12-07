@@ -10,6 +10,8 @@
 #include "ContrarySurvivor/Components/QuestComponent.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Component.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Rules.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
+#include "Engine/TargetPoint.h"
 #include "ContrarySurvivor/Chapter2/MercenaryEncounter.h"
 #include "ContrarySurvivor/Chapter2/VeraNPC.h"
 #include "ContrarySurvivor/Characters/PlayerCharacter.h"
@@ -69,6 +71,14 @@ namespace QuestTargets
 
 		if (LeadsToReceiver(Quest))
 		{
+			if (Quest.QuestId == LastShift::QuestId)
+			{
+				for (TActorIterator<ATargetPoint> It(World); It; ++It)
+				{
+					if (It->ActorHasTag(LastShift::Radio)) { return *It; }
+				}
+				return nullptr;
+			}
 			if (Quest.QuestId == Chapter2Ids::SamplesQuest)
 			{
 				TActorIterator<AVeraNPC> Vera(World);
@@ -144,6 +154,7 @@ namespace QuestTargets
 	{
 		if (LeadsToReceiver(Quest))
 		{
+			if (Quest.QuestId == LastShift::QuestId) { return Quest.TurnInHintText.ToString(); }
 			return FString::Printf(TEXT("%s%s"), *TurnInPrefix, *Quest.Title.ToString());
 		}
 		if (UQuestComponent::IsPrepStepShown(Quest))

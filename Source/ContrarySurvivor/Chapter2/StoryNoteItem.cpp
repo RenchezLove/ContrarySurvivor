@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySurvivor/Chapter2/StoryNoteItem.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Settings.h"
 #include "Engine/Texture2D.h"
 #include "Misc/PackageName.h"
@@ -12,6 +13,14 @@ namespace StoryNotes
 		const UChapter2Settings* S = UChapter2Settings::Get();
 		OutView = FStoryNoteView();
 		OutView.Id = NoteId;
+		if (NoteId == LastShift::Recording)
+		{
+			OutView.Title = NSLOCTEXT("LastShift", "NoteTitle", "Запись Сыча с насосной");
+			OutView.Body = LastShift::Transmission();
+			OutView.bPaper = true;
+			OutView.FallbackAspect = S->NoteFallbackAspect;
+			return true;
+		}
 		if (NoteId == StoryNoteIds::MercenaryNote)
 		{
 			OutView.Title = S->MercenaryNoteTitleText;

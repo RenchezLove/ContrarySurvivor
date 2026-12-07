@@ -20,11 +20,13 @@ void UContrarySaveGame::CopyRetentionData(const UContrarySaveGame* From, UContra
 	To->bHintAttackShown       = From->bHintAttackShown;       // 07.10.2026
 	To->bHintWeaponSwitchShown = From->bHintWeaponSwitchShown; // 07.10.2026
 	To->bHintArmorShown        = From->bHintArmorShown;        // 07.10.2026
+	To->bHintHealShown = From->bHintHealShown;
 	To->bElderFirstGiftGiven = From->bElderFirstGiftGiven;
 	To->bElderHookShown     = From->bElderHookShown;
 	To->bElderNotebookHintShown = From->bElderNotebookHintShown;
 	To->ElderNotebookWaitEndPlayTime = From->ElderNotebookWaitEndPlayTime; // 10.10.2026
 	To->bEndOfStoryShown    = From->bEndOfStoryShown;
+	To->bLastShiftEpilogueShown = From->bLastShiftEpilogueShown;
 
 	// Build 1.2: накопитель игрового времени и счётчики rewarded-рекламы — без переноса
 	// каждый автосейв костра обнулял бы 15-минутный гейт и суточные лимиты.

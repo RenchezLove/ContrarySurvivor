@@ -36,6 +36,7 @@ void UOnboardingComponent::BeginPlay()
 			bShown[static_cast<int32>(EOnboardingHint::Attack)]       = Save->bHintAttackShown;
 			bShown[static_cast<int32>(EOnboardingHint::WeaponSwitch)] = Save->bHintWeaponSwitchShown;
 			bShown[static_cast<int32>(EOnboardingHint::Armor)]        = Save->bHintArmorShown;
+			bShown[static_cast<int32>(EOnboardingHint::Heal)] = Save->bHintHealShown;
 		}
 	}
 
@@ -98,6 +99,7 @@ const TCHAR* UOnboardingComponent::GetHintAnalyticsId(EOnboardingHint Hint)
 		case EOnboardingHint::Attack:       return TEXT("attack");
 		case EOnboardingHint::WeaponSwitch: return TEXT("weapon_switch");
 		case EOnboardingHint::Armor:        return TEXT("armor");
+		case EOnboardingHint::Heal: return TEXT("heal");
 		default:                         return TEXT("unknown");
 	}
 }
@@ -208,6 +210,7 @@ FText UOnboardingComponent::GetHintText(EOnboardingHint Hint, bool bTouch) const
 		case EOnboardingHint::Attack:    return HintTextAttack;
 		case EOnboardingHint::WeaponSwitch: return bTouch ? HintTextWeaponSwitchTouch : HintTextWeaponSwitch;
 		case EOnboardingHint::Armor:     return HintTextInventory;
+		case EOnboardingHint::Heal:      return HintTextHeal;
 		case EOnboardingHint::Death:     return HintTextDeath; // СТРОГО ADR-044 п.3 (см. заголовок)
 		case EOnboardingHint::LeaveVillage: return HintTextLeaveVillage; // ADR-074, управления не называет
 		default:                         return FText::GetEmpty();
@@ -238,6 +241,7 @@ void UOnboardingComponent::PersistShownFlag(EOnboardingHint Hint)
 		case EOnboardingHint::Attack:       Save->bHintAttackShown = true;       break;
 		case EOnboardingHint::WeaponSwitch: Save->bHintWeaponSwitchShown = true; break;
 		case EOnboardingHint::Armor:        Save->bHintArmorShown = true;        break;
+		case EOnboardingHint::Heal: Save->bHintHealShown = true; break;
 		default: return;
 	}
 	Player->WriteSaveObject(Save);

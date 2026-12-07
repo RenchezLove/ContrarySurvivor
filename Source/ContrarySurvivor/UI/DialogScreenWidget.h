@@ -39,6 +39,11 @@ public:
 	// Привязка данных после CreateWidget (староста + игрок) и первое обновление.
 	void InitDialog(AElderNPC* InElder, APlayerCharacter* InPlayer);
 
+private:
+	void SetSpeakerPortrait(bool bElder, bool bVera);
+
+public:
+
 	// Разговор с собеседником базы учёных (10.10.2026: охранник, учёные) в этом же окне. Что
 	// показать — имя, реплику, кнопки — собеседник решает сам (ATalkerNPC::BuildTalkView),
 	// окно только рисует: основной ответ ставится на AcceptButton, «уйти» — на DeclineButton

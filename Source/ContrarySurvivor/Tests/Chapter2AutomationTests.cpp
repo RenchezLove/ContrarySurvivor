@@ -29,6 +29,15 @@
 #include "ContrarySurvivor/Chapter2/Chapter2Component.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Rules.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Settings.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
+#include "Engine/TargetPoint.h"
+#include "Sound/SoundWave.h"
+#include "APistol.h"
+#include "ContrarySurvivor/HUD/ContrarySurvivorHUD.h"
+#include "GameFramework/PlayerController.h"
+#include "Engine/LocalPlayer.h"
+#include "Misc/ScopeExit.h"
+#include "UObject/UnrealType.h"
 #include "ContrarySurvivor/Chapter2/MercenaryEncounter.h"
 #include "ContrarySurvivor/Chapter2/ToxicAnomalyZone.h"
 #include "ContrarySurvivor/Chapter2/VeraNPC.h"
@@ -1039,5 +1048,95 @@ bool FChapter2DebugPointsTest::RunTest(const FString& Parameters)
 	return true;
 }
 #endif // CONTRARY_WITH_QA_CHEATS
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FLastShiftRouteTest, "ContrarySurvivor.LastShift.RouteAndReload", Chapter2TestFlags)
+bool FLastShiftRouteTest::RunTest(const FString& Parameters)
+{
+	const FString Slot = TEXT("QA_LastShift_RouteAndReload");
+	const FVector Origin(0, 0, 95);
+	UWorld* World = Chapter2Test::Create();
+	if (!TestNotNull(TEXT("Test world"), World)) { return false; }
+	ON_SCOPE_EXIT { Chapter2Test::Destroy(World); Chapter2Test::DeleteSlot(Slot); };
+	ATargetPoint* Generator = Chapter2Test::Spawn<ATargetPoint>(World, Origin + FVector(1000, 0, 0));
+	ATargetPoint* Radio = Chapter2Test::Spawn<ATargetPoint>(World, Origin + FVector(1800, 0, 0));
+	if (!Generator || !Radio) { AddError(TEXT("Missing station test fixtures")); return false; }
+	Generator->Tags.Add(LastShift::Generator);
+	Radio->Tags.Add(LastShift::Radio);
+	ASaveTestPlayerCharacter* Hero = Chapter2Test::Spawn<ASaveTestPlayerCharacter>(World, Origin);
+	AVeraNPC* Vera = Chapter2Test::Spawn<AVeraNPC>(World, Origin + FVector(0,500,0));
+	if (!Hero || !Vera) { AddError(TEXT("Missing quest test actors")); return false; }
+	Hero->UseTestSaveSlot(Slot);
+	UChapter2Component* Chapter = Hero->GetChapter2();
+	UQuestComponent* Quests = Hero->GetQuests();
+	APlayerController* Controller = Chapter2Test::Spawn<APlayerController>(World, Origin);
+	if (!TestNotNull(TEXT("Story controller"), Controller)) { return false; }
+	ULocalPlayer* LocalPlayer = NewObject<ULocalPlayer>(GEngine);
+	LocalPlayer->PlayerController = Controller;
+	Controller->Player = LocalPlayer;
+	Controller->Possess(Hero);
+	Controller->ClientSetHUD(AContrarySurvivorHUD::StaticClass());
+	AContrarySurvivorHUD* HUD = Controller->GetHUD<AContrarySurvivorHUD>();
+	if (!TestNotNull(TEXT("Story HUD"), HUD)) { return false; }
+	FQuest Laptop, Samples;
+	Laptop.QuestId = ContraryQuestIds::DeliverLaptopToScientists;
+	Samples.QuestId = Chapter2Ids::SamplesQuest;
+	Laptop.State = Samples.State = EQuestState::TurnedIn;
+	Quests->RestoreQuests({Laptop, Samples});
+	UContrarySaveGame* Legacy = NewObject<UContrarySaveGame>();
+	Legacy->bChapter2EndShown = true;
+	Legacy->bEndOfStoryShown = true;
+	TestTrue(TEXT("Old ending flag stored"), Hero->WriteSaveObject(Legacy));
+	Chapter->RestoreFromSave(Legacy);
+	HUD->NotifyStoryEpilogueFinished();
+	TestFalse(TEXT("No new ending on old save before radio"), HUD->IsEpilogueTimerActiveForTest());
+	Chapter->SyncStoryState();
+	TestNotNull(TEXT("Old save gets the invitation"), Quests->FindQuest(LastShift::Invitation));
+	Vera->OnTalkOpened(Hero);
+	Vera->HandleTalkPrimary(Hero);
+	TestNull(TEXT("Invitation consumed"), Quests->FindQuest(LastShift::Invitation));
+	TestTrue(TEXT("Power first"), Chapter->GetPumpInteraction() == Generator);
+	Chapter->UsePumpInteraction(Generator, 300);
+	TestTrue(TEXT("Out-of-range interaction ignored"), Chapter->GetPumpInteraction() == Generator);
+	Generator->SetActorLocation(Origin);
+	Chapter->UsePumpInteraction(Generator, 300);
+	TestTrue(TEXT("Powered generator hands off to the radio"), Chapter->GetPumpInteraction() == Radio);
+	TestTrue(TEXT("Save mid-quest"), Hero->SaveGame());
+	TestTrue(TEXT("Reload mid-quest"), Hero->LoadGame());
+	const FQuest* Pump = Quests->FindQuest(LastShift::QuestId);
+	if (!TestNotNull(TEXT("Saved journal contains quest"), Pump)) { return false; }
+	TestTrue(TEXT("Map leads to the radio after load"), QuestTargets::FindTargetActor(World, *Pump) == Radio);
+	Radio->SetActorLocation(Hero->GetActorLocation());
+	Chapter->UsePumpInteraction(Radio, 300);
+	TestTrue(TEXT("Radio completes the quest"), Quests->IsQuestTurnedIn(LastShift::QuestId));
+	TestTrue(TEXT("Live listening schedules the new ending even if the old ending was shown"), HUD->IsEpilogueTimerActiveForTest());
+	TestTrue(TEXT("Clue is in PDA"), Chapter->HasNote(LastShift::Recording));
+	TestNull(TEXT("Repeated press cannot repeat quest"), Chapter->GetPumpInteraction());
+	TestTrue(TEXT("Save finished quest"), Hero->SaveGame());
+	TestTrue(TEXT("Reload finished quest"), Hero->LoadGame());
+	TestTrue(TEXT("PDA clue survives reload"), Chapter->HasNote(LastShift::Recording));
+	HUD->ResetEndOfStoryState();
+	UContrarySaveGame* Seen = Hero->LoadOrCreateSaveObject();
+	Seen->bLastShiftEpilogueShown = true;
+	TestTrue(TEXT("New ending shown flag stored"), Hero->WriteSaveObject(Seen));
+	HUD->NotifyStoryEpilogueFinished();
+	TestFalse(TEXT("New ending does not repeat"), HUD->IsEpilogueTimerActiveForTest());
+	USoundWave* Voice = LoadObject<USoundWave>(nullptr, TEXT("/Game/Audio/Story/SychRadio.SychRadio"));
+	TestTrue(TEXT("Recorded Russian transmission has audio"), Voice && Voice->Duration > 8.f);
+
+	APistol* Gun = Chapter2Test::Spawn<APistol>(World, Origin);
+	if (!TestNotNull(TEXT("Pistol"), Gun)) { return false; }
+	Hero->EquipWeapon(Gun);
+	Gun->DrainReserveAmmo();
+	FIntProperty* Clip = FindFProperty<FIntProperty>(AMasterWeapon::StaticClass(), TEXT("CurrentAmmoInClip"));
+	if (!TestNotNull(TEXT("Clip field"), Clip)) { return false; }
+	Clip->SetPropertyValue_InContainer(Gun, 1);
+	Hero->AddAmmoToInventory(4, Gun->GetAmmoType());
+	const int32 Reserve = Hero->GetReserveAmmoInInventory(Gun->GetAmmoType());
+	Hero->FireCurrentWeapon(Radio);
+	const int32 Loaded = FMath::Min(Reserve, Gun->GetMaxAmmoInClip());
+	TestEqual(TEXT("Last shot reloads directly from backpack"), Gun->GetCurrentAmmoInClip(), Loaded);
+	TestEqual(TEXT("Only matching rounds spent"), Hero->GetReserveAmmoInInventory(Gun->GetAmmoType()), Reserve - Loaded);
+	return true;
+}
 
 #endif // WITH_DEV_AUTOMATION_TESTS

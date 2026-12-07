@@ -37,6 +37,7 @@
 #include "ContrarySurvivor/Actors/Pickup.h"
 #include "ContrarySurvivor/Actors/StashChest.h"          // личный сундук (Ринат 09.10.2026)
 #include "ContrarySurvivor/Chapter2/Chapter2Component.h"  // глава 2: кнопка дыхательного аппарата
+#include "ContrarySurvivor/Chapter2/LastShift.h"
 #include "ContrarySurvivor/Components/MapExplorationComponent.h" // отметка района южного логова после разговора со старостой
 #include "ContrarySurvivor/Actors/VillageZone.h"          // ADR-074: граница деревни для подсказки о сохранении
 #include "ContrarySurvivor/Characters/WolfCharacter.h"   // QA: спавн тест-волка (клавиша B)
@@ -2849,6 +2850,15 @@ void AContrarySurvivorPlayerController::OnInteract()
 	// староста -> диалог.
 	switch (CurrentInteractKind)
 	{
+		case EInteractKind::PumpStation:
+			if (APlayerCharacter* Hero = Cast<APlayerCharacter>(GetPawn()))
+			{
+				if (UChapter2Component* Chapter = Hero->GetChapter2())
+				{
+					Chapter->UsePumpInteraction(CurrentInteractActor, InteractRange);
+				}
+			}
+			break;
 		case EInteractKind::Pickup:
 		{
 			APickup* Pickup = Cast<APickup>(CurrentInteractActor);
@@ -3897,6 +3907,20 @@ void AContrarySurvivorPlayerController::UpdateNearbyInteractable()
 
 	// Пикапы: ближайший непустой пикап в InteractRange. Если ближе торговца — он и выигрывает.
 	const float RangeSq = InteractRange * InteractRange;
+	if (const APlayerCharacter* Hero = Cast<APlayerCharacter>(ControlledPawn))
+	{
+		const UChapter2Component* Chapter = Hero->GetChapter2();
+		if (AActor* Pump = Chapter ? Chapter->GetPumpInteraction() : nullptr)
+		{
+			const float DistSq = FVector::DistSquared(Loc, Pump->GetActorLocation());
+			if (DistSq <= RangeSq && DistSq < BestDistSq)
+			{
+				BestDistSq = DistSq;
+				CurrentInteractActor = Pump;
+				CurrentInteractKind = EInteractKind::PumpStation;
+			}
+		}
+	}
 	for (TActorIterator<APickup> It(World); It; ++It)
 	{
 		APickup* Pickup = *It;
@@ -4117,6 +4141,8 @@ FText AContrarySurvivorPlayerController::GetInteractActionText(EInteractKind Kin
 	// Тексты — EditAnywhere-поля (директива Рината 07-18); здесь только выбор нужного.
 	switch (Kind)
 	{
+		case EInteractKind::PumpStation:
+			return LastShift::ActionText(CurrentInteractActor && CurrentInteractActor->ActorHasTag(LastShift::Radio));
 		// Build 1.2.2: мешок с окном обыска подписывается как труп — «Обыскать», потому что
 		// действие теперь одно и то же. Мгновенный подбор остаётся «Подобрать».
 		case EInteractKind::Pickup: return bPickupUsesSearchWindow ? InteractPromptCorpseAction : InteractPromptPickupAction;

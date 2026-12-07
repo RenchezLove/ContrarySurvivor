@@ -137,10 +137,10 @@ bool FOnboardingStartHintOnlyMovementTest::RunTest(const FString& Parameters)
 		FString(TEXT("Ходи на W, A, S, D")));
 	TestEqual(TEXT("Удар, телефон"),
 		Hints->GetHintText(EOnboardingHint::Attack, true).ToString(),
-		FString(TEXT("Нажми на врага, чтобы ударить")));
+		FString(TEXT("Нажми на врага, чтобы выбрать цель для атаки.")));
 	TestEqual(TEXT("Удар, ПК"),
 		Hints->GetHintText(EOnboardingHint::Attack, false).ToString(),
-		FString(TEXT("Нажми на врага, чтобы ударить")));
+		FString(TEXT("Нажми на врага, чтобы выбрать цель для атаки.")));
 	TestEqual(TEXT("Смена оружия, телефон"),
 		Hints->GetHintText(EOnboardingHint::WeaponSwitch, true).ToString(),
 		FString(TEXT("Кнопка ОРУЖИЕ — сменить оружие, кнопка с ножом — удар ножом")));
@@ -176,10 +176,12 @@ bool FOnboardingStartHintOnlyMovementTest::RunTest(const FString& Parameters)
 		From->bHintAttackShown = true;
 		From->bHintWeaponSwitchShown = true;
 		From->bHintArmorShown = true;
+		From->bHintHealShown = true;
 		UContrarySaveGame::CopyRetentionData(From, To);
 		TestTrue(TEXT("Признак подсказки про удар переживает автосохранение"), To->bHintAttackShown);
 		TestTrue(TEXT("Признак подсказки про смену оружия переживает автосохранение"), To->bHintWeaponSwitchShown);
 		TestTrue(TEXT("Признак подсказки про броню переживает автосохранение"), To->bHintArmorShown);
+		TestTrue(TEXT("Подсказка лечения не повторяется после загрузки"), To->bHintHealShown);
 	}
 	return true;
 }

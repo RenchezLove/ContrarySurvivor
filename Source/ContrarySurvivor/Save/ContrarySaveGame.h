@@ -269,6 +269,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Retention")
 	bool bHintArmorShown = false;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Retention")
+	bool bHintHealShown = false;
+
 	// Староста уже отдал подарок первой встречи (бинт к реплике «Держи, затяни раны»).
 	// Признак живёт в сейве, а не в памяти актора: иначе подарок выдавался бы заново
 	// после смерти игрока и после перезапуска игры, и его можно было бы фармить.
@@ -303,6 +306,10 @@ public:
 	// разговор. Читает/пишет ContrarySurvivorHUD.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Retention")
 	bool bEndOfStoryShown = false;
+
+	// Индивидуальный флаг нового финала: в прежнем сохранении старый эпилог мог уже прозвучать.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Retention")
+	bool bLastShiftEpilogueShown = false;
 
 	// --- Build 1.2: rewarded-реклама (ТЗ издателя №1-№3). Поля пишет APlayerCharacter
 	// (накопитель времени) и точки рекламы (счётчики); SaveGame() переносит их через
