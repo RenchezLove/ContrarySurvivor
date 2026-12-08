@@ -16,6 +16,7 @@
 #include "Components/VerticalBoxSlot.h"
 #include "Components/TextBlock.h"
 #include "Components/Button.h"
+#include "Components/ButtonSlot.h"
 #include "Components/SizeBox.h"
 #include "Styling/CoreStyle.h"
 
@@ -116,6 +117,18 @@ void UPauseMenuWidget::NativeOnInitialized()
 	{
 		// Стили — владельца, но подписи согласия/политики/версии живут состоянием (Б6).
 		RefreshConsentAndVersion();
+	}
+	if (PolicyText)
+	{
+		// In an auto-sized slot Slate may wrap CJK text after the first glyph.
+		// Let the text use the available width of the same button in all three languages.
+		if (UButtonSlot* LabelSlot = Cast<UButtonSlot>(PolicyText->Slot))
+		{
+			LabelSlot->SetHorizontalAlignment(HAlign_Fill);
+		}
+		PolicyText->SetWrapTextAt(0.f);
+		PolicyText->SetAutoWrapText(false);
+		PolicyText->SetJustification(ETextJustify::Center);
 	}
 }
 

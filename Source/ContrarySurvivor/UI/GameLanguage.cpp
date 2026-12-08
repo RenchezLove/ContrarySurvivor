@@ -1,5 +1,6 @@
 #include "ContrarySurvivor/UI/GameLanguage.h"
 #include "Blueprint/WidgetTree.h"
+#include "Brushes/SlateColorBrush.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Components/VerticalBox.h"
@@ -95,6 +96,20 @@ UMenuLanguagePicker::UMenuLanguagePicker(const FObjectInitializer& Initializer)
 {
     InitFont(FCoreStyle::GetDefaultFontStyle(TEXT("Bold"), 18));
     InitForegroundColor(FSlateColor(FLinearColor::White));
+    const FSlateColorBrush Background(FLinearColor(0.045f, 0.035f, 0.025f));
+    const FSlateColorBrush Selected(FLinearColor(0.22f, 0.145f, 0.055f));
+    FComboBoxStyle Menu = GetWidgetStyle();
+    Menu.SetMenuRowPadding(FMargin(12.f, 12.f));
+    Menu.ComboButtonStyle.SetMenuBorderBrush(Background);
+    Menu.ComboButtonStyle.ButtonStyle.SetNormal(Background).SetHovered(Selected).SetPressed(Selected);
+    SetWidgetStyle(Menu);
+    FTableRowStyle Rows = GetItemStyle();
+    Rows.SetEvenRowBackgroundBrush(Background).SetOddRowBackgroundBrush(Background);
+    Rows.SetActiveBrush(Selected).SetInactiveBrush(Selected);
+    Rows.SetActiveHoveredBrush(Selected).SetInactiveHoveredBrush(Selected);
+    Rows.SetEvenRowBackgroundHoveredBrush(Selected).SetOddRowBackgroundHoveredBrush(Selected);
+    Rows.SetTextColor(FLinearColor::White).SetSelectedTextColor(FLinearColor::White);
+    SetItemStyle(Rows);
 }
 
 void UMenuLanguagePicker::Attach(UWidgetTree* Tree)
