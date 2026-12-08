@@ -942,6 +942,18 @@ bool FChapter2DebugPointsTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
+	AActor* Ground = Chapter2Test::Spawn<AActor>(World, FVector::ZeroVector);
+	ATargetPoint* Generator = Chapter2Test::Spawn<ATargetPoint>(World, FVector(30200, 0, 85));
+	ATargetPoint* Radio = Chapter2Test::Spawn<ATargetPoint>(World, FVector(28680, 295, 90));
+	if (!Ground || !Generator || !Radio) { Chapter2Test::Destroy(World); return false; }
+	Generator->Tags.Add(LastShift::Generator);
+	Radio->Tags.Add(LastShift::Radio);
+	UBoxComponent* GroundBox = NewObject<UBoxComponent>(Ground);
+	GroundBox->InitBoxExtent(FVector(2500, 1500, 25));
+	GroundBox->SetCollisionProfileName(TEXT("BlockAll"));
+	GroundBox->RegisterComponent();
+	Ground->SetRootComponent(GroundBox);
+	GroundBox->SetWorldLocation(FVector(29200, 0, -25));
 	ASaveTestPlayerCharacter* Player = Chapter2Test::Spawn<ASaveTestPlayerCharacter>(World, FVector(-20000.0f, 0.0f, 100.0f));
 	AElderNPC* Elder = Chapter2Test::Spawn<AElderNPC>(World, FVector(0.0f, 0.0f, 100.0f));
 	AScientistQuestNPC* Scientist = Chapter2Test::Spawn<AScientistQuestNPC>(World, FVector(3000.0f, 0.0f, 100.0f));
@@ -1035,6 +1047,42 @@ bool FChapter2DebugPointsTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("В сохранении три образца"), Save->Chapter2PickedSamples.Num(), 3);
 	}
 
+	auto CheckPumpStage = [this, Player, C, Quests](EChapter2DebugPoint Point, EQuestState Expected, AActor* Marker)
+	{
+		TestTrue(TEXT("Переход к точке насосной"), SetStoryChapter2(Player, Point));
+		TestTrue(TEXT("Вера уже получила образцы"), Quests->IsQuestTurnedIn(Chapter2Ids::SamplesQuest));
+		TestTrue(TEXT("Фотография Веры в КПК"), C->HasNote(StoryNoteIds::VeraPhoto));
+		TestEqual(TEXT("Состояние задания насосной"), Chapter2Test::StateOf(Player, LastShift::QuestId), Expected);
+		TestEqual(TEXT("Доступное оборудование"), C->GetPumpInteraction(), Marker);
+	};
+	CheckPumpStage(EChapter2DebugPoint::PumpRecordingHeard, EQuestState::TurnedIn, nullptr);
+	TestTrue(TEXT("Запись сохраняется в КПК"), C->HasNote(LastShift::Recording));
+	if (const UContrarySaveGame* Save = Player->LoadOrCreateSaveObject())
+	{
+		TestTrue(TEXT("Запись и этап сохраняются вместе"), Save->StoryNotes.Contains(LastShift::Recording)
+			&& Save->Quests.ContainsByPredicate([](const FQuest& Q){ return Q.QuestId == LastShift::QuestId && Q.State == EQuestState::TurnedIn; }));
+	}
+	CheckPumpStage(EChapter2DebugPoint::PumpPowerOn, EQuestState::Completed, Radio);
+	TestFalse(TEXT("При перемотке запись исчезает из КПК"), C->HasNote(LastShift::Recording));
+	TestTrue(TEXT("Герой у радио"), FVector::Dist2D(Player->GetActorLocation(), Radio->GetActorLocation()) < 300);
+	CheckPumpStage(EChapter2DebugPoint::PumpPowerOff, EQuestState::Active, Generator);
+	TestTrue(TEXT("Герой у генератора"), FVector::Dist2D(Player->GetActorLocation(), Generator->GetActorLocation()) < 300);
+	CheckPumpStage(EChapter2DebugPoint::PumpInvitation, EQuestState::NotStarted, nullptr);
+	TestEqual(TEXT("Маркер на Вере"), Quests->GetTrackedQuestId(), LastShift::Invitation);
+	Vera->OnTalkOpened(Player);
+	TestEqual(TEXT("Вера открывает разговор о фотографии"), Vera->GetStage(), EVeraTalkStage::After);
+	Vera->HandleTalkPrimary(Player);
+	Vera->OnTalkClosed(Player);
+	TestTrue(TEXT("Обычный разговор начинает этап генератора"), C->GetPumpInteraction() == Generator);
+	TArray<FContraryDebugTeleportPoint> Points;
+	CollectTeleportPoints(World, Points);
+	const auto* Entrance = Points.FindByPredicate([](const FContraryDebugTeleportPoint& P){ return P.Label == TEXT("Насосная станция"); });
+	if (TestNotNull(TEXT("Кнопка телепорта к насосной"), Entrance))
+	{
+		TestTrue(TEXT("Телепорт ставит перед воротами"), TeleportPawnNear(Player, Entrance->Location, Entrance->bExact, Entrance->bCheckFloorHeight));
+		TestTrue(TEXT("Герой стоит на земле у входа"), FVector::Dist2D(Player->GetActorLocation(), Entrance->Location) < 60 && FMath::Abs(Player->GetActorLocation().Z - Player->GetSimpleCollisionHalfHeight() - 10) < 5);
+		TestTrue(TEXT("Отдельный телепорт сохраняет задание"), C->GetPumpInteraction() == Generator);
+	}
 	// --- Назад к старосте: глава 2 сбрасывается ---
 	TestTrue(TEXT("Точка старосты отработала"), SetStoryElderOffersBanditQuest(Player));
 	TestFalse(TEXT("Аппарата нет"), C->HasApparatus());

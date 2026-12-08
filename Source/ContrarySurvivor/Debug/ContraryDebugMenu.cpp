@@ -14,6 +14,7 @@
 #include "ContrarySurvivor/Chapter2/Chapter2Component.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Rules.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Settings.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
 #include "ContrarySurvivor/Chapter2/MercenaryEncounter.h"
 #include "ContrarySurvivor/Chapter2/ToxicAnomalyZone.h"
 #include "ContrarySurvivor/Chapter2/VeraNPC.h"
@@ -37,6 +38,7 @@
 #include "AShotgun.h"
 #include "Components/BoxComponent.h"
 #include "Engine/DamageEvents.h"
+#include "Engine/TargetPoint.h"
 #include "Engine/World.h"
 #include "EngineUtils.h" // TActorIterator
 #include "GameFramework/Pawn.h"
@@ -61,6 +63,31 @@ namespace ContraryDebugTools
 
 const TCHAR* const TeleportTagPrefix = TEXT("DebugTP_");
 const float BarrierTeleportOutsideDistance = 450.0f;
+
+namespace
+{
+	const ATargetPoint* StationMarker(UWorld* World, FName Tag)
+	{
+		for (TActorIterator<ATargetPoint> It(World); It; ++It)
+		{
+			if (It->ActorHasTag(Tag)) { return *It; }
+		}
+		return nullptr;
+	}
+
+	bool StationEntrance(UWorld* World, FVector& Location)
+	{
+		const ATargetPoint* Generator = StationMarker(World, LastShift::Generator);
+		const ATargetPoint* Radio = StationMarker(World, LastShift::Radio);
+		if (!Generator || !Radio) { return false; }
+		const FVector Across = (Generator->GetActorLocation() - Radio->GetActorLocation()).GetSafeNormal2D();
+		if (Across.IsNearlyZero()) { return false; }
+		// Ворота выходят на правую сторону линии «радиоузел → щит» со стороны подъезда.
+		const FVector TowardApproach(Across.Y, -Across.X, 0.0);
+		Location = (Generator->GetActorLocation() + Radio->GetActorLocation()) * 0.5 + TowardApproach * 650.0;
+		return true;
+	}
+}
 
 void CollectTeleportPoints(UWorld* World, TArray<FContraryDebugTeleportPoint>& OutPoints)
 {
@@ -145,6 +172,11 @@ void CollectTeleportPoints(UWorld* World, TArray<FContraryDebugTeleportPoint>& O
 			}
 		}
 	}
+	FVector Entrance;
+	if (StationEntrance(World, Entrance))
+	{
+		OutPoints.Add({TEXT("Насосная станция"), Entrance, true, true});
+	}
 	// 4) Перед шлагбаумом задания: снаружи, на стороне ближайшего охранника (он и говорит с
 	// героем через закрытый шлагбаум). Ось X шлагбаума — поперёк забора.
 	for (TActorIterator<AQuestBarrier> It(World); It; ++It)
@@ -175,7 +207,7 @@ void CollectTeleportPoints(UWorld* World, TArray<FContraryDebugTeleportPoint>& O
 	}
 }
 
-bool TeleportPawnNear(APawn* Pawn, const FVector& Point, bool bExactFirst)
+bool TeleportPawnNear(APawn* Pawn, const FVector& Point, bool bExactFirst, bool bCheckFloorHeight)
 {
 	UWorld* World = Pawn ? Pawn->GetWorld() : nullptr;
 	if (!World)
@@ -198,7 +230,26 @@ bool TeleportPawnNear(APawn* Pawn, const FVector& Point, bool bExactFirst)
 		const FVector2D& Offset = Offsets[bExactFirst ? (Step + OffsetCount - 1) % OffsetCount : Step];
 		const float X = Point.X + Offset.X;
 		const float Y = Point.Y + Offset.Y;
-		const float Z = SpawnPlacement::ResolveSpawnZ(World, X, Y, HalfHeight + 10.0f, TEXT("DebugTP"), Pawn);
+		float Z;
+		if (bCheckFloorHeight)
+		{
+			// Метки оборудования находятся примерно в метре над полом. Короткая трасса
+			// начинается под навесом, так что телепорт работает и внутри радиоузла.
+			FHitResult Hit;
+			const FVector Start(X, Y, Point.Z + 30.0);
+			const FVector End(X, Y, Point.Z - 220.0);
+			if (!World->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility,
+				FCollisionQueryParams(SCENE_QUERY_STAT(PumpDebugFloor), true, Pawn))
+				|| Hit.bStartPenetrating || Hit.ImpactNormal.Z < 0.7 || Hit.ImpactPoint.Z > Point.Z - 35.0)
+			{
+				continue;
+			}
+			Z = Hit.ImpactPoint.Z + HalfHeight + 10.0f;
+		}
+		else
+		{
+			Z = SpawnPlacement::ResolveSpawnZ(World, X, Y, HalfHeight + 10.0f, TEXT("DebugTP"), Pawn);
+		}
 		if (Pawn->TeleportTo(FVector(X, Y, Z), Pawn->GetActorRotation(), /*bIsATest=*/false, /*bNoCheck=*/false))
 		{
 			if (UPawnMovementComponent* Move = Pawn->GetMovementComponent())
@@ -513,6 +564,33 @@ namespace
 		OutLocation = Center + Dir * (ToEdge + Outside);
 		return true;
 	}
+
+	// Восстанавливаем журнал как при загрузке: прыжки туда и обратно не выдают
+	// награду за образцы и не запускают запись или диалог поверх меню.
+	void RestorePumpStage(UQuestComponent* Quests, UChapter2Component* Chapter, EChapter2DebugPoint Point)
+	{
+		TArray<FQuest> Journal = Quests->GetQuests();
+		for (FQuest& Quest : Journal)
+		{
+			if (Quest.QuestId == Chapter2Ids::SamplesQuest) { Quest.State = EQuestState::TurnedIn; }
+		}
+		const bool bInvitation = Point == EChapter2DebugPoint::PumpInvitation;
+		const bool bRecorded = Point == EChapter2DebugPoint::PumpRecordingHeard;
+		FQuest Pump = bInvitation ? LastShift::MakeInvitation() : LastShift::MakeQuest();
+		Pump.State = EQuestState::Active;
+		if (Point == EChapter2DebugPoint::PumpPowerOn || bRecorded)
+		{
+			Pump.Progress = Pump.TargetCount;
+			Pump.State = bRecorded ? EQuestState::TurnedIn : EQuestState::Completed;
+		}
+		Journal.Add(Pump);
+		Quests->RestoreQuests(Journal, bRecorded ? NAME_None : Pump.QuestId);
+		UContrarySaveGame* Snapshot = NewObject<UContrarySaveGame>();
+		Chapter->WriteToSave(Snapshot);
+		Snapshot->bChapter2EndShown = true;
+		if (bRecorded) { Snapshot->StoryNotes.AddUnique(LastShift::Recording); }
+		Chapter->RestoreFromSave(Snapshot);
+	}
 }
 
 FString GetChapter2DebugPointLabel(EChapter2DebugPoint Point)
@@ -523,6 +601,10 @@ FString GetChapter2DebugPointLabel(EChapter2DebugPoint Point)
 		case EChapter2DebugPoint::SamplesTaken:      return TEXT("Глава 2: задание Веры взято (у края низины)");
 		case EChapter2DebugPoint::SamplesCollected:  return TEXT("Глава 2: все образцы собраны (перед наёмником)");
 		case EChapter2DebugPoint::MercenaryDefeated: return TEXT("Глава 2: наёмник побеждён (сдать задание Вере)");
+		case EChapter2DebugPoint::PumpInvitation:      return TEXT("Расспросить Веру о фотографии");
+		case EChapter2DebugPoint::PumpPowerOff:        return TEXT("Включить питание на насосной");
+		case EChapter2DebugPoint::PumpPowerOn:         return TEXT("Прослушать запись Сыча");
+		case EChapter2DebugPoint::PumpRecordingHeard:  return TEXT("После прослушивания — запись в КПК");
 	}
 	return FString();
 }
@@ -579,7 +661,18 @@ bool FindChapter2DebugSpot(UWorld* World, EChapter2DebugPoint Point, FVector& Ou
 			break;
 		}
 		case EChapter2DebugPoint::MercenaryDefeated:
+		case EChapter2DebugPoint::PumpInvitation:
 			break;
+		case EChapter2DebugPoint::PumpPowerOff:
+		case EChapter2DebugPoint::PumpPowerOn:
+		case EChapter2DebugPoint::PumpRecordingHeard:
+		{
+			const FName Tag = Point == EChapter2DebugPoint::PumpPowerOff ? LastShift::Generator : LastShift::Radio;
+			const ATargetPoint* Marker = World ? StationMarker(World, Tag) : nullptr;
+			if (!Marker) { return false; }
+			OutLocation = Marker->GetActorLocation();
+			return true;
+		}
 	}
 	// Последний выбор для любой точки — у Веры.
 	if (Vera)
@@ -604,6 +697,16 @@ bool SetStoryChapter2(APlayerCharacter* Player, EChapter2DebugPoint Point)
 		return false;
 	}
 
+	const bool bPump = Point >= EChapter2DebugPoint::PumpInvitation;
+	if (bPump)
+	{
+		FVector Spot;
+		if (!FindChapter2DebugSpot(World, Point, Spot) || !TeleportPawnNear(Player, Spot, true, Point != EChapter2DebugPoint::PumpInvitation))
+		{
+			UE_LOG(LogQA, Warning, TEXT("QA: STORY - нет доступного места для точки '%s'"), *GetChapter2DebugPointLabel(Point));
+			return false;
+		}
+	}
 	AContrarySurvivorPlayerController* PC = Cast<AContrarySurvivorPlayerController>(Player->GetController());
 	if (PC)
 	{
@@ -663,7 +766,7 @@ bool SetStoryChapter2(APlayerCharacter* Player, EChapter2DebugPoint Point)
 		Chapter2->GiveApparatus();
 		Chapter2->SyncSamplesTarget(); // сколько образцов — решает низина на уровне
 	}
-	if (Point == EChapter2DebugPoint::SamplesCollected || Point == EChapter2DebugPoint::MercenaryDefeated)
+	if (Point >= EChapter2DebugPoint::SamplesCollected)
 	{
 		// Образцы уровня — по их именам (подбор пишется в сохранение по имени); не хватает
 		// образцов на уровне — недостающие засчитываются под запасными именами.
@@ -688,13 +791,14 @@ bool SetStoryChapter2(APlayerCharacter* Player, EChapter2DebugPoint Point)
 		const FQuest* Samples = Chapter2->FindSamplesQuest();
 		bOk &= Samples && Samples->State == EQuestState::Completed;
 	}
-	if (Point == EChapter2DebugPoint::MercenaryDefeated)
+	if (Point >= EChapter2DebugPoint::MercenaryDefeated)
 	{
 		Chapter2->NotifyMercenaryDefeated();
 		// Записка из добычи наёмника — сразу в «Заметках» (правка Рината 26.10.2026): тела в этой
 		// точке нет, обыскивать некого.
 		Chapter2->AddNote(StoryNoteIds::MercenaryNote, /*bAnnounce=*/false);
 	}
+	if (bPump) { RestorePumpStage(Quests, Chapter2, Point); }
 	Chapter2->SyncStoryState(); // цель [230] и снаряжение в сумке — по новому журналу
 	Chapter2->RefreshSampleActors();
 
@@ -722,7 +826,7 @@ bool SetStoryChapter2(APlayerCharacter* Player, EChapter2DebugPoint Point)
 
 	// 4) На место точки — и всё в сохранение, чтобы «Продолжить» дало то же самое.
 	FVector Spot;
-	if (!FindChapter2DebugSpot(World, Point, Spot) || !TeleportPawnNear(Player, Spot, /*bExactFirst=*/true))
+	if (!bPump && (!FindChapter2DebugSpot(World, Point, Spot) || !TeleportPawnNear(Player, Spot, /*bExactFirst=*/true)))
 	{
 		UE_LOG(LogQA, Warning, TEXT("QA: STORY chapter2 - место точки не нашлось или занято, герой остался где был"));
 	}
@@ -1093,8 +1197,11 @@ void SContraryDebugMenu::RebuildContent()
 	AddHeader(TEXT("Глава 2"));
 	for (const ContraryDebugTools::EChapter2DebugPoint Point : { ContraryDebugTools::EChapter2DebugPoint::TalkToVera,
 		ContraryDebugTools::EChapter2DebugPoint::SamplesTaken, ContraryDebugTools::EChapter2DebugPoint::SamplesCollected,
-		ContraryDebugTools::EChapter2DebugPoint::MercenaryDefeated })
+		ContraryDebugTools::EChapter2DebugPoint::MercenaryDefeated, ContraryDebugTools::EChapter2DebugPoint::PumpInvitation,
+		ContraryDebugTools::EChapter2DebugPoint::PumpPowerOff, ContraryDebugTools::EChapter2DebugPoint::PumpPowerOn,
+		ContraryDebugTools::EChapter2DebugPoint::PumpRecordingHeard })
 	{
+		if (Point == ContraryDebugTools::EChapter2DebugPoint::PumpInvitation) { AddHeader(TEXT("Последняя смена — насосная станция")); }
 		AddButton(ContraryDebugTools::GetChapter2DebugPointLabel(Point), [WeakPC, PlayerOf, Point]()
 		{
 			const bool bOk = ContraryDebugTools::SetStoryChapter2(PlayerOf(WeakPC), Point);
@@ -1121,13 +1228,10 @@ void SContraryDebugMenu::RebuildContent()
 	ContraryDebugTools::CollectTeleportPoints(WeakPC.IsValid() ? WeakPC->GetWorld() : nullptr, Points);
 	for (const FContraryDebugTeleportPoint& Point : Points)
 	{
-		const FVector Location = Point.Location;
-		const FString Label = Point.Label;
-		const bool bExact = Point.bExact;
-		AddButton(Label, [WeakPC, PlayerOf, Location, Label, bExact]()
+		AddButton(Point.Label, [WeakPC, PlayerOf, Point]()
 		{
-			const bool bOk = ContraryDebugTools::TeleportPawnNear(PlayerOf(WeakPC), Location, bExact);
-			FQADebug::QA(WeakPC.Get(), FString::Printf(TEXT("QA: TELEPORT '%s' %s"), *Label, bOk ? TEXT("OK") : TEXT("FAIL")), /*bScreen=*/true);
+			const bool bOk = ContraryDebugTools::TeleportPawnNear(PlayerOf(WeakPC), Point.Location, Point.bExact, Point.bCheckFloorHeight);
+			FQADebug::QA(WeakPC.Get(), FString::Printf(TEXT("QA: TELEPORT '%s' %s"), *Point.Label, bOk ? TEXT("OK") : TEXT("FAIL")), /*bScreen=*/true);
 		});
 	}
 	if (Points.Num() == 0)

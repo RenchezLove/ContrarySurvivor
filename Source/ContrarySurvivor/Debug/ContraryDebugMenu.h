@@ -46,6 +46,8 @@ struct FContraryDebugTeleportPoint
 	// true — ставить ровно в точку (места вокруг пробуются только если она занята). Нужно
 	// точкам у забора: обычный сдвиг «рядом с точкой» перенёс бы героя на другую сторону.
 	bool bExact = false;
+	// У меток оборудования высокие крыши и навесы не считаются полом.
+	bool bCheckFloorHeight = false;
 };
 
 namespace ContraryDebugTools
@@ -64,7 +66,7 @@ namespace ContraryDebugTools
 	// Поставить пешку рядом с точкой: на землю и не внутрь преграды (пробует несколько мест
 	// вокруг точки). false — подходящего места не нашлось, пешка осталась где была.
 	// bExactFirst — сначала сама точка, места вокруг — только если она занята.
-	bool TeleportPawnNear(APawn* Pawn, const FVector& Point, bool bExactFirst = false);
+	bool TeleportPawnNear(APawn* Pawn, const FVector& Point, bool bExactFirst = false, bool bCheckFloorHeight = false);
 
 	// Сколько отступать от шлагбаума наружу для точки «перед шлагбаумом».
 	extern const float BarrierTeleportOutsideDistance;
@@ -105,7 +107,11 @@ namespace ContraryDebugTools
 		TalkToVera,        // ноутбук сдан учёному, идти к Вере (цель [230]); герой у учёного
 		SamplesTaken,      // задание взято, баллон и детектор в сумке; герой у края низины
 		SamplesCollected,  // все образцы собраны; герой недалеко от места появления наёмника
-		MercenaryDefeated  // наёмник побеждён; герой у Веры, осталось сдать задание
+		MercenaryDefeated, // наёмник побеждён; герой у Веры, осталось сдать задание
+		PumpInvitation,
+		PumpPowerOff,
+		PumpPowerOn,
+		PumpRecordingHeard
 	};
 
 	// Подпись кнопки меню для точки.
