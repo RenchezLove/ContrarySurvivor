@@ -110,7 +110,7 @@ void UMockAdWidget::BuildCodeTree()
 	CloseButton = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("CloseButton"));
 
 	UTextBlock* CloseLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("CloseText"));
-	CloseLabel->SetText(NSLOCTEXT("MockAd", "Close", "  Закрыть  "));
+	CloseLabel->SetText(NSLOCTEXT("MockAd", "ClosePadded", "  Закрыть  "));
 	CloseLabel->SetFont(FCoreStyle::GetDefaultFontStyle("Bold", 18));
 	CloseLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.05f, 0.05f, 0.05f, 1.0f)));
 	CloseButton->SetContent(CloseLabel);

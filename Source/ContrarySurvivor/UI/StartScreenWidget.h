@@ -439,6 +439,10 @@ protected:
 	virtual FReply NativeOnTouchEnded(const FGeometry& InGeometry, const FPointerEvent& InGestureEvent) override;
 
 private:
+	void RefreshLocalizedLogo();
+	UPROPERTY(Transient) TObjectPtr<class UVerticalBox> LocalizedLogo;
+	UPROPERTY(Transient) TObjectPtr<class UTextBlock> LocalizedLogoName;
+	UPROPERTY(Transient) TObjectPtr<class UTextBlock> LocalizedLogoGenre;
 	// Строит прежнее кодовое дерево (путь «ассета нет»). Имена кубиков = именам полей —
 	// те же, что генерирует коммандлет в WBP_StartScreen.
 	void BuildCodeTree();

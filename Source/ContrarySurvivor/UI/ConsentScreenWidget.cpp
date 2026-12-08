@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySurvivor/UI/ConsentScreenWidget.h"
+#include "ContrarySurvivor/Ads/ContraryAdSettings.h"
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA: предупреждения о недостающих кубиках
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
@@ -65,7 +66,7 @@ void UConsentScreenWidget::NativeOnInitialized()
 		PolicyButton->OnClicked.AddDynamic(this, &UConsentScreenWidget::HandlePolicyClicked);
 	}
 
-	if (!bDesignerTree)
+	if (!bDesignerTree || !UContraryAdSettings::Get().bAdvertisingEnabled)
 	{
 		ApplyStyle(FConsentScreenStyle());
 	}
@@ -182,7 +183,12 @@ void UConsentScreenWidget::ApplyStyle(const FConsentScreenStyle& Style)
 	}
 
 	UTextBlock* const Bodies[] = { Body1Text.Get(), Body2Text.Get(), Body3Text.Get() };
-	const FText BodyTexts[] = { Style.BodyText1, Style.BodyText2, Style.BodyText3 };
+	const bool bHasAds = UContraryAdSettings::Get().bAdvertisingEnabled;
+    const FText BodyTexts[] = {
+        bHasAds ? Style.BodyText1 : NSLOCTEXT("StoreConsent", "Analytics", "С вашего согласия GameAnalytics и MyTracker будут получать сведения об устройстве и игровых событиях, чтобы разработчик мог улучшать игру."),
+        bHasAds ? NSLOCTEXT("StoreConsent", "AdAndAnalyticsProviders", "Рекламу показывает Рекламная сеть Яндекса. GameAnalytics и MyTracker обрабатывают игровые события и сведения об устройстве с вашего согласия.") : NSLOCTEXT("StoreConsent", "Choice", "Вы можете отказаться и играть без передачи статистики."),
+        bHasAds ? Style.BodyText3 : FText::GetEmpty()
+    };
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(Bodies); ++Index)
 	{
 		UTextBlock* Block = Bodies[Index];
@@ -190,7 +196,7 @@ void UConsentScreenWidget::ApplyStyle(const FConsentScreenStyle& Style)
 		{
 			continue;
 		}
-		if (bDesignerTree && !Block->GetText().IsEmpty())
+		if (bHasAds && Index != 1 && bDesignerTree && !Block->GetText().IsEmpty())
 		{
 			continue; // текст И видимость абзаца — как расставил владелец в ассете
 		}

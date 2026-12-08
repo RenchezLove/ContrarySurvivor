@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySurvivor/UI/PauseMenuWidget.h"
+#include "ContrarySurvivor/UI/GameLanguage.h"
 #include "ContrarySurvivor/Analytics/DataConsentSettings.h"   // Б6: подписи строк паузы
 #include "ContrarySurvivor/Analytics/DataConsentSubsystem.h"  // Б6: согласие, политика, версия
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA: предупреждения о недостающих кубиках
@@ -71,6 +72,8 @@ void UPauseMenuWidget::NativeOnInitialized()
 	// Подпись «В главное меню» тоже перебивается переспросом («Да, выйти») — запоминаем и её,
 	// иначе отменённый вопрос оставил бы в кубике слова кода вместо текста владельца.
 	ContraryOwnerText::Remember(MainMenuText, OriginalMainMenuText);
+
+	UMenuLanguagePicker::Attach(WidgetTree);
 
 	// Клики — в обоих путях (в WBP кнопки пришли из дизайнера, обработчики всё равно наши).
 	if (ResumeButton)

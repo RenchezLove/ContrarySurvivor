@@ -34,6 +34,10 @@ public:
 	// Доступ по месту использования (объект настроек по умолчанию; всегда есть).
 	static const UContraryAdSettings& Get() { return *GetDefault<UContraryAdSettings>(); }
 
+    // Separate store builds can turn off ad requests until their placements are approved.
+    UPROPERTY(Config)
+    bool bAdvertisingEnabled = true;
+
 	// === Полноэкранный показ после задания про бандитов ===
 
 	UPROPERTY(config, EditAnywhere, Category = "Полноэкранный показ после задания про бандитов", meta = (

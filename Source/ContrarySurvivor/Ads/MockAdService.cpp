@@ -181,7 +181,7 @@ IAdService* AdService::Get(const UObject* WorldContextObject)
 {
 	const UWorld* World = WorldContextObject ? WorldContextObject->GetWorld() : nullptr;
 	UGameInstance* GI = World ? World->GetGameInstance() : nullptr;
-	if (!GI)
+	if (!GI || !UContraryAdSettings::Get().bAdvertisingEnabled)
 	{
 		return nullptr;
 	}

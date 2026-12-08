@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySurvivor/UI/StartScreenWidget.h"
+#include "ContrarySurvivor/UI/GameLanguage.h"
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA: предупреждения о недостающих кубиках
 #include "ContrarySurvivor/UI/OwnerTextGuard.h" // подписи владельца код не перезаписывает
 #include "ContrarySurvivor/Analytics/DataConsentSettings.h"  // подпись строки политики
@@ -90,6 +91,9 @@ void UStartScreenWidget::NativeOnInitialized()
 		BuildCodeTree();
 	}
 
+	UMenuLanguagePicker::Attach(WidgetTree);
+	UGameLanguage::OnChanged.AddUObject(this, &UStartScreenWidget::RefreshLocalizedLogo);
+
 	// Клики — в обоих путях (в WBP кнопки пришли из дизайнера, обработчики всё равно наши).
 	if (ContinueButton)
 	{
@@ -134,6 +138,49 @@ void UStartScreenWidget::NativeConstruct()
 	// политики) и видимость пунктов освежаются при каждом появлении на экране (паттерн
 	// UPauseMenuWidget::NativeConstruct).
 	RefreshMenuExtras();
+}
+
+void UStartScreenWidget::RefreshLocalizedLogo()
+{
+    if (!LogoImage || CachedStyle.LogoTexture.IsNull()) return;
+    auto* ParentCanvas = Cast<UCanvasPanel>(LogoImage->GetParent());
+    auto* OriginalSlot = Cast<UCanvasPanelSlot>(LogoImage->Slot);
+    if (!ParentCanvas || !OriginalSlot) return;
+
+    const FString Language = UGameLanguage::Current();
+    const bool bRussian = Language == TEXT("ru");
+    LogoImage->SetVisibility(bRussian ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+    if (!LocalizedLogo && !bRussian)
+    {
+        LocalizedLogo = WidgetTree->ConstructWidget<UVerticalBox>();
+        ParentCanvas->AddChildToCanvas(LocalizedLogo);
+        auto MakeLine = [&](int32 Size, FName Typeface, FLinearColor Color)
+        {
+            UTextBlock* Line = WidgetTree->ConstructWidget<UTextBlock>();
+            Line->SetFont(FCoreStyle::GetDefaultFontStyle(Typeface, Size));
+            Line->SetColorAndOpacity(Color);
+            UVerticalBoxSlot* LineSlot = LocalizedLogo->AddChildToVerticalBox(Line);
+            LineSlot->SetHorizontalAlignment(HAlign_Center);
+            return Line;
+        };
+        LocalizedLogoName = MakeLine(102, TEXT("Bold"), FLinearColor::White);
+        LocalizedLogoGenre = MakeLine(34, TEXT("Regular"), FLinearColor(1.f,.40f,.13f));
+    }
+    if (!LocalizedLogo) return;
+    LocalizedLogo->SetVisibility(bRussian ? ESlateVisibility::Collapsed : ESlateVisibility::HitTestInvisible);
+    if (bRussian) return;
+    auto* NewSlot = CastChecked<UCanvasPanelSlot>(LocalizedLogo->Slot);
+    NewSlot->SetLayout(OriginalSlot->GetLayout());
+    const FVector2D OriginalSize = OriginalSlot->GetSize();
+    const FVector2D OriginalPosition = OriginalSlot->GetPosition();
+    const FVector2D OriginalAlignment = OriginalSlot->GetAlignment();
+    // Centre both lines inside the logo area, respecting the designer's position and anchors.
+    const FVector2D TextSize(OriginalSize.X, 185.f);
+    NewSlot->SetAlignment(FVector2D::ZeroVector);
+    NewSlot->SetPosition(OriginalPosition - OriginalSize * OriginalAlignment + (OriginalSize - TextSize) * .5f);
+    NewSlot->SetSize(TextSize);
+    LocalizedLogoName->SetText(FText::AsCultureInvariant(Language == TEXT("zh-Hans") ? TEXT("迷雾荒原") : TEXT("MAREVO")));
+    LocalizedLogoGenre->SetText(FText::AsCultureInvariant(Language == TEXT("zh-Hans") ? TEXT("生存冒险") : TEXT("SURVIVAL")));
 }
 
 void UStartScreenWidget::BuildCodeTree()
@@ -391,6 +438,7 @@ void UStartScreenWidget::ApplyStyle(const FStartScreenStyle& Style)
 	// Новый стиль применяется в ТЕКУЩЕМ режиме (обычный выбор либо переспрос «Новая игра»):
 	// иначе повторный ApplyStyle (например, из редактора) сбросил бы открытый переспрос.
 	bConfirmingNewGame ? ApplyConfirmLabels(Style) : ApplyChoiceLabels(Style);
+	RefreshLocalizedLogo();
 }
 
 void UStartScreenWidget::CaptureOwnerCaptions()

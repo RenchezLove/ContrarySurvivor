@@ -55,8 +55,9 @@ namespace ContraryDialogue
         for (int32 Index = 0; Index < Text.Len(); ++Index)
         {
             const TCHAR C = Text[Index];
-            if ((C == TCHAR('.') || C == TCHAR('!') || C == TCHAR('?') || C == TCHAR(0x2026))
-                && (Index + 1 == Text.Len() || FChar::IsWhitespace(Text[Index + 1])))
+            const bool bChineseEnd = C == TCHAR(0x3002) || C == TCHAR(0xFF01) || C == TCHAR(0xFF1F);
+            if (bChineseEnd || ((C == TCHAR('.') || C == TCHAR('!') || C == TCHAR('?') || C == TCHAR(0x2026))
+                && (Index + 1 == Text.Len() || FChar::IsWhitespace(Text[Index + 1]))))
             {
                 Sentences.Add(Text.Mid(Start, Index - Start + 1).TrimStartAndEnd());
                 Start = Index + 1;
@@ -73,7 +74,7 @@ namespace ContraryDialogue
             {
                 Result.Add(Page); Page.Reset(); Count = 0;
             }
-            if (!Page.IsEmpty()) Page += TEXT(" ");
+            if (!Page.IsEmpty() && Page[Page.Len() - 1] < TCHAR(0x3000)) Page += TEXT(" ");
             Page += Sentence; ++Count;
         }
         if (!Page.IsEmpty() || Result.IsEmpty()) Result.Add(Page);

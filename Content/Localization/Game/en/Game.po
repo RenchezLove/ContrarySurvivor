@@ -1,0 +1,4383 @@
+﻿# Game English translation.
+# Fill out your copyright notice in the Description page of Project Settings.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Game\n"
+"POT-Creation-Date: 2026-12-08 12:30\n"
+"PO-Revision-Date: 2026-12-08 12:30\n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Key:	Cap
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t1_head.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t1_head.DisplayText
+msgctxt "Items,Cap"
+msgid "Кепка"
+msgstr "Cap"
+
+#. Key:	Pants
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t1_pants.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t1_pants.DisplayText
+msgctxt "Items,Pants"
+msgid "Штаны"
+msgstr "Trousers"
+
+#. Key:	LeatherJacket
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t1_torso.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t1_torso.DisplayText
+msgctxt "Items,LeatherJacket"
+msgid "Кожаная куртка"
+msgstr "Leather jacket"
+
+#. Key:	BanditHat
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t2_head.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t2_head.DisplayText
+msgctxt "Items,BanditHat"
+msgid "Бандитская шапка"
+msgstr "Bandit's cap"
+
+#. Key:	BanditPants
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t2_pants.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t2_pants.DisplayText
+msgctxt "Items,BanditPants"
+msgid "Штаны бандита"
+msgstr "Bandit's trousers"
+
+#. Key:	BanditJacket
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t2_torso.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t2_torso.DisplayText
+msgctxt "Items,BanditJacket"
+msgid "Куртка бандита"
+msgstr "Bandit's jacket"
+
+#. Key:	Helmet
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t3_head.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t3_head.DisplayText
+msgctxt "Items,Helmet"
+msgid "Шлем"
+msgstr "Helmet"
+
+#. Key:	MilitaryPants
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t3_pants.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t3_pants.DisplayText
+msgctxt "Items,MilitaryPants"
+msgid "Военные штаны"
+msgstr "Military trousers"
+
+#. Key:	MilitaryJacket
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t3_torso.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t3_torso.DisplayText
+msgctxt "Items,MilitaryJacket"
+msgid "Военная куртка"
+msgstr "Military jacket"
+
+#. Key:	QuestGuardRadio
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.guard_radio.DisplayText
+#: /Game/Data/DT_Items.DT_Items.guard_radio.DisplayText
+msgctxt "Items,QuestGuardRadio"
+msgid "Рация"
+msgstr "Radio"
+
+#. Key:	ShotgunTOZ34
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.shotgun_toz34.DisplayText
+#: /Game/Data/DT_Items.DT_Items.shotgun_toz34.DisplayText
+msgctxt "Items,ShotgunTOZ34"
+msgid "Двустволка"
+msgstr "Double-barrel shotgun"
+
+#. Key:	DC7825C240FEB6E5DEEC1F8693ABF8D4
+#. SourceLocation:	/Game/UI/WBP_BaseAnnounce.WBP_BaseAnnounce_C:WidgetTree.DigitText.Text
+#: /Game/UI/WBP_BaseAnnounce.WBP_BaseAnnounce_C:WidgetTree.DigitText.Text
+msgctxt ",DC7825C240FEB6E5DEEC1F8693ABF8D4"
+msgid "3"
+msgstr "3"
+
+#. Key:	FA133FBA42714F77D4EED69D09C03D23
+#. SourceLocation:	/Game/UI/WBP_BaseAnnounce.WBP_BaseAnnounce_C:WidgetTree.LineText.Text
+#: /Game/UI/WBP_BaseAnnounce.WBP_BaseAnnounce_C:WidgetTree.LineText.Text
+msgctxt ",FA133FBA42714F77D4EED69D09C03D23"
+msgid "Лагерь бандитов. Эти выглядят ещё более опытными"
+msgstr "Bandit camp. This lot look even more experienced."
+
+#. Key:	3BE54B1C470C4E067E1EA285ADE0D996
+#. SourceLocation:	/Game/UI/WBP_Consent.WBP_Consent_C:WidgetTree.Body1Text.Text
+#: /Game/UI/WBP_Consent.WBP_Consent_C:WidgetTree.Body1Text.Text
+msgctxt ",3BE54B1C470C4E067E1EA285ADE0D996"
+msgid "Игру делает один человек. И что бы я понимал, где игроку тяжело, игра передаёт обезличенные сведения: модель телефона, версию системы, язык, страну, рекламный идентификатор устройства и игровые события — например, начало игры, смерть, покупку в магазине, просмотр рекламного ролика."
+msgstr "I make this game on my own. To understand where players struggle, the game sends anonymized information: phone model, system version, language, country, device advertising ID and game events such as starting a game, dying, shopping or watching an ad."
+
+#. Key:	94FE2BE3446A8A121E754FB4A803A97B
+#. SourceLocation:	/Game/UI/WBP_Consent.WBP_Consent_C:WidgetTree.Body2Text.Text
+#: /Game/UI/WBP_Consent.WBP_Consent_C:WidgetTree.Body2Text.Text
+msgctxt ",94FE2BE3446A8A121E754FB4A803A97B"
+msgid "НИКОГДА НЕ СОБИРАЮТСЯ:  Имя, телефон, почта, контакты,  местоположение "
+msgstr "NEVER COLLECTED: your name, phone number, email, contacts or location."
+
+#. Key:	4BEC2E964C4A939B2BBAF6B06783B513
+#. SourceLocation:	/Game/UI/WBP_DailyReward.WBP_DailyReward_C:WidgetTree.DoubleSubText.Text
+#: /Game/UI/WBP_DailyReward.WBP_DailyReward_C:WidgetTree.DoubleSubText.Text
+msgctxt ",4BEC2E964C4A939B2BBAF6B06783B513"
+msgid "50 монет вместо 25 за просмотр ролика"
+msgstr "Watch an ad for 50 coins instead of 25"
+
+#. Key:	5B8C28C14A59ACDEE72ED7891C20857A
+#. SourceLocation:	/Game/UI/WBP_DailyReward.WBP_DailyReward_C:WidgetTree.RewardText.Text
+#: /Game/UI/WBP_DailyReward.WBP_DailyReward_C:WidgetTree.RewardText.Text
+msgctxt ",5B8C28C14A59ACDEE72ED7891C20857A"
+msgid "+25 монет"
+msgstr "+25 coins"
+
+#. Key:	83D6DBE34F4A4F1155156FA17FA82ECD
+#. SourceLocation:	/Game/UI/WBP_DailyReward.WBP_DailyReward_C:WidgetTree.StreakText.Text
+#: /Game/UI/WBP_DailyReward.WBP_DailyReward_C:WidgetTree.StreakText.Text
+msgctxt ",83D6DBE34F4A4F1155156FA17FA82ECD"
+msgid "День серии: 1"
+msgstr "Streak: day 1"
+
+#. Key:	D00C11284F86F6BC03DADA955775497D
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.ConsumablesLineText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.ConsumablesLineText.Text
+msgctxt ",D00C11284F86F6BC03DADA955775497D"
+msgid "Половина потерянного останется мешком на месте гибели."
+msgstr "Half of what you lose will be left in a bag where you fell."
+
+#. Key:	8257651145E43928E5A45BA76B8B3CD9
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KeyHintText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KeyHintText.Text
+msgctxt ",8257651145E43928E5A45BA76B8B3CD9"
+msgid "Enter / Пробел — возродиться"
+msgstr "Enter / Space — Respawn"
+
+#. Key:	A49E55D243AE0D69181F30B69364B608
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KillerLabel.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KillerLabel.Text
+msgctxt ",A49E55D243AE0D69181F30B69364B608"
+msgid "Убийца"
+msgstr "Killed by"
+
+#. Key:	4DB3912F464406EE8608F6974773B2A6
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KillerText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KillerText.Text
+msgctxt ",4DB3912F464406EE8608F6974773B2A6"
+msgid "—"
+msgstr "—"
+
+#. Key:	91B923404DC06F8E8F2C778242F0E960
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KillsLabel.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KillsLabel.Text
+msgctxt ",91B923404DC06F8E8F2C778242F0E960"
+msgid "Врагов убито"
+msgstr "Enemies defeated"
+
+#. Key:	1F79E39A4D063143E4D5D2BF2EEE7AAA
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KillsText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.KillsText.Text
+msgctxt ",1F79E39A4D063143E4D5D2BF2EEE7AAA"
+msgid "0"
+msgstr "0"
+
+#. Key:	1C6A2CE548164DA663D17384163CC4BD
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LifetimeLabel.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LifetimeLabel.Text
+msgctxt ",1C6A2CE548164DA663D17384163CC4BD"
+msgid "Прожито"
+msgstr "Time survived"
+
+#. Key:	B55E324C4AD453F603360C9F57F66354
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LifetimeText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LifetimeText.Text
+msgctxt ",B55E324C4AD453F603360C9F57F66354"
+msgid "00:00"
+msgstr "00:00"
+
+#. Key:	15CA90EB49C1979AA1FA30B0B2292ACC
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LossHeaderText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LossHeaderText.Text
+msgctxt ",15CA90EB49C1979AA1FA30B0B2292ACC"
+msgid "БУДЕТ ПОТЕРЯНО"
+msgstr "YOU WILL LOSE"
+
+#. Key:	30213B6F453CA68FCF8EA8A211929329
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LossMoneyText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LossMoneyText.Text
+msgctxt ",30213B6F453CA68FCF8EA8A211929329"
+msgid "−0 монет"
+msgstr "−0 coins"
+
+#. Key:	527D69DA46377EE09AAC00B084D439B0
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LossMoreText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.LossMoreText.Text
+msgctxt ",527D69DA46377EE09AAC00B084D439B0"
+msgid "и ещё 3 предметов"
+msgstr "and 3 more items"
+
+#. Key:	FCD4DCBC4D724DD3AEC940ABEC7D99AF
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.MoneyLabel.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.MoneyLabel.Text
+msgctxt ",FCD4DCBC4D724DD3AEC940ABEC7D99AF"
+msgid "Монеты"
+msgstr "Coins"
+
+#. Key:	5CA4B5EC494D7C99EC0F368600CE40A6
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.MoneyLossText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.MoneyLossText.Text
+msgctxt ",5CA4B5EC494D7C99EC0F368600CE40A6"
+msgid "−50% монет — если возродиться без просмотра ролика."
+msgstr "Lose 50% of your coins if you respawn without watching an ad."
+
+#. Key:	90E683734769A56A193A8082658A9CF9
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.MoneyText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.MoneyText.Text
+msgctxt ",90E683734769A56A193A8082658A9CF9"
+msgid "0"
+msgstr "0"
+
+#. Key:	EAD8305D4AF76EB1D4280D90E82B03AB
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.QuestsLabel.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.QuestsLabel.Text
+msgctxt ",EAD8305D4AF76EB1D4280D90E82B03AB"
+msgid "Квестов выполнено"
+msgstr "Quests completed"
+
+#. Key:	A8685D6042324EBAD7ECC08B6B83A044
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.QuestsText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.QuestsText.Text
+msgctxt ",A8685D6042324EBAD7ECC08B6B83A044"
+msgid "0"
+msgstr "0"
+
+#. Key:	771B2051470761CB3B1B10A925DFE59C
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.RespawnLabel.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.RespawnLabel.Text
+msgctxt ",771B2051470761CB3B1B10A925DFE59C"
+msgid "ВОЗРОДИТЬСЯ"
+msgstr "RESPAWN"
+
+#. Key:	86AE6351426A1F3BF085BA9EDB3A5B60
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.RespawnLineText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.RespawnLineText.Text
+msgctxt ",86AE6351426A1F3BF085BA9EDB3A5B60"
+msgid "Возрождение у костра в деревне."
+msgstr "Respawn at the village campfire."
+
+#. Key:	4426E99A40380BBC04165083DFCE6839
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.RespawnSubText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.RespawnSubText.Text
+msgctxt ",4426E99A40380BBC04165083DFCE6839"
+msgid "Потеряешь 7 предм. и 100 монет"
+msgstr "You will lose 7 items and 100 coins"
+
+#. Key:	23E65C0945F7BD5BD9568EA49C5EFB23
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.SaveBackpackLabel.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.SaveBackpackLabel.Text
+msgctxt ",23E65C0945F7BD5BD9568EA49C5EFB23"
+msgid "СПАСТИ РЮКЗАК"
+msgstr "SAVE BACKPACK"
+
+#. Key:	7C0A0F30464292F9DF768EB5384F622D
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.SaveBackpackSubText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.SaveBackpackSubText.Text
+msgctxt ",7C0A0F30464292F9DF768EB5384F622D"
+msgid "Сохранить 6 предм. и 90 монет — за просмотр ролика"
+msgstr "Watch an ad to keep 6 items and 90 coins"
+
+#. Key:	CCF4868244D49667AAF1C18CE584DA55
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.SavedLineText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.SavedLineText.Text
+msgctxt ",CCF4868244D49667AAF1C18CE584DA55"
+msgid "Снаряжение, оружие и важные предметы сохранены."
+msgstr "Your gear, weapons and key items are safe."
+
+#. Key:	BEF4611F43A408FEB35DD89A2751EEBE
+#. SourceLocation:	/Game/UI/WBP_Death.WBP_Death_C:WidgetTree.TitleText.Text
+#: /Game/UI/WBP_Death.WBP_Death_C:WidgetTree.TitleText.Text
+msgctxt ",BEF4611F43A408FEB35DD89A2751EEBE"
+msgid "ВЫ ПОГИБЛИ"
+msgstr "YOU DIED"
+
+#. Key:	0882159D4E080A81B959979E7E06AB28
+#. SourceLocation:	/Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.AcceptText.Text
+#: /Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.AcceptText.Text
+msgctxt ",0882159D4E080A81B959979E7E06AB28"
+msgid "[ Принять ]"
+msgstr "[ Accept ]"
+
+#. Key:	A092BC3245B65145780EEEBF43087624
+#. SourceLocation:	/Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.CloseText.Text
+#: /Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.CloseText.Text
+msgctxt ",A092BC3245B65145780EEEBF43087624"
+msgid "[ Закрыть ]"
+msgstr "[ Close ]"
+
+#. Key:	B4315EFE48BF50993B5B01929D12E65D
+#. SourceLocation:	/Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.DeclineText.Text
+#: /Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.DeclineText.Text
+msgctxt ",B4315EFE48BF50993B5B01929D12E65D"
+msgid "[ Отказаться ]"
+msgstr "[ Decline ]"
+
+#. Key:	853A60BB4F5D3BB99EE9B1B96071856E
+#. SourceLocation:	/Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.DialogCloseCrossText.Text
+#: /Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.DialogCloseCrossText.Text
+msgctxt ",853A60BB4F5D3BB99EE9B1B96071856E"
+msgid "×"
+msgstr "×"
+
+#. Key:	B3F928BB4094470EECDBF283D696B57A
+#. SourceLocation:	/Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.NPCNameText.Text
+#: /Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.NPCNameText.Text
+msgctxt ",B3F928BB4094470EECDBF283D696B57A"
+msgid "СТАРОСТА"
+msgstr "VILLAGE ELDER"
+
+#. Key:	35A8FC8346AEF017EECD3DA9590DE733
+#. SourceLocation:	/Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.ReplicaText.Text
+#: /Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.ReplicaText.Text
+msgctxt ",35A8FC8346AEF017EECD3DA9590DE733"
+msgid "Реплика старосты."
+msgstr "The elder speaks."
+
+#. Key:	A85554D14400E5B468A370BB3CB2878D
+#. SourceLocation:	/Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.TurnInText.Text
+#: /Game/UI/WBP_Dialog.WBP_Dialog_C:WidgetTree.TurnInText.Text
+msgctxt ",A85554D14400E5B468A370BB3CB2878D"
+msgid "[ Сдать (+0) ]"
+msgstr "[ Turn in (+0) ]"
+
+#. Key:	46C9AFCE497E1A37C2DAC089C1521BEB
+#. SourceLocation:	/Game/UI/WBP_EndOfStory.WBP_EndOfStory_C:WidgetTree.MessageText.Text
+#: /Game/UI/WBP_EndOfStory.WBP_EndOfStory_C:WidgetTree.MessageText.Text
+msgctxt ",46C9AFCE497E1A37C2DAC089C1521BEB"
+msgid "Здесь заканчивается сюжет текущей версии игры. Продолжение - в следующих обновлениях. Игру делает один человек и мне важно Ваше мнение. Нашли ошибку, хотите поддрежать или предложить свои идеи - жмите \"Написать мне\". Буду рад с Вами пообщаться. Приятной игры и до встречи в следющих обновлениях!"
+msgstr "This is the end of the story for now. It will continue in future updates. I make this game on my own, and your feedback matters. If you have an idea, found a bug or want to support the game, tap “Contact me”. I'd love to hear from you. Enjoy the game and see you in the next update!"
+
+#. Key:	477C68C34E095679A521C3AAC4431CEC
+#. SourceLocation:	/Game/UI/WBP_EndOfStory.WBP_EndOfStory_C:WidgetTree.PlayButtonText.Text
+#: /Game/UI/WBP_EndOfStory.WBP_EndOfStory_C:WidgetTree.PlayButtonText.Text
+msgctxt ",477C68C34E095679A521C3AAC4431CEC"
+msgid "Играть дальше"
+msgstr "Keep playing"
+
+#. Key:	DD20BED34709D986DFE17891BC74CBF0
+#. SourceLocation:	/Game/UI/WBP_EndOfStory.WBP_EndOfStory_C:WidgetTree.StatusText.Text
+#: /Game/UI/WBP_EndOfStory.WBP_EndOfStory_C:WidgetTree.StatusText.Text
+msgctxt ",DD20BED34709D986DFE17891BC74CBF0"
+msgid "Канал скоро появится"
+msgstr "Channel coming soon"
+
+#. Key:	7AB4D7FA441ABD40B2A79996EA0F5F52
+#. SourceLocation:	/Game/UI/WBP_EndOfStory.WBP_EndOfStory_C:WidgetTree.WriteButtonText.Text
+#: /Game/UI/WBP_EndOfStory.WBP_EndOfStory_C:WidgetTree.WriteButtonText.Text
+msgctxt ",7AB4D7FA441ABD40B2A79996EA0F5F52"
+msgid "Написать мне"
+msgstr "Contact me"
+
+#. Key:	3AA838EE496EBF083E646A8BE9B698F7
+#. SourceLocation:	/Game/UI/WBP_InteractPrompt.WBP_InteractPrompt_C:WidgetTree.PromptText.Text
+#: /Game/UI/WBP_InteractPrompt.WBP_InteractPrompt_C:WidgetTree.PromptText.Text
+msgctxt ",3AA838EE496EBF083E646A8BE9B698F7"
+msgid "E — подобрать"
+msgstr "E — Pick up"
+
+#. Key:	097CDEC94E1495FAFD8592B770C33C90
+#. SourceLocation:	/Game/UI/WBP_Intro.WBP_Intro_C:WidgetTree.LineText.Text
+#: /Game/UI/WBP_Intro.WBP_Intro_C:WidgetTree.LineText.Text
+msgctxt ",097CDEC94E1495FAFD8592B770C33C90"
+msgid "Строка интро."
+msgstr "Intro text."
+
+#. Key:	CA5A364B45A38ECC3D5CD8A261EDE68E
+#. SourceLocation:	/Game/UI/WBP_Intro.WBP_Intro_C:WidgetTree.SkipHintText.Text
+#: /Game/UI/WBP_Intro.WBP_Intro_C:WidgetTree.SkipHintText.Text
+msgctxt ",CA5A364B45A38ECC3D5CD8A261EDE68E"
+msgid "Зажми, чтобы пропустить"
+msgstr "Hold to skip"
+
+#. Key:	80FFC6D44F3D1A8588FD0ABB67727A42
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.BackpackHeaderText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.BackpackHeaderText.Text
+msgctxt ",80FFC6D44F3D1A8588FD0ABB67727A42"
+msgid "РЮКЗАК"
+msgstr "BACKPACK"
+
+#. Key:	4B0FC9424D9563E0F17DF9AFD359F5A0
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.CloseLabel.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.CloseLabel.Text
+msgctxt ",4B0FC9424D9563E0F17DF9AFD359F5A0"
+msgid "Закрыть "
+msgstr "Close"
+
+#. Key:	CA1B90F942221E37338394AEE032FFAF
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.EquipHeaderText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.EquipHeaderText.Text
+msgctxt ",CA1B90F942221E37338394AEE032FFAF"
+msgid "ЭКИПИРОВКА"
+msgstr "EQUIPMENT"
+
+#. Key:	A90762B74D0FB420120CF297442DBC2F
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.HeaderText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.HeaderText.Text
+msgctxt ",A90762B74D0FB420120CF297442DBC2F"
+msgid "Инвентарь"
+msgstr "Inventory"
+
+#. Key:	56224AE7444A73A7E0980A8D15BDDA6B
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.HeadSlotButtonCaption.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.HeadSlotButtonCaption.Text
+msgctxt ",56224AE7444A73A7E0980A8D15BDDA6B"
+msgid "Голова"
+msgstr "Head"
+
+#. Key:	FD2B76C940F4FE5F096284BA1FC4A2FF
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.HeadSlotText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.HeadSlotText.Text
+msgctxt ",FD2B76C940F4FE5F096284BA1FC4A2FF"
+msgid "(пусто)"
+msgstr "(empty)"
+
+#. Key:	3FFDDFEF418D3123C2A163AE2AD6887E
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.InvHungerText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.InvHungerText.Text
+msgctxt ",3FFDDFEF418D3123C2A163AE2AD6887E"
+msgid "100 из 100"
+msgstr "100 / 100"
+
+#. Key:	8469E17748E761EEB5611286B47E7B48
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.InvMoneyText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.InvMoneyText.Text
+msgctxt ",8469E17748E761EEB5611286B47E7B48"
+msgid "0"
+msgstr "0"
+
+#. Key:	D63EF1574AE54DF5E89C94B9D18632F4
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.InvThirstText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.InvThirstText.Text
+msgctxt ",D63EF1574AE54DF5E89C94B9D18632F4"
+msgid "100 из 100"
+msgstr "100 / 100"
+
+#. Key:	177FBE774D669A2D14600290D3AADB0D
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.LegsSlotButtonCaption.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.LegsSlotButtonCaption.Text
+msgctxt ",177FBE774D669A2D14600290D3AADB0D"
+msgid "Штаны"
+msgstr "Trousers"
+
+#. Key:	DCE8EAE9413B4A412D703EB4DF90568E
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.LegsSlotText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.LegsSlotText.Text
+msgctxt ",DCE8EAE9413B4A412D703EB4DF90568E"
+msgid "(пусто)"
+msgstr "(empty)"
+
+#. Key:	51A61268446BBB24FC8A1CA7D94452C9
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.LongSlotText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.LongSlotText.Text
+msgctxt ",51A61268446BBB24FC8A1CA7D94452C9"
+msgid "Основное — пусто"
+msgstr "Primary — empty"
+
+#. Key:	D78A393D4D1E4E99CE465CAFB39C6E13
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.MeleeSlotText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.MeleeSlotText.Text
+msgctxt ",D78A393D4D1E4E99CE465CAFB39C6E13"
+msgid "Пусто"
+msgstr "Empty"
+
+#. Key:	1D3714D34712F1C0450B5A99931D9F7E
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.ProtectionLabel.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.ProtectionLabel.Text
+msgctxt ",1D3714D34712F1C0450B5A99931D9F7E"
+msgid "Защита"
+msgstr "Protection"
+
+#. Key:	4D83CDA44861BF8732F449921A7CBD3B
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.ProtectionText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.ProtectionText.Text
+msgctxt ",4D83CDA44861BF8732F449921A7CBD3B"
+msgid "0%"
+msgstr "0%"
+
+#. Key:	47A87BF143AF32F97EC6AC8BA3A1B40E
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.RangedSlotText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.RangedSlotText.Text
+msgctxt ",47A87BF143AF32F97EC6AC8BA3A1B40E"
+msgid "Пусто"
+msgstr "Empty"
+
+#. Key:	AA45421847822DDCE3E205AF3BD66B0B
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.TorsoSlotButtonCaption.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.TorsoSlotButtonCaption.Text
+msgctxt ",AA45421847822DDCE3E205AF3BD66B0B"
+msgid "Торс"
+msgstr "Torso"
+
+#. Key:	8D533A4645536F0A45993D9EF458EE36
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.TorsoSlotText.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.TorsoSlotText.Text
+msgctxt ",8D533A4645536F0A45993D9EF458EE36"
+msgid "(пусто)"
+msgstr "(empty)"
+
+#. Key:	5D8B3B4E4D155EDCFCDC02A2A52670A2
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.WeaponLabel.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.WeaponLabel.Text
+msgctxt ",5D8B3B4E4D155EDCFCDC02A2A52670A2"
+msgid "ОРУЖИЕ"
+msgstr "WEAPONS"
+
+#. Key:	191E8AEA4C3F615E2DA9439BB37794A0
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.WeaponLabel_1.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.WeaponLabel_1.Text
+msgctxt ",191E8AEA4C3F615E2DA9439BB37794A0"
+msgid "ОГНЕСТРЕЛЬНОЕ"
+msgstr "FIREARMS"
+
+#. Key:	39DC0B0149AD75E3D67F569A37AE51FD
+#. SourceLocation:	/Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.WeaponLabel_2.Text
+#: /Game/UI/WBP_Inventory.WBP_Inventory_C:WidgetTree.WeaponLabel_2.Text
+msgctxt ",39DC0B0149AD75E3D67F569A37AE51FD"
+msgid "ХОЛОДНОЕ"
+msgstr "MELEE"
+
+#. Key:	2324906344F998EFCA9AB8BC4E5AC8BB
+#. SourceLocation:	/Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.DropLabel.Text
+#: /Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.DropLabel.Text
+msgctxt ",2324906344F998EFCA9AB8BC4E5AC8BB"
+msgid "X"
+msgstr "X"
+
+#. Key:	E41B1A914C2E74B15060DDBCFA1AACF2
+#. SourceLocation:	/Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.TileCountText.Text
+#: /Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.TileCountText.Text
+msgctxt ",E41B1A914C2E74B15060DDBCFA1AACF2"
+msgid "x1"
+msgstr "x1"
+
+#. Key:	0270CF9F4FBA997EBB2576AD284D749F
+#. SourceLocation:	/Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.TileNameText.Text
+#: /Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.TileNameText.Text
+msgctxt ",0270CF9F4FBA997EBB2576AD284D749F"
+msgid "Предмет"
+msgstr "Item"
+
+#. Key:	BD69BE1E4C93211E7F1A96A41CF7D035
+#. SourceLocation:	/Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.TilePriceText.Text
+#: /Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.TilePriceText.Text
+msgctxt ",BD69BE1E4C93211E7F1A96A41CF7D035"
+msgid "0"
+msgstr "0"
+
+#. Key:	75937060486922FF7CFC01B9F42FB0C1
+#. SourceLocation:	/Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.TileStatusText.Text
+#: /Game/UI/WBP_ItemTile.WBP_ItemTile_C:WidgetTree.TileStatusText.Text
+msgctxt ",75937060486922FF7CFC01B9F42FB0C1"
+msgid "Не хватает монет"
+msgstr "Not enough coins"
+
+#. Key:	AC5EDBE04285B6777BCB44A047540D27
+#. SourceLocation:	/Game/UI/WBP_LimpIndicator.WBP_LimpIndicator_C:WidgetTree.IndicatorText.Text
+#: /Game/UI/WBP_LimpIndicator.WBP_LimpIndicator_C:WidgetTree.IndicatorText.Text
+msgctxt ",AC5EDBE04285B6777BCB44A047540D27"
+msgid "Ранен: скорость снижена"
+msgstr "Wounded: movement slowed"
+
+#. Key:	B466CED74C0DD3B23A7D1099736653E8
+#. SourceLocation:	/Game/UI/WBP_MockAd.WBP_MockAd_C:WidgetTree.CountdownText.Text
+#: /Game/UI/WBP_MockAd.WBP_MockAd_C:WidgetTree.CountdownText.Text
+msgctxt ",B466CED74C0DD3B23A7D1099736653E8"
+msgid "Ролик идёт… 3"
+msgstr "Ad playing… 3"
+
+#. Key:	0495F92C4FEE3022FBEA898FDA9B7D29
+#. SourceLocation:	/Game/UI/WBP_MockAd.WBP_MockAd_C:WidgetTree.PlacementText.Text
+#: /Game/UI/WBP_MockAd.WBP_MockAd_C:WidgetTree.PlacementText.Text
+msgctxt ",0495F92C4FEE3022FBEA898FDA9B7D29"
+msgid "placement"
+msgstr "placement"
+
+#. Key:	1FC28901414E40792DD893B5318B41BD
+#. SourceLocation:	/Game/UI/WBP_OnboardingHint.WBP_OnboardingHint_C:WidgetTree.HintText.Text
+#: /Game/UI/WBP_OnboardingHint.WBP_OnboardingHint_C:WidgetTree.HintText.Text
+msgctxt ",1FC28901414E40792DD893B5318B41BD"
+msgid "Здесь появляется подсказка обучения."
+msgstr "A tutorial hint appears here."
+
+#. Key:	A249708A454FEE1DF702EEA756AEAB53
+#. SourceLocation:	/Game/UI/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.VersionText.Text
+#: /Game/UI/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.VersionText.Text
+msgctxt ",A249708A454FEE1DF702EEA756AEAB53"
+msgid "0.0.0"
+msgstr "0.0.0"
+
+#. Key:	1EE3812444DB142DE57BA1A0809858AE
+#. SourceLocation:	/Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.AmmoText.Text
+#: /Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.AmmoText.Text
+msgctxt ",1EE3812444DB142DE57BA1A0809858AE"
+msgid "Патроны 7 / 21  (bag 30)"
+msgstr "Ammo 7 / 21 (30 in bag)"
+
+#. Key:	60CB4C9D4DD2A5E0A3DB299716388B90
+#. SourceLocation:	/Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.HealthText.Text
+#: /Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.HealthText.Text
+msgctxt ",60CB4C9D4DD2A5E0A3DB299716388B90"
+msgid "Здоровье 100/100"
+msgstr "Health 100/100"
+
+#. Key:	BCAAEB994280E071C83DD194BCCC2D07
+#. SourceLocation:	/Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.HungerText.Text
+#: /Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.HungerText.Text
+msgctxt ",BCAAEB994280E071C83DD194BCCC2D07"
+msgid "Голод 100"
+msgstr "Hunger 100"
+
+#. Key:	AA6195BA4C0004D43211A687E3400C50
+#. SourceLocation:	/Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.MoneyText.Text
+#: /Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.MoneyText.Text
+msgctxt ",AA6195BA4C0004D43211A687E3400C50"
+msgid "Монеты 0"
+msgstr "Coins 0"
+
+#. Key:	35570350413D8F3D8A09EEB4CF85F5F7
+#. SourceLocation:	/Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.ThirstText.Text
+#: /Game/UI/WBP_PlayerStats.WBP_PlayerStats_C:WidgetTree.ThirstText.Text
+msgctxt ",35570350413D8F3D8A09EEB4CF85F5F7"
+msgid "Жажда 100"
+msgstr "Thirst 100"
+
+#. Key:	7569E92C40217502BED5DAB33F7CFDA1
+#. SourceLocation:	/Game/UI/WBP_QuestTracker.WBP_QuestTracker_C:WidgetTree.SideQuestMarkerText.Text
+#: /Game/UI/WBP_QuestTracker.WBP_QuestTracker_C:WidgetTree.SideQuestMarkerText.Text
+msgctxt ",7569E92C40217502BED5DAB33F7CFDA1"
+msgid "Побочное задание"
+msgstr "Side quest"
+
+#. Key:	82EBFEEA47AC74BB8619EAA21FFE9207
+#. SourceLocation:	/Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.CloseText.Text
+#: /Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.CloseText.Text
+msgctxt ",82EBFEEA47AC74BB8619EAA21FFE9207"
+msgid "Закрыть"
+msgstr "Close"
+
+#. Key:	93670CD84DACDCA79145119DB1DC70CE
+#. SourceLocation:	/Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.SearchBaseNameText.Text
+#: /Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.SearchBaseNameText.Text
+msgctxt ",93670CD84DACDCA79145119DB1DC70CE"
+msgid "Логово волков — Ур. 4"
+msgstr "Wolf den — Lv. 4"
+
+#. Key:	B0E0405D471E768566C6BCA194299D80
+#. SourceLocation:	/Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.SearchObjectsListText.Text
+#: /Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.SearchObjectsListText.Text
+msgctxt ",B0E0405D471E768566C6BCA194299D80"
+msgid "Труп волка; Труп волка; Мешок"
+msgstr "Wolf carcass; Wolf carcass; Bag"
+
+#. Key:	EAE3C2DB40527BA2CB2D0B8B03A9CCA1
+#. SourceLocation:	/Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.TakeAllText.Text
+#: /Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.TakeAllText.Text
+msgctxt ",EAE3C2DB40527BA2CB2D0B8B03A9CCA1"
+msgid "Забрать всё"
+msgstr "Take all"
+
+#. Key:	1D400A0E421023CE2578318E351C446C
+#. SourceLocation:	/Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.TitleText.Text
+#: /Game/UI/WBP_SearchWindow.WBP_SearchWindow_C:WidgetTree.TitleText.Text
+msgctxt ",1D400A0E421023CE2578318E351C446C"
+msgid "Обыск"
+msgstr "Search"
+
+#. Key:	21DEB6A54890D75A2ED73A997ED2639D
+#. SourceLocation:	/Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.EffectsValueText.Text
+#: /Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.EffectsValueText.Text
+msgctxt ",21DEB6A54890D75A2ED73A997ED2639D"
+msgid "100%"
+msgstr "100%"
+
+#. Key:	40FB70134BC0169ACE13B798A4371A1A
+#. SourceLocation:	/Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.MusicValueText.Text
+#: /Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.MusicValueText.Text
+msgctxt ",40FB70134BC0169ACE13B798A4371A1A"
+msgid "100%"
+msgstr "100%"
+
+#. Key:	EA9002124D3C13B00EB960BCF82C5EC3
+#. SourceLocation:	/Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.OpacityValueText.Text
+#: /Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.OpacityValueText.Text
+msgctxt ",EA9002124D3C13B00EB960BCF82C5EC3"
+msgid "50%"
+msgstr "50%"
+
+#. Key:	166322E44D0F4BB9F3B16FADEB174D78
+#. SourceLocation:	/Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.PresetValueText.Text
+#: /Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.PresetValueText.Text
+msgctxt ",166322E44D0F4BB9F3B16FADEB174D78"
+msgid "Качество картинки: Авто (среднее)"
+msgstr "Graphics quality: Auto (Medium)"
+
+#. Key:	AA6FA42E448DFC1EC5508689C1085C66
+#. SourceLocation:	/Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.ReportBugHintText.Text
+#: /Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.ReportBugHintText.Text
+msgctxt ",AA6FA42E448DFC1EC5508689C1085C66"
+msgid "В сообщении укажите номер сборки: Версия 0.1.0 (сборка 1)"
+msgstr "Include the build number in your report: version 0.1.0 (build 1)"
+
+#. Key:	16E63EA84D2126E98A1274BD2EA362E0
+#. SourceLocation:	/Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.ResolutionValueText.Text
+#: /Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.ResolutionValueText.Text
+msgctxt ",16E63EA84D2126E98A1274BD2EA362E0"
+msgid "100% — это 720 на 1600"
+msgstr "100% = 720 × 1600"
+
+#. Key:	DE814BA94C9578DA450CD39A87F4E2A7
+#. SourceLocation:	/Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.SensitivityValueText.Text
+#: /Game/UI/WBP_Settings.WBP_Settings_C:WidgetTree.SensitivityValueText.Text
+msgctxt ",DE814BA94C9578DA450CD39A87F4E2A7"
+msgid "100%"
+msgstr "100%"
+
+#. Key:	0EAFD7E6407BCD461307DBBA5057C83D
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.BuyHeaderText.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.BuyHeaderText.Text
+msgctxt ",0EAFD7E6407BCD461307DBBA5057C83D"
+msgid "Товары торговца"
+msgstr "Trader's stock"
+
+#. Key:	84784EF0408A6995B405D2A1D13FD9E8
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.CloseLabel.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.CloseLabel.Text
+msgctxt ",84784EF0408A6995B405D2A1D13FD9E8"
+msgid "Закрыть"
+msgstr "Close"
+
+#. Key:	C4EC365849A326BD89903188E13BE7B1
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.HeaderText.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.HeaderText.Text
+msgctxt ",C4EC365849A326BD89903188E13BE7B1"
+msgid "Торговец"
+msgstr "Trader"
+
+#. Key:	68B785DD4C7DE12D2452B29D8DC367A1
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.MoneyLabel.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.MoneyLabel.Text
+msgctxt ",68B785DD4C7DE12D2452B29D8DC367A1"
+msgid "Монеты"
+msgstr "Coins"
+
+#. Key:	77FDF53B4397A8C05DC24DBF8C795D28
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.MoneyText.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.MoneyText.Text
+msgctxt ",77FDF53B4397A8C05DC24DBF8C795D28"
+msgid "0"
+msgstr "0"
+
+#. Key:	0AE612BC4A295B6A238F379A1E715538
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.QtyMinusLabel.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.QtyMinusLabel.Text
+msgctxt ",0AE612BC4A295B6A238F379A1E715538"
+msgid "-"
+msgstr "-"
+
+#. Key:	C231CB8345A98C163234899635C69F34
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.QtyPlusLabel.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.QtyPlusLabel.Text
+msgctxt ",C231CB8345A98C163234899635C69F34"
+msgid "+"
+msgstr "+"
+
+#. Key:	9D38D1CE485A7DD57771F68ED5C9BAB8
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderCancelLabel.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderCancelLabel.Text
+msgctxt ",9D38D1CE485A7DD57771F68ED5C9BAB8"
+msgid "Отмена"
+msgstr "Cancel"
+
+#. Key:	B9F5DF98483809C43876C79EEA3AEA12
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderConfirmLabel.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderConfirmLabel.Text
+msgctxt ",B9F5DF98483809C43876C79EEA3AEA12"
+msgid "Подтвердить"
+msgstr "Confirm"
+
+#. Key:	5B361DD949BE40E1D52EECA00813038A
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderQtyAmmoText.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderQtyAmmoText.Text
+msgctxt ",5B361DD949BE40E1D52EECA00813038A"
+msgid "всего 30 патронов"
+msgstr "30 rounds in total"
+
+#. Key:	7A5E2CB4407A956A69835FABBA89DB25
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderQtyLabel.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderQtyLabel.Text
+msgctxt ",7A5E2CB4407A956A69835FABBA89DB25"
+msgid "Количество"
+msgstr "Quantity"
+
+#. Key:	3CB81A1B421FE573D52D90B0272458B4
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderQtyText.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderQtyText.Text
+msgctxt ",3CB81A1B421FE573D52D90B0272458B4"
+msgid "1 из 1"
+msgstr "1 of 1"
+
+#. Key:	3F56E7B145A8468AF4368280CCE12441
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderTitleText.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderTitleText.Text
+msgctxt ",3F56E7B145A8468AF4368280CCE12441"
+msgid "Купить: —"
+msgstr "Buy: —"
+
+#. Key:	1A3C45674F5027A981704DA562C33269
+#. SourceLocation:	/Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderTotalText.Text
+#: /Game/UI/WBP_Shop.WBP_Shop_C:WidgetTree.SliderTotalText.Text
+msgctxt ",1A3C45674F5027A981704DA562C33269"
+msgid "Итого: 0"
+msgstr "Total: 0"
+
+#. Key:	ADC14C5F486162594F351296302D5807
+#. SourceLocation:	/Game/UI/WBP_StartScreen.WBP_StartScreen_C:WidgetTree.VersionText.Text
+#: /Game/UI/WBP_StartScreen.WBP_StartScreen_C:WidgetTree.VersionText.Text
+msgctxt ",ADC14C5F486162594F351296302D5807"
+msgid "0.2.0"
+msgstr "0.2.0"
+
+#. Key:	FC9EB4C94453AC8608FF17962251A005
+#. SourceLocation:	/Game/UI/WBP_SupportAuthor.WBP_SupportAuthor_C:WidgetTree.MessageText.Text
+#: /Game/UI/WBP_SupportAuthor.WBP_SupportAuthor_C:WidgetTree.MessageText.Text
+msgctxt ",FC9EB4C94453AC8608FF17962251A005"
+msgid "Игру делает один человек. Самый простой способ помочь — посмотреть короткую рекламу"
+msgstr "I make this game on my own. Watching a short ad is the easiest way to support it."
+
+#. Key:	F7F8EF20459179422D18F481B7DAFEBC
+#. SourceLocation:	/Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.CompassEText.Text
+#: /Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.CompassEText.Text
+msgctxt ",F7F8EF20459179422D18F481B7DAFEBC"
+msgid "E"
+msgstr "E"
+
+#. Key:	836C8A374AC50FCF5023B68480394CA2
+#. SourceLocation:	/Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.CompassNText.Text
+#: /Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.CompassNText.Text
+msgctxt ",836C8A374AC50FCF5023B68480394CA2"
+msgid "N"
+msgstr "N"
+
+#. Key:	18A4A3054CAD01CF7B20358EEF2FBB0A
+#. SourceLocation:	/Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.CompassSText.Text
+#: /Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.CompassSText.Text
+msgctxt ",18A4A3054CAD01CF7B20358EEF2FBB0A"
+msgid "S"
+msgstr "S"
+
+#. Key:	0A98C3E14E9C35C78F14929190B3DA89
+#. SourceLocation:	/Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.CompassWText.Text
+#: /Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.CompassWText.Text
+msgctxt ",0A98C3E14E9C35C78F14929190B3DA89"
+msgid "W"
+msgstr "W"
+
+#. Key:	A6C6CA394E55ECEA311AE199FB6DC519
+#. SourceLocation:	/Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.PauseText.Text
+#: /Game/UI/WBP_TouchControls.WBP_TouchControls_C:WidgetTree.PauseText.Text
+msgctxt ",A6C6CA394E55ECEA311AE199FB6DC519"
+msgid "II"
+msgstr "II"
+
+#. Key:	SearchTitle
+#. SourceLocation:	Source/ContrarySurvivor/Actors/AbandonedCar.cpp(55)
+#: Source/ContrarySurvivor/Actors/AbandonedCar.cpp(55)
+msgctxt "AbandonedCar,SearchTitle"
+msgid "Обыск машины"
+msgstr "Search the car"
+
+#. Key:	SearchObjectName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/AbandonedCar.cpp(56)
+#: Source/ContrarySurvivor/Actors/AbandonedCar.cpp(56)
+msgctxt "AbandonedCar,SearchObjectName"
+msgid "Машина"
+msgstr "Car"
+
+#. Key:	SearchTitle
+#. SourceLocation:	Source/ContrarySurvivor/Actors/BusStop.cpp(54)
+#: Source/ContrarySurvivor/Actors/BusStop.cpp(54)
+msgctxt "BusStop,SearchTitle"
+msgid "Обыск остановки"
+msgstr "Search the bus stop"
+
+#. Key:	SearchObjectName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/BusStop.cpp(55)
+#: Source/ContrarySurvivor/Actors/BusStop.cpp(55)
+msgctxt "BusStop,SearchObjectName"
+msgid "Остановка"
+msgstr "Bus stop"
+
+#. Key:	Q2KillObjective
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(100)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(100)
+msgctxt "Quest,Q2KillObjective"
+msgid "Перебить бандитов"
+msgstr "Take out the bandits"
+
+#. Key:	Q2ItemObjective
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(103)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(103)
+msgctxt "Quest,Q2ItemObjective"
+msgid "Забрать ноутбук"
+msgstr "Retrieve the laptop"
+
+#. Key:	Q2AcceptReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(109)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(109)
+msgctxt "Quest,Q2AcceptReply"
+msgid "Разберусь с ними."
+msgstr "I'll deal with them."
+
+#. Key:	Q2TurnInReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(110)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(110)
+msgctxt "Quest,Q2TurnInReply"
+msgid "Вот их ноутбук."
+msgstr "Here's their laptop."
+
+#. Key:	Q2CloseReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(111)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(111)
+msgctxt "Quest,Q2CloseReply"
+msgid "Мне пора."
+msgstr "I should go."
+
+#. Key:	Q2PrepBuy
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(117)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(117)
+msgctxt "Quest,Q2PrepBuy"
+msgid "Купи пистолет у торговца"
+msgstr "Buy a pistol from the trader"
+
+#. Key:	Q2PrepEquip
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(118)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(118)
+msgctxt "Quest,Q2PrepEquip"
+msgid "Открой сумку и поставь пистолет в слот оружия"
+msgstr "Open your bag and equip the pistol in a weapon slot"
+
+#. Key:	Q2PrepDeal
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(119)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(119)
+msgctxt "Quest,Q2PrepDeal"
+msgid "Скидка от старосты"
+msgstr "Village elder's discount"
+
+#. Key:	Q2PrepDebt
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(120)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(120)
+msgctxt "Quest,Q2PrepDebt"
+msgid "В долг, остаток вычтут из награды"
+msgstr "Buy on credit. The balance comes out of your reward."
+
+#. Key:	Q2PrepBoughtHint
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(123)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(123)
+msgctxt "Quest,Q2PrepBoughtHint"
+msgid "Пистолет куплен. Закрой окно торговли, открой сумку и поставь пистолет в слот оружия."
+msgstr "Pistol purchased. Close the shop, open your bag and equip the pistol."
+
+#. Key:	Q2LowHealthWarn
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(127)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(127)
+msgctxt "Quest,Q2LowHealthWarn"
+msgid "Здоровье на исходе. Перед походом на бандитов купи у торговца аптечку и подлечись."
+msgstr "You're badly hurt. Buy a medkit from the trader and patch yourself up before taking on the bandits."
+
+#. Key:	Q3Title
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(136)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(136)
+msgctxt "Quest,Q3Title"
+msgid "Отнести ноутбук учёным"
+msgstr "Take the laptop to the scientists"
+
+#. Key:	Q3Description
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(137)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(137)
+msgctxt "Quest,Q3Description"
+msgid "Кое-что я всё-таки вытащил. Тут твоя фотография… и цена. Большая цена, но только если тебя доставят живым. Заказ подписан одним словом: Куратор. Остальное зашифровано, мне это не по зубам. Но вот что странно: в открытых записях несколько раз упоминается лагерь учёных. Отнеси ноутбук им, может, они разберутся. Их база на юго-западе: от перекрёстка иди по дороге на юг. И по дороге никому его не показывай."
+msgstr "I did find something. Your picture… and a price. A big one, but only if you're brought in alive. The order's signed with one word: Curator. The rest is encrypted. That's beyond me. Funny thing, though. The scientists' camp comes up several times in the files I could read. Take the laptop to them. Maybe they can crack it. Their base is southwest. At the crossroads, take the road south. Keep that laptop out of sight on the way."
+
+#. Key:	Q3ItemObjective
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(145)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(145)
+msgctxt "Quest,Q3ItemObjective"
+msgid "Отнести ноутбук учёным"
+msgstr "Take the laptop to the scientists"
+
+#. Key:	Q3TurnInHint
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(149)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(149)
+msgctxt "Quest,Q3TurnInHint"
+msgid "отнеси ноутбук учёным"
+msgstr "take the laptop to the scientists"
+
+#. Key:	Q3AcceptReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(150)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(150)
+msgctxt "Quest,Q3AcceptReply"
+msgid "Отнесу. Я и сам хочу это знать."
+msgstr "I'll take it. I want answers too."
+
+#. Key:	Q3TurnInReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(151)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(151)
+msgctxt "Quest,Q3TurnInReply"
+msgid "Вот ноутбук."
+msgstr "Here's the laptop."
+
+#. Key:	Q3CloseReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(152)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(152)
+msgctxt "Quest,Q3CloseReply"
+msgid "Мне пора."
+msgstr "I should go."
+
+#. Key:	ElderIntro0
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(172)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(172)
+msgctxt "Dialog,ElderIntro0"
+msgid "Надо же, живой человек. В наших краях это теперь редкость. Откуда ты идёшь?"
+msgstr "Well, a living soul. Don't see many out here these days. Where have you come from?"
+
+#. Key:	ElderIntroBtn0
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(173)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(173)
+msgctxt "Dialog,ElderIntroBtn0"
+msgid "Из столицы."
+msgstr "The capital."
+
+#. Key:	ElderIntro1
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(176)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(176)
+msgctxt "Dialog,ElderIntro1"
+msgid "Из столицы… Оттуда уже давно приходят только плохие новости."
+msgstr "The capital… Nothing but bad news from there lately."
+
+#. Key:	ElderIntroBtn1
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(177)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(177)
+msgctxt "Dialog,ElderIntroBtn1"
+msgid "Поэтому я и ушёл."
+msgstr "That's why I left."
+
+#. Key:	ElderIntro2
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(183)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(183)
+msgctxt "Dialog,ElderIntro2"
+msgid "Ладно. Возьми аптечку и перевяжи раны, иначе до утра ты не дотянешь."
+msgstr "Here. Take this medkit and dress those wounds, or you won't see morning."
+
+#. Key:	ElderIntroBtn2
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(184)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(184)
+msgctxt "Dialog,ElderIntroBtn2"
+msgid "Взять аптечку"
+msgstr "Take the medkit"
+
+#. Key:	ElderIntro3
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(187)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(187)
+msgctxt "Dialog,ElderIntro3"
+msgid "Но имей в виду: чужих у нас не любят. Едоков в деревне хватает, а работать некому. Хочешь остаться — докажи, что от тебя есть польза.\nВолки подходят к самой деревне, люди боятся выйти за дровами и за водой, а мужчин у меня почти не осталось. Уничтожь волчье логово на западе и принеси мне три шкуры. Тогда и поговорим как следует."
+msgstr "Mind you, outsiders aren't exactly welcome here. Plenty of mouths to feed and hardly anyone to do the work. Want to stay? Show me you're useful.\nThe wolves come right up to the village. People are scared to fetch wood or water, and I've precious few men left. Clear the den to the west and bring me three pelts. Then we'll talk."
+
+#. Key:	ElderIntroBtn3
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(190)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(190)
+msgctxt "Dialog,ElderIntroBtn3"
+msgid "Взяться за дело"
+msgstr "Take the job"
+
+#. Key:	ElderIntro4
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(196)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(196)
+msgctxt "Dialog,ElderIntro4"
+msgid "И ещё одно. Позавчера здесь ходили чужие люди и расспрашивали про человека, который пришёл из столицы. Они не из нашей деревни и не из соседних. Я им ничего не сказал. А ты будь осторожен и почаще оглядывайся. Теперь иди."
+msgstr "One more thing. Strangers came through the day before yesterday, asking about someone from the capital. They weren't from here or any village nearby. I told them nothing. Keep an eye over your shoulder. Now go."
+
+#. Key:	ElderIntroBtn4
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(198)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(198)
+msgctxt "Dialog,ElderIntroBtn4"
+msgid "Буду осторожен."
+msgstr "I'll be careful."
+
+#. Key:	ElderNotebookHint0
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(209)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(209)
+msgctxt "Dialog,ElderNotebookHint0"
+msgid "Вот он, тот самый ноутбук. Дай мне время в нём покопаться. Быстро такие вещи не вскрываются, но если здесь есть хоть слово о тех, кто за тобой гонится, я его найду."
+msgstr "That's the laptop. Give me time to look through it. You don't crack something like this overnight, but if there's anything about the people hunting you, I'll find it."
+
+#. Key:	ElderNotebookHintBtn0
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(211)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(211)
+msgctxt "Dialog,ElderNotebookHintBtn0"
+msgid "Кто они такие?"
+msgstr "Who are they?"
+
+#. Key:	ElderNotebookHint1
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(214)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(214)
+msgctxt "Dialog,ElderNotebookHint1"
+msgid "Пока не знаю. Ноутбук защищён хитро, быстро его не вскрыть. А ты пока не сиди без дела: к югу от деревни снова видели волков, там у них логово. Я отметил его на твоей карте. Деревне от волков одни беды, а торговец хорошо платит за шкуры. Заодно наберёшься опыта — он тебе пригодится."
+msgstr "I don't know yet. That laptop's locked up tight. It'll take a while. In the meantime, wolves have been spotted south of the village again. Their den's marked on your map. Wolves bring us nothing but trouble, and the trader pays well for pelts. You'll get some practice, too. You'll need it."
+
+#. Key:	ElderNotebookHintBtn1
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(218)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(218)
+msgctxt "Dialog,ElderNotebookHintBtn1"
+msgid "Займусь."
+msgstr "I'm on it."
+
+#. Key:	ElderNotebookHint2
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(221)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(221)
+msgctxt "Dialog,ElderNotebookHint2"
+msgid "И зайди к торговцу. Бандитов больше нет, поэтому товар до него наконец дошёл: появилась хорошая броня, а скоро он обещает привезти и оружие. Продашь шкуры — купишь себе снаряжение. Те, кто тебя ищет, с пустыми руками не приходят."
+msgstr "Stop by the trader, too. With the bandits gone, his shipment finally got through. He's got decent armour now, and says weapons are coming soon. Sell the pelts and buy yourself some gear. The people looking for you won't be coming empty-handed."
+
+#. Key:	ElderNotebookHintBtn2
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(223)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(223)
+msgctxt "Dialog,ElderNotebookHintBtn2"
+msgid "Понял. Схожу на юг."
+msgstr "Got it. I'll head south."
+
+#. Key:	Q1Title
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(56)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(56)
+msgctxt "Quest,Q1Title"
+msgid "Шкуры волков"
+msgstr "Wolf pelts"
+
+#. Key:	Q1Description
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(60)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(60)
+msgctxt "Quest,Q1Description"
+msgid "Волки подходят к самой деревне, люди боятся выйти за дровами и за водой. Уничтожь волчье логово на западе и принеси мне три шкуры."
+msgstr "Wolves are coming right up to the village. People are afraid to fetch firewood or water. Wipe out the den to the west and bring me three pelts."
+
+#. Key:	Q1ItemObjective
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(68)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(68)
+msgctxt "Quest,Q1ItemObjective"
+msgid "Собрать шкуры волков"
+msgstr "Collect wolf pelts"
+
+#. Key:	Q1AcceptReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(82)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(82)
+msgctxt "Quest,Q1AcceptReply"
+msgid "Хорошо, берусь."
+msgstr "All right, I'll do it."
+
+#. Key:	Q1TurnInReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(83)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(83)
+msgctxt "Quest,Q1TurnInReply"
+msgid "Вот три шкуры."
+msgstr "Here are the three pelts."
+
+#. Key:	Q1CloseReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(84)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(84)
+msgctxt "Quest,Q1CloseReply"
+msgid "Мне пора."
+msgstr "I should go."
+
+#. Key:	Q2Title
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(91)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(91)
+msgctxt "Quest,Q2Title"
+msgid "Зачистить базу бандитов"
+msgstr "Clear the bandit camp"
+
+#. Key:	Q2Description
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.cpp(95)
+#: Source/ContrarySurvivor/Actors/ElderNPC.cpp(95)
+msgctxt "Quest,Q2Description"
+msgid "К северу от деревни обосновались бандиты. Я слышал их разговоры по рации: похоже, они как-то связаны с теми, кто за тобой гонится. Недавно им в руки попал ноутбук с какими-то ценными данными. Бандиты под боком у деревни мне совсем не с руки. Давай так: ты окажешь услугу мне, а я тебе. Перебей бандитов — их там трое — и принеси мне их ноутбук. Я покопаюсь в данных, и мы узнаем, кто за тобой гонится. С одним ножом туда не ходи: я договорился с торговцем, он продаст тебе пистолет со скидкой. Если монет не хватит, он даст пистолет в долг, а я вычту долг из твоей награды."
+msgstr "Bandits have set up north of the village. I heard them on the radio. Sounds like they know whoever's after you. They got their hands on a laptop with some valuable data. I want those bandits gone, so let's help each other. Take out all three and bring me the laptop. I'll dig through it and see who's after you. Don't go in with just a knife. The trader owes me a favour. He'll sell you a pistol cheap, or let you take it on credit. I'll settle the debt out of your reward."
+
+#. Key:	ElderName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(200)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(200)
+msgctxt "Dialog,ElderName"
+msgid "СТАРОСТА"
+msgstr "VILLAGE ELDER"
+
+#. Key:	ElderActivePrefix
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(205)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(205)
+msgctxt "Dialog,ElderActivePrefix"
+msgid "Ты ещё не закончил. "
+msgstr "You're not done yet. "
+
+#. Key:	ElderCompleted
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(208)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(208)
+msgctxt "Dialog,ElderCompleted"
+msgid "Значит, справился. Не зря я на тебя понадеялся. Вот твоя плата."
+msgstr "So you did it. I knew I could count on you. Here's your pay."
+
+#. Key:	ElderFirstQuestCompleted
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(217)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(217)
+msgctxt "Dialog,ElderFirstQuestCompleted"
+msgid "Держи, ты это заработал. И вот тебе совет: зайди к торговцу, он сидит под навесом. С одним ножом далеко от деревни не уйдёшь, а с оружием получше ты сможешь зайти гораздо дальше. И не забудь купить припасы. Когда соберёшься — приходи: у меня есть дело серьёзнее волков."
+msgstr "Here, you've earned it. A word of advice: see the trader under the awning. A knife won't get you far out here. A decent weapon will. Stock up on supplies, too. Come back when you're ready. I've got something bigger than wolves for you."
+
+#. Key:	ElderTurnedIn
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(221)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(221)
+msgctxt "Dialog,ElderTurnedIn"
+msgid "Спасибо тебе ещё раз. Деревня тебе благодарна."
+msgstr "Thanks again. The village owes you."
+
+#. Key:	ElderEarlyHook
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(229)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(229)
+msgctxt "Dialog,ElderEarlyHook"
+msgid "И вот что странно… В последние недели к нам всё идут и идут чужие люди. Как будто их что-то гонит. Или кто-то. Впрочем, это не моё дело. Иди."
+msgstr "Odd thing, though… These past few weeks strangers keep showing up. Like something's driving them here. Or someone. Anyway, that's their business. Off you go."
+
+#. Key:	ElderFirstGiftHint
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(255)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(255)
+msgctxt "Dialog,ElderFirstGiftHint"
+msgid "Получена аптечка — она в сумке. Подлечись, и хромота пройдёт"
+msgstr "Medkit added to your bag. Heal up to stop limping."
+
+#. Key:	ElderMarker
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(260)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(260)
+msgctxt "NPC,ElderMarker"
+msgid "Староста"
+msgstr "Village elder"
+
+#. Key:	ElderThirdQuestCarry
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(312)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(312)
+msgctxt "Dialog,ElderThirdQuestCarry"
+msgid "Ноутбук у тебя, так что неси его учёным. Их база находится на юго-западе: от перекрёстка иди на юг."
+msgstr "You've got the laptop. Take it to the scientists. Their base is southwest. Head south from the crossroads."
+
+#. Key:	ElderThirdQuestDone
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(317)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(317)
+msgctxt "Dialog,ElderThirdQuestDone"
+msgid "Отнёс? Хорошо. Теперь всё зависит от учёных: когда они разберутся, мы узнаем, кто такой этот Куратор и зачем ты ему нужен живым. А пока будь осторожен."
+msgstr "Delivered it? Good. It's up to the scientists now. Once they crack it, we'll know who this Curator is and why you're wanted alive. Till then, watch yourself."
+
+#. Key:	ElderNotebookHintRepeat
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ElderNPC.h(335)
+#: Source/ContrarySurvivor/Actors/ElderNPC.h(335)
+msgctxt "Dialog,ElderNotebookHintRepeat"
+msgid "Не торопи меня. Я всё ещё сижу над ноутбуком: кое-что уже проступает, но до конца он пока не поддаётся. Волки к югу от деревни никуда не делись, и торговец по-прежнему хорошо платит за шкуры."
+msgstr "Give me time. I'm still working on the laptop. Bits and pieces are coming through, but I haven't cracked it yet. There are still wolves south of the village, and the trader pays good money for pelts."
+
+#. Key:	QuestLaptop
+#. SourceLocation:	Source/ContrarySurvivor/Actors/MasterEnemyBase.h(255)
+#: Source/ContrarySurvivor/Actors/MasterEnemyBase.h(255)
+msgctxt "Items,QuestLaptop"
+msgid "Ноутбук"
+msgstr "Laptop"
+
+#. Key:	Tier2Suffix
+#. SourceLocation:	Source/ContrarySurvivor/Actors/MasterEnemyBase.h(306)
+#: Source/ContrarySurvivor/Actors/MasterEnemyBase.h(306)
+msgctxt "EnemyBase,Tier2Suffix"
+msgid "Эти выглядят более опытными"
+msgstr "These ones look more experienced."
+
+#. Key:	Tier3PlusSuffix
+#. SourceLocation:	Source/ContrarySurvivor/Actors/MasterEnemyBase.h(310)
+#: Source/ContrarySurvivor/Actors/MasterEnemyBase.h(310)
+msgctxt "EnemyBase,Tier3PlusSuffix"
+msgid "Эти выглядят ещё более опытными"
+msgstr "These ones look even more experienced."
+
+#. Key:	AnnounceSeparator
+#. SourceLocation:	Source/ContrarySurvivor/Actors/MasterEnemyBase.h(315)
+#: Source/ContrarySurvivor/Actors/MasterEnemyBase.h(315)
+msgctxt "EnemyBase,AnnounceSeparator"
+msgid ". "
+msgstr ". "
+
+#. Key:	SearchObjectName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/Pickup.cpp(76)
+#: Source/ContrarySurvivor/Actors/Pickup.cpp(76)
+msgctxt "Pickup,SearchObjectName"
+msgid "Мешок"
+msgstr "Sack"
+
+#. Key:	SearchWindowTitle
+#. SourceLocation:	Source/ContrarySurvivor/Actors/Pickup.h(127)
+#: Source/ContrarySurvivor/Actors/Pickup.h(127)
+msgctxt "Pickup,SearchWindowTitle"
+msgid "Обыск"
+msgstr "Search"
+
+#. Key:	QuestScientistName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(164)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(164)
+msgctxt "Scientists,QuestScientistName"
+msgid "УЧЁНЫЙ"
+msgstr "SCIENTIST"
+
+#. Key:	QuestScientistMarker
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(165)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(165)
+msgctxt "Scientists,QuestScientistMarker"
+msgid "Учёный"
+msgstr "Scientist"
+
+#. Key:	QuestScientistPrompt
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(166)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(166)
+msgctxt "Scientists,QuestScientistPrompt"
+msgid "Поговорить с учёным"
+msgstr "Talk to the scientist"
+
+#. Key:	QuestScientistIdle
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(169)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(169)
+msgctxt "Scientists,QuestScientistIdle"
+msgid "Простите, я занят: приборы с самого утра показывают что-то странное. Если у вас нет ко мне дела, не отвлекайте меня."
+msgstr "Excuse me, I'm busy. The instruments have been giving strange readings all morning. Unless it's important, please let me work."
+
+#. Key:	QuestScientistReceive
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(173)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(173)
+msgctxt "Scientists,QuestScientistReceive"
+msgid "Ноутбук бандитов? Любопытно… Староста открыл только малую часть, и это неудивительно: такую защиту бандиты сами поставить не могли. Давайте его сюда, мы посмотрим."
+msgstr "The bandits' laptop? Interesting… The elder barely scratched the surface. Hardly surprising. Those bandits couldn't have set up protection like this themselves. Hand it over. We'll have a look."
+
+#. Key:	QuestScientistReceiveReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(175)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(175)
+msgctxt "Scientists,QuestScientistReceiveReply"
+msgid "Вот ноутбук."
+msgstr "Here's the laptop."
+
+#. Key:	QuestScientistReceived
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(176)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(176)
+msgctxt "Scientists,QuestScientistReceived"
+msgid "Благодарю вас. Вот {Reward} монет: нам и самим важно знать, кто здесь хозяйничает.\nРасшифровкой займётся наша руководитель, Вера. Зайдите к ней — она хотела с вами поговорить."
+msgstr "Thank you. Here are {Reward} coins. We want to know who's pulling the strings here, too.\nOur lead scientist, Vera, will handle the decryption. Go see her. She wanted a word with you."
+
+#. Key:	QuestScientistLater
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(180)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(180)
+msgctxt "Scientists,QuestScientistLater"
+msgid "Ноутбуком занимается Вера. Если у вас к нам дело, говорите с ней."
+msgstr "Vera has the laptop. If you need anything from us, speak to her."
+
+#. Key:	HelmetName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(195)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(195)
+msgctxt "Scientists,HelmetName"
+msgid "УЧЁНЫЙ"
+msgstr "SCIENTIST"
+
+#. Key:	HelmetMarker
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(196)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(196)
+msgctxt "Scientists,HelmetMarker"
+msgid "Учёный со шлемом"
+msgstr "Scientist with a VR headset"
+
+#. Key:	HelmetPrompt
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(197)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(197)
+msgctxt "Scientists,HelmetPrompt"
+msgid "Поговорить с учёным"
+msgstr "Talk to the scientist"
+
+#. Key:	HelmetOffer
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(199)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(199)
+msgctxt "Scientists,HelmetOffer"
+msgid "Не хотите помочь науке? Наденьте наш шлем виртуальной реальности и досмотрите запись до конца, а мы снимем показания приборов. За это мы заплатим вам {Reward} монет."
+msgstr "Care to help with an experiment? Put on this VR headset and watch the recording to the end while we take some readings. We'll pay you {Reward} coins."
+
+#. Key:	HelmetAccept
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(201)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(201)
+msgctxt "Scientists,HelmetAccept"
+msgid "Согласиться"
+msgstr "Agree"
+
+#. Key:	HelmetDecline
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(202)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(202)
+msgctxt "Scientists,HelmetDecline"
+msgid "Не сейчас"
+msgstr "Not now"
+
+#. Key:	HelmetRunning
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(203)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(203)
+msgctxt "Scientists,HelmetRunning"
+msgid "Надевайте шлем и смотрите до конца."
+msgstr "Put on the headset and watch to the end."
+
+#. Key:	HelmetPaid
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(204)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(204)
+msgctxt "Scientists,HelmetPaid"
+msgid "Отлично, данные записаны. Вот ваши {Reward} монет."
+msgstr "Excellent. We've got the data. Here are your {Reward} coins."
+
+#. Key:	HelmetAgain
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(205)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(205)
+msgctxt "Scientists,HelmetAgain"
+msgid "Давайте ещё раз"
+msgstr "Let's go again"
+
+#. Key:	HelmetNotFinished
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(206)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(206)
+msgctxt "Scientists,HelmetNotFinished"
+msgid "Вы сняли шлем раньше времени, поэтому запись не засчитана и платить нам не за что."
+msgstr "You took the headset off too soon. We couldn't use the recording, so we can't pay you for it."
+
+#. Key:	HelmetNotReady
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(208)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(208)
+msgctxt "Scientists,HelmetNotReady"
+msgid "Простите, прибор сейчас не готов. Загляните чуть позже."
+msgstr "Sorry, the device isn't ready. Come back in a bit."
+
+#. Key:	HelmetCooling
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(210)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(210)
+msgctxt "Scientists,HelmetCooling"
+msgid "Прибор перегрелся и остывает. Подождите ещё минут {Minutes}."
+msgstr "The device overheated. Give it another {Minutes} min to cool down."
+
+#. Key:	GuardNotVouched
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(30)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(30)
+msgctxt "Scientists,GuardNotVouched"
+msgid "Стой. Дальше находится база учёных. Староста за тебя не поручился, поэтому пропустить тебя я не могу. Хотя… если ты мне поможешь, я тебя пропущу."
+msgstr "Hold it. That's the scientists' base up ahead. The elder hasn't vouched for you, so I can't let you through. Unless… do me a favour and I'll let you pass."
+
+#. Key:	GuardName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(33)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(33)
+msgctxt "Scientists,GuardName"
+msgid "ОХРАННИК"
+msgstr "GUARD"
+
+#. Key:	GuardMarker
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(34)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(34)
+msgctxt "Scientists,GuardMarker"
+msgid "Охранник"
+msgstr "Guard"
+
+#. Key:	GuardPrompt
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(35)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(35)
+msgctxt "Scientists,GuardPrompt"
+msgid "Поговорить с охранником"
+msgstr "Talk to the guard"
+
+#. Key:	GuardClose
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(36)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(36)
+msgctxt "Scientists,GuardClose"
+msgid "Не сейчас."
+msgstr "Not right now."
+
+#. Key:	TraderMarker
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(377)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(377)
+msgctxt "Scientists,TraderMarker"
+msgid "Учёный-торговец"
+msgstr "Research trader"
+
+#. Key:	GuardRadioTitle
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(47)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(47)
+msgctxt "Quest,GuardRadioTitle"
+msgid "Рация охранника"
+msgstr "Guard's radio"
+
+#. Key:	GuardRadioDescription
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(48)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(48)
+msgctxt "Quest,GuardRadioDescription"
+msgid "Стой. Дальше находится база учёных, а я стою здесь на посту.\nСлушай, раз уж ты пришёл, помоги мне. За мной гнались волки из южного логова, и я на бегу потерял рацию. Она лежит где-то у логова, к югу от деревни. Сам я уйти с поста не могу, а за рацию учёных отвечаю я. Принеси её — и я отдам тебе двустволку и патроны к ней."
+msgstr "Halt. The scientists' base is up ahead. I'm on guard here.\nLook, since you're here, give me a hand. Wolves chased me from the southern den. I lost my radio running away. It's somewhere near the den, south of the village. I can't leave my post, and the scientists are holding me responsible for that radio. Bring it back, and the double-barrel and its shells are yours."
+
+#. Key:	GuardRadioObjective
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(60)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(60)
+msgctxt "Quest,GuardRadioObjective"
+msgid "Найти рацию охранника"
+msgstr "Find the guard's radio"
+
+#. Key:	GuardRadioTurnInHint
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(63)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(63)
+msgctxt "Quest,GuardRadioTurnInHint"
+msgid "верни рацию охраннику"
+msgstr "return the radio to the guard"
+
+#. Key:	GuardRadioAccept
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(64)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(64)
+msgctxt "Quest,GuardRadioAccept"
+msgid "Поищу твою рацию."
+msgstr "I'll look for your radio."
+
+#. Key:	GuardRadioTurnIn
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(65)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(65)
+msgctxt "Quest,GuardRadioTurnIn"
+msgid "Держи свою рацию."
+msgstr "Here's your radio."
+
+#. Key:	GuardRadioClose
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(66)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(66)
+msgctxt "Quest,GuardRadioClose"
+msgid "Не сейчас."
+msgstr "Not right now."
+
+#. Key:	GuardActive
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(79)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(79)
+msgctxt "Scientists,GuardActive"
+msgid "Рация лежит всё там же, у волчьего логова к югу от деревни. Без неё я здесь как без рук: если что-то случится, я не смогу никого позвать."
+msgstr "The radio's still by the wolf den south of the village. I'm stuck here without it. If anything happens, I can't call anyone."
+
+#. Key:	GuardCompleted
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(81)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(81)
+msgctxt "Scientists,GuardCompleted"
+msgid "Нашёл? Давай её сюда. Мы договаривались, так что двустволка твоя."
+msgstr "Found it? Hand it over. A deal's a deal. The double-barrel is yours."
+
+#. Key:	GuardJustTurnedIn
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(85)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(85)
+msgctxt "Scientists,GuardJustTurnedIn"
+msgid "Вот это дело, рация цела. Держи двустволку и патроны к ней — ты их заслужил. Проходи, на базе тебя ждут."
+msgstr "That's it. Radio's in one piece. Here's the double-barrel and some shells. You've earned them. Go on through. They're expecting you at the base."
+
+#. Key:	GuardTurnedIn
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(87)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(87)
+msgctxt "Scientists,GuardTurnedIn"
+msgid "Рация снова у меня, всё в порядке. Проходи. Учёные — люди странные, но тебя они не обидят."
+msgstr "I've got my radio back. All's well. Go on through. The scientists are an odd bunch, but they won't hurt you."
+
+#. Key:	GuardLaptopPass
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(91)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(91)
+msgctxt "Scientists,GuardLaptopPass"
+msgid "Ты с ноутбуком от старосты? Проходи, учёные тебя ждут. Шлагбаум открыт."
+msgstr "You're bringing the elder's laptop? Go on through. The scientists are waiting. The gate's open."
+
+#. Key:	GuardLaptopPassOffer
+#. SourceLocation:	Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(93)
+#: Source/ContrarySurvivor/Actors/ScientistNPCs.cpp(93)
+msgctxt "Scientists,GuardLaptopPassOffer"
+msgid "Слушай, раз уж ты пришёл, помоги мне. За мной гнались волки из южного логова, и я на бегу потерял рацию. Она лежит где-то у логова, к югу от деревни. Сам я уйти с поста не могу, а за рацию учёных отвечаю я. Принеси её — и я отдам тебе двустволку и патроны к ней."
+msgstr "Look, since you're here, give me a hand. Wolves chased me from the southern den. I lost my radio running away. It's somewhere near the den, south of the village. I can't leave my post, and the scientists are holding me responsible for that radio. Bring it back, and the double-barrel and its shells are yours."
+
+#. Key:	SearchTitle
+#. SourceLocation:	Source/ContrarySurvivor/Actors/StashChest.cpp(36)
+#: Source/ContrarySurvivor/Actors/StashChest.cpp(36)
+msgctxt "StashChest,SearchTitle"
+msgid "Личный сундук"
+msgstr "Personal stash"
+
+#. Key:	SearchObjectName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/StashChest.cpp(37)
+#: Source/ContrarySurvivor/Actors/StashChest.cpp(37)
+msgctxt "StashChest,SearchObjectName"
+msgid "Сундук"
+msgstr "Chest"
+
+#. Key:	FallbackAcceptReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/TalkerNPC.cpp(213)
+#: Source/ContrarySurvivor/Actors/TalkerNPC.cpp(213)
+msgctxt "Talker,FallbackAcceptReply"
+msgid "Берусь."
+msgstr "I'll do it."
+
+#. Key:	DefaultPrompt
+#. SourceLocation:	Source/ContrarySurvivor/Actors/TalkerNPC.h(103)
+#: Source/ContrarySurvivor/Actors/TalkerNPC.h(103)
+msgctxt "Talker,DefaultPrompt"
+msgid "Поговорить"
+msgstr "Talk"
+
+#. Key:	DefaultMarker
+#. SourceLocation:	Source/ContrarySurvivor/Actors/TalkerNPC.h(108)
+#: Source/ContrarySurvivor/Actors/TalkerNPC.h(108)
+msgctxt "Talker,DefaultMarker"
+msgid "Собеседник"
+msgstr "Speaker"
+
+#. Key:	ForeignTurnInReply
+#. SourceLocation:	Source/ContrarySurvivor/Actors/TalkerNPC.h(217)
+#: Source/ContrarySurvivor/Actors/TalkerNPC.h(217)
+msgctxt "Talker,ForeignTurnInReply"
+msgid "Держи."
+msgstr "Here you go."
+
+#. Key:	DefaultName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/TalkerNPC.h(89)
+#: Source/ContrarySurvivor/Actors/TalkerNPC.h(89)
+msgctxt "Talker,DefaultName"
+msgid "НЕЗНАКОМЕЦ"
+msgstr "STRANGER"
+
+#. Key:	DefaultIdle
+#. SourceLocation:	Source/ContrarySurvivor/Actors/TalkerNPC.h(94)
+#: Source/ContrarySurvivor/Actors/TalkerNPC.h(94)
+msgctxt "Talker,DefaultIdle"
+msgid "Не мешай, у меня работа."
+msgstr "Leave me be. I've got work to do."
+
+#. Key:	DefaultClose
+#. SourceLocation:	Source/ContrarySurvivor/Actors/TalkerNPC.h(99)
+#: Source/ContrarySurvivor/Actors/TalkerNPC.h(99)
+msgctxt "Talker,DefaultClose"
+msgid "Мне пора."
+msgstr "I should go."
+
+#. Key:	ClosePadded
+#. SourceLocation:	Source/ContrarySurvivor/Ads/MockAdWidget.cpp(113)
+#: Source/ContrarySurvivor/Ads/MockAdWidget.cpp(113)
+msgctxt "MockAd,ClosePadded"
+msgid "  Закрыть  "
+msgstr "Close"
+
+#. Key:	Countdown
+#. SourceLocation:	Source/ContrarySurvivor/Ads/MockAdWidget.cpp(149)
+#: Source/ContrarySurvivor/Ads/MockAdWidget.cpp(149)
+msgctxt "MockAd,Countdown"
+msgid "Ролик идёт… {Seconds}"
+msgstr "Ad playing… {Seconds}"
+
+#. Key:	Title
+#. SourceLocation:	Source/ContrarySurvivor/Ads/MockAdWidget.cpp(83)
+#: Source/ContrarySurvivor/Ads/MockAdWidget.cpp(83)
+msgctxt "MockAd,Title"
+msgid "Здесь будет рекламный ролик"
+msgstr "Video ad goes here"
+
+#. Key:	BannerLabel
+#. SourceLocation:	Source/ContrarySurvivor/Ads/MockBannerWidget.cpp(44)
+#: Source/ContrarySurvivor/Ads/MockBannerWidget.cpp(44)
+msgctxt "MockAd,BannerLabel"
+msgid "Здесь будет рекламный баннер ({0})"
+msgstr "Banner ad goes here ({0})"
+
+#. Key:	PauseMenuPolicyText
+#. SourceLocation:	Source/ContrarySurvivor/Analytics/DataConsentSettings.h(61)
+#: Source/ContrarySurvivor/Analytics/DataConsentSettings.h(61)
+msgctxt "DataConsentSettings,PauseMenuPolicyText"
+msgid "Политика конфиденциальности"
+msgstr "Privacy policy"
+
+#. Key:	PauseMenuConsentOnText
+#. SourceLocation:	Source/ContrarySurvivor/Analytics/DataConsentSettings.h(68)
+#: Source/ContrarySurvivor/Analytics/DataConsentSettings.h(68)
+msgctxt "DataConsentSettings,PauseMenuConsentOnText"
+msgid "Сбор данных: включён"
+msgstr "Data collection: on"
+
+#. Key:	PauseMenuConsentOffText
+#. SourceLocation:	Source/ContrarySurvivor/Analytics/DataConsentSettings.h(73)
+#: Source/ContrarySurvivor/Analytics/DataConsentSettings.h(73)
+msgctxt "DataConsentSettings,PauseMenuConsentOffText"
+msgid "Сбор данных: выключен"
+msgstr "Data collection: off"
+
+#. Key:	PauseMenuVersionFormat
+#. SourceLocation:	Source/ContrarySurvivor/Analytics/DataConsentSettings.h(80)
+#: Source/ContrarySurvivor/Analytics/DataConsentSettings.h(80)
+msgctxt "DataConsentSettings,PauseMenuVersionFormat"
+msgid "Версия {Version} (сборка {Build})"
+msgstr "Version {Version} (build {Build})"
+
+#. Key:	VersionFallback
+#. SourceLocation:	Source/ContrarySurvivor/Analytics/DataConsentSubsystem.cpp(357)
+#: Source/ContrarySurvivor/Analytics/DataConsentSubsystem.cpp(357)
+msgctxt "DataConsentSubsystem,VersionFallback"
+msgid "Версия {Version} (сборка {Build})"
+msgstr "Version {Version} (build {Build})"
+
+#. Key:	PowerOn
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Component.cpp(794)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Component.cpp(794)
+msgctxt "LastShift,PowerOn"
+msgid "Питание есть. В радиоузле загорелся индикатор записи."
+msgstr "Power's back. The recorder light in the radio room just came on."
+
+#. Key:	RadioClue
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Component.cpp(808)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Component.cpp(808)
+msgctxt "LastShift,RadioClue"
+msgid "Мой голос… Третий ящик под настилом у старой переправы. Запись сохранена в КПК."
+msgstr "That's my voice… The third crate is under the planks at the old crossing. Recording saved to PDA."
+
+#. Key:	PutOnMask
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(254)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(254)
+msgctxt "Chapter2,PutOnMask"
+msgid "Надеть дыхательный аппарат"
+msgstr "Put on breathing gear"
+
+#. Key:	TakeOffMask
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(257)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(257)
+msgctxt "Chapter2,TakeOffMask"
+msgid "Снять дыхательный аппарат"
+msgstr "Remove breathing gear"
+
+#. Key:	AirLabel
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(260)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(260)
+msgctxt "Chapter2,AirLabel"
+msgid "Воздух"
+msgstr "Air"
+
+#. Key:	NoMaskInZone
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(263)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(263)
+msgctxt "Chapter2,NoMaskInZone"
+msgid "Здесь нечем дышать! Наденьте дыхательный аппарат или уходите."
+msgstr "Can't breathe here! Put on your breathing gear or get out."
+
+#. Key:	AirLow
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(266)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(266)
+msgctxt "Chapter2,AirLow"
+msgid "Воздух на исходе — выбирайтесь из низины."
+msgstr "Air's running low. Leave the lowlands."
+
+#. Key:	AirEmpty
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(269)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(269)
+msgctxt "Chapter2,AirEmpty"
+msgid "Воздух кончился!"
+msgstr "Out of air!"
+
+#. Key:	AirRefilled
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(272)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(272)
+msgctxt "Chapter2,AirRefilled"
+msgid "Баллон снова полон."
+msgstr "Air tank refilled."
+
+#. Key:	DetectorLabel
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(275)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(275)
+msgctxt "Chapter2,DetectorLabel"
+msgid "Детектор"
+msgstr "Detector"
+
+#. Key:	NextMorning
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(278)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(278)
+msgctxt "LastShift,NextMorning"
+msgid "На следующее утро"
+msgstr "The next morning"
+
+#. Key:	TalkToVera
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(281)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(281)
+msgctxt "Chapter2,TalkToVera"
+msgid "Поговорить с Верой"
+msgstr "Talk to Vera"
+
+#. Key:	AirTankName
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(284)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(284)
+msgctxt "Chapter2,AirTankName"
+msgid "Баллон с воздухом"
+msgstr "Air tank"
+
+#. Key:	AirTankDescription
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(287)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(287)
+msgctxt "Chapter2,AirTankDescription"
+msgid "Баллон и маска от учёных. Нужны, чтобы дышать в отравленной низине. Пустой баллон заправляют в лагере учёных."
+msgstr "An air tank and mask from the scientists. You'll need them to breathe in the toxic lowlands. Refill the tank at the scientists' camp."
+
+#. Key:	DetectorName
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(291)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(291)
+msgctxt "Chapter2,DetectorName"
+msgid "Детектор"
+msgstr "Detector"
+
+#. Key:	DetectorDescription
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(294)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(294)
+msgctxt "Chapter2,DetectorDescription"
+msgid "Прибор учёных. Ловит сигналы аномальных образований и показывает, откуда они идут."
+msgstr "A device built by the scientists. It picks up signals from anomalous growths and points you towards them."
+
+#. Key:	StoryItemLocked
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(298)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(298)
+msgctxt "Chapter2,StoryItemLocked"
+msgid "Это снаряжение учёных: его нельзя продать или выбросить."
+msgstr "This gear belongs to the scientists. It can't be sold or discarded."
+
+#. Key:	SamplesGuide
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(301)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(301)
+msgctxt "Chapter2,SamplesGuide"
+msgid "Отравленная низина лежит к востоку от лагеря учёных. Перед входом наденьте маску и следите за запасом воздуха: когда он кончится, начнёт убывать здоровье. Пустой баллон заправят в лагере.\nВ низине левый стик превращается в детектор. Идите туда, откуда приходят сигналы. Соберите аномальные образования и отнесите их Вере."
+msgstr "The Toxic Hollow lies east of the scientists' camp. Put on your mask before entering and watch your air supply. When it runs out, you'll start losing health. You can refill an empty tank at camp.\nIn the hollow, the left stick becomes a detector. Follow the signals. Collect anomalous growths and bring them to Vera."
+
+#. Key:	NotesTab
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(307)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(307)
+msgctxt "Chapter2,NotesTab"
+msgid "Заметки"
+msgstr "Notes"
+
+#. Key:	MercenaryNoteTitle
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(310)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(310)
+msgctxt "Chapter2,MercenaryNoteTitle"
+msgid "Записка наёмника"
+msgstr "Mercenary's note"
+
+#. Key:	MercenaryNoteBody
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(313)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(313)
+msgctxt "Chapter2,MercenaryNoteBody"
+msgid "Сыч объявился у лагеря учёных. Брать только живым и целым: он мне нужен с головой, а не без неё.\nПамять ему отшибло, он не помнит, от кого бежал. Пусть так и остаётся: никаких разговоров с ним, про то, где он был раньше, — ни слова.\nУчёных пока не трогать. Они сами носят нам образцы, хоть и не знают об этом.\nФото прилагаю, чтобы не обознался.\n— К."
+msgstr "Owl's been spotted near the scientists' camp. Bring him in alive and in one piece. I need him with his head still attached.\nHe's lost his memory. Doesn't remember who he ran from. Keep it that way. Nobody talks to him about where he used to be. Not a word.\nLeave the scientists alone for now. They're bringing us samples themselves, even if they don't know it.\nPhoto attached so you get the right man.\n— K."
+
+#. Key:	MercenaryNotePickup
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(321)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(321)
+msgctxt "Chapter2,MercenaryNotePickup"
+msgid "Найдена записка. Прочитать её можно в смартфоне, во вкладке «Заметки»."
+msgstr "Note found. Read it under Notes on your phone."
+
+#. Key:	VeraPhotoNoteTitle
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(325)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(325)
+msgctxt "Chapter2,VeraPhotoNoteTitle"
+msgid "Фото из ноутбука"
+msgstr "Photo from the laptop"
+
+#. Key:	FormationName
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(330)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(330)
+msgctxt "Chapter2,FormationName"
+msgid "Аномальное образование"
+msgstr "Anomalous growth"
+
+#. Key:	FormationDescription
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(333)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(333)
+msgctxt "Chapter2,FormationDescription"
+msgid "Светящийся нарост из отравленной низины. Учёные Веры ждут такие образцы для исследований."
+msgstr "A luminous growth from the toxic lowlands. Vera's team needs samples like this for their research."
+
+#. Key:	FormationLocked
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(339)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(339)
+msgctxt "Chapter2,FormationLocked"
+msgid "Аномальные образования нужно отнести Вере: их нельзя продать или выбросить."
+msgstr "Deliver the anomalous growths to Vera. They can't be sold or discarded."
+
+#. Key:	Title
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(10)
+#: Source/ContrarySurvivor/Chapter2/LastShift.cpp(10)
+msgctxt "LastShift,Title"
+msgid "Последняя смена"
+msgstr "The Last Shift"
+
+#. Key:	Description
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(11)
+#: Source/ContrarySurvivor/Chapter2/LastShift.cpp(11)
+msgctxt "LastShift,Description"
+msgid "Со склада лаборатории Веры пропали три ящика с образцами. Сыч вернулся на насосную узнать, кто их забрал, и исчез. В дежурном радиоузле мог сохраниться его последний сеанс связи. Насосная стоит западнее базы бандитов, к северу от волчьего логова."
+msgstr "Three sample crates went missing from Vera's lab. Owl went back to the pumping station to find out who took them. He never came back. The radio room may still have his last transmission. The station is west of the bandit camp, north of the wolf den."
+
+#. Key:	PowerObjective
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(20)
+#: Source/ContrarySurvivor/Chapter2/LastShift.cpp(20)
+msgctxt "LastShift,PowerObjective"
+msgid "Включить резервное питание на насосной"
+msgstr "Restore backup power at the pumping station"
+
+#. Key:	RadioObjective
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(22)
+#: Source/ContrarySurvivor/Chapter2/LastShift.cpp(22)
+msgctxt "LastShift,RadioObjective"
+msgid "Прослушать последнюю запись в радиоузле"
+msgstr "Listen to the last recording in the radio room"
+
+#. Key:	Invitation
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(31)
+#: Source/ContrarySurvivor/Chapter2/LastShift.cpp(31)
+msgctxt "LastShift,Invitation"
+msgid "Расспросить Веру о фотографии"
+msgstr "Ask Vera about the photograph"
+
+#. Key:	RadioAction
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(44)
+#: Source/ContrarySurvivor/Chapter2/LastShift.cpp(44)
+msgctxt "LastShift,RadioAction"
+msgid "Прослушать запись"
+msgstr "Play the recording"
+
+#. Key:	PowerAction
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(45)
+#: Source/ContrarySurvivor/Chapter2/LastShift.cpp(45)
+msgctxt "LastShift,PowerAction"
+msgid "Включить резервное питание"
+msgstr "Turn on backup power"
+
+#. Key:	Transmission
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(50)
+#: Source/ContrarySurvivor/Chapter2/LastShift.cpp(50)
+msgctxt "LastShift,Transmission"
+msgid "«Это Сыч. Вера вышла из низины. Третий ящик оставил под настилом у старой переправы. Если не вернусь, ищите там».\n\nЯ узнал свой голос."
+msgstr "“This is Owl. Vera made it out of the lowlands. I left the third crate under the planks at the old crossing. If I don't come back, look there.”\n\nI recognised my own voice."
+
+#. Key:	MercenaryCorpseName
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(239)
+#: Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(239)
+msgctxt "CorpseLoot,MercenaryCorpseName"
+msgid "Труп наемника"
+msgstr "Mercenary's body"
+
+#. Key:	MercenaryName
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(33)
+#: Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(33)
+msgctxt "Chapter2,MercenaryName"
+msgid "НАЁМНИК"
+msgstr "MERCENARY"
+
+#. Key:	MercenaryMeet
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(38)
+#: Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(38)
+msgctxt "Chapter2,MercenaryMeet"
+msgid "Ну наконец-то. Куратор очень хотел, чтобы ты вернулся. Пойдёшь сам — или тебя донести?"
+msgstr "There you are. The Curator's been looking forward to having you back. Are you coming quietly, or do I carry you?"
+
+#. Key:	MercenaryMeetReply
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(40)
+#: Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(40)
+msgctxt "Chapter2,MercenaryMeetReply"
+msgid "Я тебя не знаю."
+msgstr "I don't know you."
+
+#. Key:	MercenaryThreat
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(41)
+#: Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(41)
+msgctxt "Chapter2,MercenaryThreat"
+msgid "Зато мы тебя знаем. Лучше, чем ты сам себя помнишь. Значит, по-плохому."
+msgstr "We know you, though. Better than you remember yourself. The hard way, then."
+
+#. Key:	MercenaryFightReply
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(43)
+#: Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(43)
+msgctxt "Chapter2,MercenaryFightReply"
+msgid "Попробуй."
+msgstr "Try me."
+
+#. Key:	NoteTitle
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/StoryNoteItem.cpp(18)
+#: Source/ContrarySurvivor/Chapter2/StoryNoteItem.cpp(18)
+msgctxt "LastShift,NoteTitle"
+msgid "Запись Сыча с насосной"
+msgstr "Owl's recording from the pumping station"
+
+#. Key:	VeraName
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(15)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(15)
+msgctxt "Chapter2,VeraName"
+msgid "ВЕРА"
+msgstr "VERA"
+
+#. Key:	VeraMarker
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(16)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(16)
+msgctxt "Chapter2,VeraMarker"
+msgid "Вера"
+msgstr "Vera"
+
+#. Key:	VeraPrompt
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(17)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(17)
+msgctxt "Chapter2,VeraPrompt"
+msgid "Поговорить с Верой"
+msgstr "Talk to Vera"
+
+#. Key:	VeraIdle
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(20)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(20)
+msgctxt "Chapter2,VeraIdle"
+msgid "Простите, я занята: приборы с самого утра показывают что-то странное. Если у вас нет ко мне дела, не отвлекайте меня."
+msgstr "Sorry, I'm busy. The instruments have been giving strange readings all morning. Unless it's important, please let me work."
+
+#. Key:	VeraOffer
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(226)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(226)
+msgctxt "LastShift,VeraOffer"
+msgid "На снимке мы у старой насосной. Там была наша лаборатория, а ты водил меня в низину. В тот день кто-то забрал со склада три ящика с образцами. У нас даже бланка на вывоз не было. Ты вывел меня из низины и вернулся узнать, кто их забрал. Больше я тебя не видела, Сыч.\n\nРадиоузел записывал весь эфир. Включи резервное питание и послушай последнюю запись."
+msgstr "That photo was taken at the old pumping station. Our lab was there. You used to guide me into the lowlands. That day, someone took three crates of samples from the storeroom. There wasn't even a dispatch slip. You got me out of the lowlands, then went back to find out who took them. That was the last I saw of you, Owl.\n\nThe radio room recorded every transmission. Switch on the backup power and listen to the last one."
+
+#. Key:	VeraAccept
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(227)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(227)
+msgctxt "LastShift,VeraAccept"
+msgid "Проверю запись на насосной."
+msgstr "I'll check the recording at the station."
+
+#. Key:	VeraAfterRadio
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(231)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(231)
+msgctxt "LastShift,VeraAfterRadio"
+msgid "Старая переправа… Значит, туда ты отвёз третий ящик. Теперь хоть знаем, где искать."
+msgstr "The old crossing… So that's where you took the third crate. At least now we know where to look."
+
+#. Key:	VeraReminder
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(235)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(235)
+msgctxt "LastShift,VeraReminder"
+msgid "Насосная стоит западнее базы бандитов. Держись края низины. Щит резервного питания рядом с радиоузлом."
+msgstr "The station is west of the bandit camp. Follow the edge of the lowlands. The backup power panel is next to the radio room."
+
+#. Key:	VeraDeal
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(24)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(24)
+msgctxt "Chapter2,VeraDeal"
+msgid "Так это вы принесли ноутбук. Я Вера, руковожу этим лагерем. Защиту на нём ставили серьёзные люди, но мы её вскроем.\nТолько у меня к вам встречная просьба: людей мало, а работы много. Поможете нам — а мы за это расшифруем ноутбук. Договорились?"
+msgstr "So you're the one who brought the laptop. I'm Vera. I run this camp. Whoever secured it knew what they were doing, but we'll get in.\nI'd like to ask something in return. We're short on people and there's plenty of work. Help us and we'll decrypt the laptop. Deal?"
+
+#. Key:	VeraDealReply
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(27)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(27)
+msgctxt "Chapter2,VeraDealReply"
+msgid "Договорились."
+msgstr "Deal."
+
+#. Key:	VeraActive
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(30)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(30)
+msgctxt "Chapter2,VeraActive"
+msgid "Образцы в низине, к востоку от лагеря. Если воздух кончится — возвращайтесь в лагерь, мы заправим баллон."
+msgstr "The samples are in the lowlands east of camp. If you run out of air, come back here. We'll refill the tank."
+
+#. Key:	VeraWaitMercenary
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(34)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(34)
+msgctxt "Chapter2,VeraWaitMercenary"
+msgid "Образцы у вас? Хорошо. Но мне передали, что на дороге из низины вас кто-то ждёт. Будьте осторожны."
+msgstr "Got the samples? Good. I've heard someone's waiting for you on the road out of the lowlands. Be careful."
+
+#. Key:	VeraSamples
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(38)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(38)
+msgctxt "Chapter2,VeraSamples"
+msgid "Три образца… Отлично. А пока вы ходили, мы вскрыли ноутбук. Бандиты возили для Куратора ящики. В ящиках были такие же образцы, как эти.\nКому-то очень нужно то, что растёт в аномалиях. И, кажется, вы как-то с этим связаны."
+msgstr "Three samples… Excellent. While you were out, we unlocked the laptop. The bandits were hauling crates for the Curator. They contained samples just like these.\nSomeone really wants what grows in those anomalies. And somehow, I think you're mixed up in this."
+
+#. Key:	VeraLastFile
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(41)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(41)
+msgctxt "Chapter2,VeraLastFile"
+msgid "Значит, они знают вас лучше, чем вы сами. Тогда вам нужно это увидеть: мы вскрыли последний файл ноутбука."
+msgstr "So they know you better than you know yourself. Then there's something you need to see. We opened the last file on the laptop."
+
+#. Key:	VeraLastFileReply
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(43)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(43)
+msgctxt "Chapter2,VeraLastFileReply"
+msgid "Это же я. А рядом… ты?"
+msgstr "That's me. And next to me… is that you?"
+
+#. Key:	VeraChapterEnd
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(46)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(46)
+msgctxt "Chapter2,VeraChapterEnd"
+msgid "Да, это я. Мы давно знакомы, только ты этого не помнишь. Прости, что молчала: боялась, что правда сделает только хуже.\nИди отдохни, а утром поговорим. Я расскажу всё, что знаю, обещаю."
+msgstr "Yes, that's me. We've known each other a long time. You just don't remember. I'm sorry I kept quiet. I was afraid the truth would only make things worse.\nGet some rest. We'll talk in the morning. I promise I'll tell you everything I know."
+
+#. Key:	VeraAfter
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(51)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(51)
+msgctxt "Chapter2,VeraAfter"
+msgid "Иди отдохни, а утром поговорим. Я расскажу всё, что знаю, обещаю."
+msgstr "Go get some rest. We'll talk in the morning. I promise I'll tell you everything I know."
+
+#. Key:	SamplesTitle
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(55)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(55)
+msgctxt "Quest,SamplesTitle"
+msgid "Образцы из аномалий"
+msgstr "Samples from the anomalies"
+
+#. Key:	SamplesDescription
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(57)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(57)
+msgctxt "Quest,SamplesDescription"
+msgid "К востоку от лагеря есть отравленная низина: там когда-то разлилась какая-то химия, и с тех пор в ней растут аномальные образования. Нам нужны три образца.\nДышать там нельзя, поэтому возьмите дыхательный аппарат — воздуха в баллоне хватит ненадолго, следите за ним. И вот детектор: чем ближе образец, тем чаще он пищит."
+msgstr "East of camp there's a toxic hollow. Some chemical spilled there years ago and strange growths have sprung up ever since. We need three samples.\nThe air's unbreathable. Take this respirator. The tank won't last long, so watch the gauge. Here's a detector, too. The closer you are to a sample, the faster it beeps."
+
+#. Key:	SamplesObjectiveLabel
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(64)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(64)
+msgctxt "Quest,SamplesObjectiveLabel"
+msgid "Собрать в отравленной низине аномальные образования"
+msgstr "Collect anomalous growths in the toxic lowlands"
+
+#. Key:	SamplesObjective
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(66)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(66)
+msgctxt "Quest,SamplesObjective"
+msgid "Собрать в отравленной низине аномальные образования ({Done} из {Total})"
+msgstr "Collect anomalous growths in the toxic lowlands ({Done} of {Total})"
+
+#. Key:	SamplesTurnInHint
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(68)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(68)
+msgctxt "Quest,SamplesTurnInHint"
+msgid "Отнести аномальные образования Вере"
+msgstr "Bring the anomalous growths to Vera"
+
+#. Key:	SamplesAccept
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(73)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(73)
+msgctxt "Quest,SamplesAccept"
+msgid "Принесу."
+msgstr "I'll bring them back."
+
+#. Key:	SamplesTurnIn
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(74)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(74)
+msgctxt "Quest,SamplesTurnIn"
+msgid "По дороге сюда меня ждал человек Куратора. Он знал меня."
+msgstr "One of the Curator's men was waiting for me on the way here. He knew who I was."
+
+#. Key:	BanditCorpseName
+#. SourceLocation:	Source/ContrarySurvivor/Characters/EnemyCharacter.cpp(31)
+#: Source/ContrarySurvivor/Characters/EnemyCharacter.cpp(31)
+msgctxt "CorpseLoot,BanditCorpseName"
+msgid "Труп бандита"
+msgstr "Bandit corpse"
+
+#. Key:	Ammo9mm
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(451)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(451)
+msgctxt "Items,Ammo9mm"
+msgid "Патроны 9мм"
+msgstr "9 mm rounds"
+
+#. Key:	Knife
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(460)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(460)
+msgctxt "Items,Knife"
+msgid "Нож"
+msgstr "Knife"
+
+#. Key:	Pistol
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(461)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(461)
+msgctxt "Items,Pistol"
+msgid "Пистолет"
+msgstr "Pistol"
+
+#. Key:	ArmorT1Head
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(469)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(469)
+msgctxt "Items,ArmorT1Head"
+msgid "Броня Т1 — голова"
+msgstr "Tier 1 headgear"
+
+#. Key:	ArmorT1Torso
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(470)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(470)
+msgctxt "Items,ArmorT1Torso"
+msgid "Броня Т1 — торс"
+msgstr "Tier 1 body armor"
+
+#. Key:	ArmorT1Legs
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(471)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(471)
+msgctxt "Items,ArmorT1Legs"
+msgid "Броня Т1 — штаны"
+msgstr "Tier 1 leg armor"
+
+#. Key:	ArmorT2Head
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(472)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(472)
+msgctxt "Items,ArmorT2Head"
+msgid "Броня Т2 — голова"
+msgstr "Tier 2 headgear"
+
+#. Key:	ArmorT2Torso
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(473)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(473)
+msgctxt "Items,ArmorT2Torso"
+msgid "Броня Т2 — торс"
+msgstr "Tier 2 body armor"
+
+#. Key:	ArmorT2Legs
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(474)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(474)
+msgctxt "Items,ArmorT2Legs"
+msgid "Броня Т2 — штаны"
+msgstr "Tier 2 leg armor"
+
+#. Key:	ArmorT3Head
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(475)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(475)
+msgctxt "Items,ArmorT3Head"
+msgid "Броня Т3 — голова"
+msgstr "Tier 3 headgear"
+
+#. Key:	ArmorT3Torso
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(476)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(476)
+msgctxt "Items,ArmorT3Torso"
+msgid "Броня Т3 — торс"
+msgstr "Tier 3 body armor"
+
+#. Key:	ArmorT3Legs
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.cpp(477)
+#: Source/ContrarySurvivor/Characters/MasterTrader.cpp(477)
+msgctxt "Items,ArmorT3Legs"
+msgid "Броня Т3 — штаны"
+msgstr "Tier 3 leg armor"
+
+#. Key:	TraderMarker
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.h(106)
+#: Source/ContrarySurvivor/Characters/MasterTrader.h(106)
+msgctxt "NPC,TraderMarker"
+msgid "Торговец"
+msgstr "Trader"
+
+#. Key:	SellLockedByQuest
+#. SourceLocation:	Source/ContrarySurvivor/Characters/MasterTrader.h(189)
+#: Source/ContrarySurvivor/Characters/MasterTrader.h(189)
+msgctxt "Shop,SellLockedByQuest"
+msgid "Сначала отнеси шкуры старосте"
+msgstr "Take the pelts to the elder first"
+
+#. Key:	SpareHeadArmor
+#. SourceLocation:	Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(2224)
+#: Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(2224)
+msgctxt "Items,SpareHeadArmor"
+msgid "Броня — голова (запасная)"
+msgstr "Spare headgear"
+
+#. Key:	SpareTorsoArmor
+#. SourceLocation:	Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(2226)
+#: Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(2226)
+msgctxt "Items,SpareTorsoArmor"
+msgid "Броня — торс (запасная)"
+msgstr "Spare body armor"
+
+#. Key:	KillerUnknown
+#. SourceLocation:	Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(262)
+#: Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(262)
+msgctxt "Death,KillerUnknown"
+msgid "Неизвестно"
+msgstr "Unknown"
+
+#. Key:	KillerWolf
+#. SourceLocation:	Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(901)
+#: Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(901)
+msgctxt "Death,KillerWolf"
+msgid "Волк"
+msgstr "Wolf"
+
+#. Key:	KillerBandit
+#. SourceLocation:	Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(905)
+#: Source/ContrarySurvivor/Characters/PlayerCharacter.cpp(905)
+msgctxt "Death,KillerBandit"
+msgid "Бандит"
+msgstr "Bandit"
+
+#. Key:	ProgressSaved
+#. SourceLocation:	Source/ContrarySurvivor/Characters/PlayerCharacter.h(426)
+#: Source/ContrarySurvivor/Characters/PlayerCharacter.h(426)
+msgctxt "PlayerCharacter,ProgressSaved"
+msgid "Прогресс сохранён"
+msgstr "Progress saved"
+
+#. Key:	WolfCorpseName
+#. SourceLocation:	Source/ContrarySurvivor/Characters/WolfCharacter.cpp(42)
+#: Source/ContrarySurvivor/Characters/WolfCharacter.cpp(42)
+msgctxt "CorpseLoot,WolfCorpseName"
+msgid "Труп волка"
+msgstr "Wolf carcass"
+
+#. Key:	WolfPelt
+#. SourceLocation:	Source/ContrarySurvivor/Characters/WolfCharacter.h(187)
+#: Source/ContrarySurvivor/Characters/WolfCharacter.h(187)
+msgctxt "Items,WolfPelt"
+msgid "Шкура волка"
+msgstr "Wolf pelt"
+
+#. Key:	TouchFire
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(116)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(116)
+msgctxt "ContrarySurvivorPlayerController,TouchFire"
+msgid "ОГОНЬ"
+msgstr "FIRE"
+
+#. Key:	TouchInteract
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(117)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(117)
+msgctxt "ContrarySurvivorPlayerController,TouchInteract"
+msgid "ДЕЙСТВИЕ"
+msgstr "ACTION"
+
+#. Key:	TouchReload
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(118)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(118)
+msgctxt "ContrarySurvivorPlayerController,TouchReload"
+msgid "ПЕРЕЗАРЯД"
+msgstr "RELOAD"
+
+#. Key:	TouchSprint
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(119)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(119)
+msgctxt "ContrarySurvivorPlayerController,TouchSprint"
+msgid "БЕГ"
+msgstr "RUN"
+
+#. Key:	TouchWeapon
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(120)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(120)
+msgctxt "ContrarySurvivorPlayerController,TouchWeapon"
+msgid "ОРУЖИЕ"
+msgstr "WEAPONS"
+
+#. Key:	TouchMelee
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(121)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(121)
+msgctxt "ContrarySurvivorPlayerController,TouchMelee"
+msgid "НОЖ"
+msgstr "KNIFE"
+
+#. Key:	TouchInventory
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(122)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(122)
+msgctxt "ContrarySurvivorPlayerController,TouchInventory"
+msgid "СУМКА"
+msgstr "BAG"
+
+#. Key:	TouchPause
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(123)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.cpp(123)
+msgctxt "ContrarySurvivorPlayerController,TouchPause"
+msgid "II"
+msgstr "II"
+
+#. Key:	InteractPromptFormat
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(773)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(773)
+msgctxt "ContrarySurvivorPlayerController,InteractPromptFormat"
+msgid "{Action} — {How}"
+msgstr "{Action} — {How}"
+
+#. Key:	InteractPromptKeyName
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(779)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(779)
+msgctxt "ContrarySurvivorPlayerController,InteractPromptKeyName"
+msgid "E"
+msgstr "E"
+
+#. Key:	InteractPromptTouchButtonName
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(786)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(786)
+msgctxt "ContrarySurvivorPlayerController,InteractPromptTouchButtonName"
+msgid "ДЕЙСТВИЕ"
+msgstr "ACTION"
+
+#. Key:	InteractPromptPickupAction
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(792)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(792)
+msgctxt "ContrarySurvivorPlayerController,InteractPromptPickupAction"
+msgid "Подобрать"
+msgstr "Pick up"
+
+#. Key:	InteractPromptTraderAction
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(796)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(796)
+msgctxt "ContrarySurvivorPlayerController,InteractPromptTraderAction"
+msgid "Торговать"
+msgstr "Trade"
+
+#. Key:	InteractPromptElderAction
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(801)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(801)
+msgctxt "ContrarySurvivorPlayerController,InteractPromptElderAction"
+msgid "Поговорить со старостой"
+msgstr "Talk to the village elder"
+
+#. Key:	InteractPromptCorpseAction
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(807)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(807)
+msgctxt "ContrarySurvivorPlayerController,InteractPromptCorpseAction"
+msgid "Обыскать"
+msgstr "Search"
+
+#. Key:	InteractPromptStashAction
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(812)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(812)
+msgctxt "ContrarySurvivorPlayerController,InteractPromptStashAction"
+msgid "Открыть сундук"
+msgstr "Open chest"
+
+#. Key:	InteractPromptCorpseGroupFormat
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(819)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(819)
+msgctxt "ContrarySurvivorPlayerController,InteractPromptCorpseGroupFormat"
+msgid "{Action} ({Count})"
+msgstr "{Action} ({Count})"
+
+#. Key:	Line1
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(832)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(832)
+msgctxt "Intro,Line1"
+msgid "Столица осталась позади. И всё, что в ней было."
+msgstr "The capital was behind me. And everything I'd left there."
+
+#. Key:	Line2
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(835)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(835)
+msgctxt "Intro,Line2"
+msgid "Впереди — дым над крышами. Значит, там ещё живут."
+msgstr "Smoke above the rooftops ahead. Someone must still live there."
+
+#. Key:	ObjGoVillageAction
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(839)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(839)
+msgctxt "Intro,ObjGoVillageAction"
+msgid "Впереди деревня. Дойди до неё."
+msgstr "There's a village ahead. Reach it."
+
+#. Key:	ObjFindElder
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(843)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(843)
+msgctxt "Intro,ObjFindElder"
+msgid "Найди старосту и поговори с ним."
+msgstr "Find the village elder and speak to him."
+
+#. Key:	SkipHint
+#. SourceLocation:	Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(847)
+#: Source/ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h(847)
+msgctxt "Intro,SkipHint"
+msgid "Зажмите, чтобы пропустить"
+msgstr "Hold to skip"
+
+#. Key:	PlaceVillage
+#. SourceLocation:	Source/ContrarySurvivor/Data/ContraryPdaSettings.h(285)
+#: Source/ContrarySurvivor/Data/ContraryPdaSettings.h(285)
+msgctxt "Pda,PlaceVillage"
+msgid "Деревня"
+msgstr "Village"
+
+#. Key:	PlaceScientistBase
+#. SourceLocation:	Source/ContrarySurvivor/Data/ContraryPdaSettings.h(286)
+#: Source/ContrarySurvivor/Data/ContraryPdaSettings.h(286)
+msgctxt "Pda,PlaceScientistBase"
+msgid "База учёных"
+msgstr "Scientists' base"
+
+#. Key:	PlaceAbandonedCamp
+#. SourceLocation:	Source/ContrarySurvivor/Data/ContraryPdaSettings.h(287)
+#: Source/ContrarySurvivor/Data/ContraryPdaSettings.h(287)
+msgctxt "Pda,PlaceAbandonedCamp"
+msgid "Брошенный лагерь"
+msgstr "Abandoned camp"
+
+#. Key:	Message
+#. SourceLocation:	Source/ContrarySurvivor/HUD/ContrarySurvivorHUD.h(439)
+#: Source/ContrarySurvivor/HUD/ContrarySurvivorHUD.h(439)
+msgctxt "EndOfStory,Message"
+msgid "Спасибо, что дошли до этого места. Здесь заканчивается сюжет текущей версии — история продолжится в следующем обновлении. Пока мир остаётся открытым: охота, торговля, снаряжение. Игру делает один человек, и то, что вы напишете, реально влияет на то, каким будет продолжение."
+msgstr "Thanks for making it this far. That's all of the story for now. It continues in the next update. You can still explore, hunt, trade and upgrade your gear. I make this game on my own, and your feedback helps shape what comes next."
+
+#. Key:	WriteButton
+#. SourceLocation:	Source/ContrarySurvivor/HUD/ContrarySurvivorHUD.h(444)
+#: Source/ContrarySurvivor/HUD/ContrarySurvivorHUD.h(444)
+msgctxt "EndOfStory,WriteButton"
+msgid "Написать мне"
+msgstr "Contact me"
+
+#. Key:	PlayButton
+#. SourceLocation:	Source/ContrarySurvivor/HUD/ContrarySurvivorHUD.h(448)
+#: Source/ContrarySurvivor/HUD/ContrarySurvivorHUD.h(448)
+msgctxt "EndOfStory,PlayButton"
+msgid "Играть дальше"
+msgstr "Keep playing"
+
+#. Key:	ChannelPending
+#. SourceLocation:	Source/ContrarySurvivor/HUD/ContrarySurvivorHUD.h(453)
+#: Source/ContrarySurvivor/HUD/ContrarySurvivorHUD.h(453)
+msgctxt "EndOfStory,ChannelPending"
+msgid "Канал скоро появится"
+msgstr "Channel coming soon"
+
+#. Key:	Ammo12g
+#. SourceLocation:	Source/ContrarySurvivor/Private/AAmmoItem.cpp(34)
+#: Source/ContrarySurvivor/Private/AAmmoItem.cpp(34)
+msgctxt "Items,Ammo12g"
+msgid "Патроны 12 калибра"
+msgstr "12-gauge shells"
+
+#. Key:	ConsumableFood
+#. SourceLocation:	Source/ContrarySurvivor/Private/AConsumableItem.cpp(73)
+#: Source/ContrarySurvivor/Private/AConsumableItem.cpp(73)
+msgctxt "Items,ConsumableFood"
+msgid "Консервы"
+msgstr "Canned food"
+
+#. Key:	ConsumableWater
+#. SourceLocation:	Source/ContrarySurvivor/Private/AConsumableItem.cpp(74)
+#: Source/ContrarySurvivor/Private/AConsumableItem.cpp(74)
+msgctxt "Items,ConsumableWater"
+msgid "Вода"
+msgstr "Water"
+
+#. Key:	ConsumableMedkit
+#. SourceLocation:	Source/ContrarySurvivor/Private/AConsumableItem.cpp(78)
+#: Source/ContrarySurvivor/Private/AConsumableItem.cpp(78)
+msgctxt "Items,ConsumableMedkit"
+msgid "Аптечка"
+msgstr "Medkit"
+
+#. Key:	ConsumableGeneric
+#. SourceLocation:	Source/ContrarySurvivor/Private/AConsumableItem.cpp(79)
+#: Source/ContrarySurvivor/Private/AConsumableItem.cpp(79)
+msgctxt "Items,ConsumableGeneric"
+msgid "Расходник"
+msgstr "Consumable"
+
+#. Key:	ArmorHead
+#. SourceLocation:	Source/ContrarySurvivor/Private/AHeadArmor.cpp(16)
+#: Source/ContrarySurvivor/Private/AHeadArmor.cpp(16)
+msgctxt "Items,ArmorHead"
+msgid "Броня — голова"
+msgstr "Headgear"
+
+#. Key:	UnnamedItem
+#. SourceLocation:	Source/ContrarySurvivor/Private/AMasterInventoryItem.cpp(120)
+#: Source/ContrarySurvivor/Private/AMasterInventoryItem.cpp(120)
+msgctxt "InventoryItem,UnnamedItem"
+msgid "Предмет"
+msgstr "Item"
+
+#. Key:	ArmorPants
+#. SourceLocation:	Source/ContrarySurvivor/Private/APantsArmor.cpp(16)
+#: Source/ContrarySurvivor/Private/APantsArmor.cpp(16)
+msgctxt "Items,ArmorPants"
+msgid "Броня — штаны"
+msgstr "Leg armor"
+
+#. Key:	ShotgunToz34
+#. SourceLocation:	Source/ContrarySurvivor/Private/AShotgun.cpp(45)
+#: Source/ContrarySurvivor/Private/AShotgun.cpp(45)
+msgctxt "Items,ShotgunToz34"
+msgid "Двустволка"
+msgstr "Double-barrel shotgun"
+
+#. Key:	ArmorTorso
+#. SourceLocation:	Source/ContrarySurvivor/Private/ATorsoArmor.cpp(16)
+#: Source/ContrarySurvivor/Private/ATorsoArmor.cpp(16)
+msgctxt "Items,ArmorTorso"
+msgid "Броня — торс"
+msgstr "Body armor"
+
+#. Key:	HintMovement
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(256)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(256)
+msgctxt "OnboardingComponent,HintMovement"
+msgid "Ходи на W, A, S, D"
+msgstr "Move with W, A, S, D"
+
+#. Key:	HintMovementTouch
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(261)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(261)
+msgctxt "OnboardingComponent,HintMovementTouch"
+msgid "Веди пальцем по левой части экрана, чтобы идти"
+msgstr "Drag on the left side of the screen to move"
+
+#. Key:	HintAttack
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(267)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(267)
+msgctxt "OnboardingComponent,HintAttack"
+msgid "Нажми на врага, чтобы выбрать цель для атаки."
+msgstr "Tap an enemy to target it."
+
+#. Key:	HintHealFirstWolf
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(271)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(271)
+msgctxt "OnboardingComponent,HintHealFirstWolf"
+msgid "Волк тебя ранил. Открой рюкзак и нажми на аптечку."
+msgstr "The wolf wounded you. Open your backpack and tap the medkit."
+
+#. Key:	HintWeaponSwitch
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(276)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(276)
+msgctxt "OnboardingComponent,HintWeaponSwitch"
+msgid "Q — сменить оружие, V — удар ножом"
+msgstr "Q — Switch weapons, V — Stab"
+
+#. Key:	HintWeaponSwitchTouch
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(280)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(280)
+msgctxt "OnboardingComponent,HintWeaponSwitchTouch"
+msgid "Кнопка ОРУЖИЕ — сменить оружие, кнопка с ножом — удар ножом"
+msgstr "Tap WEAPON to switch weapons. Tap the knife to stab."
+
+#. Key:	HintPickup
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(284)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(284)
+msgctxt "OnboardingComponent,HintPickup"
+msgid "Нажми E, чтобы подобрать"
+msgstr "Press E to pick it up"
+
+#. Key:	HintPickupTouch
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(287)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(287)
+msgctxt "OnboardingComponent,HintPickupTouch"
+msgid "Нажми ДЕЙСТВИЕ, чтобы подобрать"
+msgstr "Tap ACTION to pick it up"
+
+#. Key:	HintElder
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(291)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(291)
+msgctxt "OnboardingComponent,HintElder"
+msgid "Поговори со старостой — у него есть работа"
+msgstr "Talk to the village elder. He has work for you."
+
+#. Key:	HintInventory
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(298)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(298)
+msgctxt "OnboardingComponent,HintInventory"
+msgid "Слева — слоты брони. Броня снижает урон — следи за строкой «Защита»"
+msgstr "Your armor slots are on the left. Armor reduces incoming damage. Check your Protection stat."
+
+#. Key:	HintDeath
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(303)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(303)
+msgctxt "OnboardingComponent,HintDeath"
+msgid "Часть монет утрачена. Расходники обронены на месте гибели."
+msgstr "Some coins were lost. Your consumables are where you fell."
+
+#. Key:	HintLeaveVillage
+#. SourceLocation:	Source/ContrarySurvivor/Retention/OnboardingComponent.h(312)
+#: Source/ContrarySurvivor/Retention/OnboardingComponent.h(312)
+msgctxt "OnboardingComponent,HintLeaveVillage"
+msgid "Уходишь из деревни. Не забывай: прогресс сохраняется только у костра"
+msgstr "Leaving the village. Remember, you can only save at the campfire."
+
+#. Key:	PresetLow
+#. SourceLocation:	Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(106)
+#: Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(106)
+msgctxt "ContrarySettings,PresetLow"
+msgid "Низкое"
+msgstr "Low"
+
+#. Key:	PresetMedium
+#. SourceLocation:	Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(107)
+#: Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(107)
+msgctxt "ContrarySettings,PresetMedium"
+msgid "Среднее"
+msgstr "Medium"
+
+#. Key:	PresetHigh
+#. SourceLocation:	Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(108)
+#: Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(108)
+msgctxt "ContrarySettings,PresetHigh"
+msgid "Высокое"
+msgstr "High"
+
+#. Key:	PresetAuto
+#. SourceLocation:	Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(109)
+#: Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(109)
+msgctxt "ContrarySettings,PresetAuto"
+msgid "Авто"
+msgstr "Auto"
+
+#. Key:	PresetAutoWithValue
+#. SourceLocation:	Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(124)
+#: Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(124)
+msgctxt "ContrarySettings,PresetAutoWithValue"
+msgid "Авто ({Effective})"
+msgstr "Auto ({Effective})"
+
+#. Key:	PercentLabel
+#. SourceLocation:	Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(133)
+#: Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(133)
+msgctxt "ContrarySettings,PercentLabel"
+msgid "{Percent}%"
+msgstr "{Percent}%"
+
+#. Key:	ResolutionScaleShort
+#. SourceLocation:	Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(89)
+#: Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(89)
+msgctxt "ContrarySettings,ResolutionScaleShort"
+msgid "{Percent}%"
+msgstr "{Percent}%"
+
+#. Key:	ResolutionScaleFull
+#. SourceLocation:	Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(99)
+#: Source/ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.cpp(99)
+msgctxt "ContrarySettings,ResolutionScaleFull"
+msgid "{Percent}% — это {Width} на {Height}"
+msgstr "{Percent}% = {Width} × {Height}"
+
+#. Key:	Analytics
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.cpp(188)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.cpp(188)
+msgctxt "StoreConsent,Analytics"
+msgid "С вашего согласия GameAnalytics и MyTracker будут получать сведения об устройстве и игровых событиях, чтобы разработчик мог улучшать игру."
+msgstr "With your consent, GameAnalytics and MyTracker will receive information about your device and gameplay so the developer can improve the game."
+
+#. Key:	AdAndAnalyticsProviders
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.cpp(189)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.cpp(189)
+msgctxt "StoreConsent,AdAndAnalyticsProviders"
+msgid "Рекламу показывает Рекламная сеть Яндекса. GameAnalytics и MyTracker обрабатывают игровые события и сведения об устройстве с вашего согласия."
+msgstr "The Yandex Advertising Network serves ads. With your consent, GameAnalytics and MyTracker process gameplay events and device information."
+
+#. Key:	Choice
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.cpp(189)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.cpp(189)
+msgctxt "StoreConsent,Choice"
+msgid "Вы можете отказаться и играть без передачи статистики."
+msgstr "You can decline and play without sharing analytics."
+
+#. Key:	TitleText
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.h(55)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.h(55)
+msgctxt "ConsentScreenWidget,TitleText"
+msgid "Пара слов перед началом"
+msgstr "Before you start"
+
+#. Key:	BodyText1
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.h(59)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.h(59)
+msgctxt "ConsentScreenWidget,BodyText1"
+msgid "Игра бесплатная и живёт за счёт рекламы. Чтобы реклама работала, а я понимал, где игроку тяжело, игра передаёт обезличенные сведения: модель телефона, версию системы, язык, страну, рекламный идентификатор устройства и игровые события — например, начало игры, смерть, покупку в магазине, просмотр рекламного ролика."
+msgstr "This free game is supported by ads. To show ads and help me understand where players struggle, it sends anonymized information: phone model, system version, language, country, device advertising ID and game events such as starting a game, dying, shopping or watching an ad."
+
+#. Key:	BodyText2
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.h(64)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.h(64)
+msgctxt "ConsentScreenWidget,BodyText2"
+msgid "Этим занимаются рекламная сеть Яндекса и GameAnalytics. Имя, телефон, почта, контакты и точное местоположение НЕ собираются никогда."
+msgstr "Yandex Advertising Network and GameAnalytics handle this data. Your name, phone number, email, contacts and precise location are never collected."
+
+#. Key:	BodyText3
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.h(69)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.h(69)
+msgctxt "ConsentScreenWidget,BodyText3"
+msgid "Если не согласиться, играть можно точно так же: статистика отключится, а реклама станет неперсональной."
+msgstr "If you decline, you can still play as usual. Analytics will be disabled and ads will be non-personalized."
+
+#. Key:	AcceptText
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.h(74)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.h(74)
+msgctxt "ConsentScreenWidget,AcceptText"
+msgid "Принимаю"
+msgstr "I agree"
+
+#. Key:	DeclineText
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.h(78)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.h(78)
+msgctxt "ConsentScreenWidget,DeclineText"
+msgid "Не сейчас"
+msgstr "Not now"
+
+#. Key:	PolicyLinkText
+#. SourceLocation:	Source/ContrarySurvivor/UI/ConsentScreenWidget.h(82)
+#: Source/ContrarySurvivor/UI/ConsentScreenWidget.h(82)
+msgctxt "ConsentScreenWidget,PolicyLinkText"
+msgid "Политика конфиденциальности"
+msgstr "Privacy policy"
+
+#. Key:	Title
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(139)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(139)
+msgctxt "CorpseLoot,Title"
+msgid "Обыск"
+msgstr "Search"
+
+#. Key:	SearchObjectsSeparator
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(151)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(151)
+msgctxt "CorpseLoot,SearchObjectsSeparator"
+msgid "; "
+msgstr "; "
+
+#. Key:	SearchObjectsFallback
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(156)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(156)
+msgctxt "CorpseLoot,SearchObjectsFallback"
+msgid "Труп"
+msgstr "Corpse"
+
+#. Key:	BaseNameLevelFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(167)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(167)
+msgctxt "CorpseLoot,BaseNameLevelFormat"
+msgid "{Name} — Ур. {Level}"
+msgstr "{Name} — Lv. {Level}"
+
+#. Key:	MoneyRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(181)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(181)
+msgctxt "CorpseLoot,MoneyRow"
+msgid "Деньги"
+msgstr "Money"
+
+#. Key:	TakeAll
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(187)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(187)
+msgctxt "CorpseLoot,TakeAll"
+msgid "Забрать всё"
+msgstr "Take all"
+
+#. Key:	Close
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(191)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(191)
+msgctxt "CorpseLoot,Close"
+msgid "X"
+msgstr "X"
+
+#. Key:	Empty
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(195)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(195)
+msgctxt "CorpseLoot,Empty"
+msgid "Пусто"
+msgstr "Empty"
+
+#. Key:	FirearmPickupHint
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(200)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(200)
+msgctxt "CorpseLoot,FirearmPickupHint"
+msgid "Подобрано: {Item} — наденьте в инвентаре"
+msgstr "Picked up: {Item}. Equip it in your inventory."
+
+#. Key:	TakenSummary
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(207)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(207)
+msgctxt "CorpseLoot,TakenSummary"
+msgid "Получено: {List}"
+msgstr "Received: {List}"
+
+#. Key:	TakenSummaryItem
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(213)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(213)
+msgctxt "CorpseLoot,TakenSummaryItem"
+msgid "{Name} x{Count}"
+msgstr "{Name} x{Count}"
+
+#. Key:	TakenSummarySeparator
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(216)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(216)
+msgctxt "CorpseLoot,TakenSummarySeparator"
+msgid ", "
+msgstr ", "
+
+#. Key:	TakenSummaryMoney
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(220)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(220)
+msgctxt "CorpseLoot,TakenSummaryMoney"
+msgid "{Count} {Word}"
+msgstr "{Count} {Word}"
+
+#. Key:	MoneyWordOne
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(224)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(224)
+msgctxt "CorpseLoot,MoneyWordOne"
+msgid "монета"
+msgstr "coin"
+
+#. Key:	MoneyWordFew
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(227)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(227)
+msgctxt "CorpseLoot,MoneyWordFew"
+msgid "монеты"
+msgstr "coins"
+
+#. Key:	MoneyWordMany
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(230)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(230)
+msgctxt "CorpseLoot,MoneyWordMany"
+msgid "монет"
+msgstr "coins"
+
+#. Key:	TakenSummaryFirearm
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(235)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(235)
+msgctxt "CorpseLoot,TakenSummaryFirearm"
+msgid " (оружие наденьте в инвентаре)"
+msgstr " (equip weapons in your inventory)"
+
+#. Key:	BackpackFullWithSummary
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(240)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(240)
+msgctxt "CorpseLoot,BackpackFullWithSummary"
+msgid "{Summary}. В рюкзак влезло не всё"
+msgstr "{Summary}. Some items didn't fit in your backpack."
+
+#. Key:	BackpackFull
+#. SourceLocation:	Source/ContrarySurvivor/UI/CorpseLootWidget.h(244)
+#: Source/ContrarySurvivor/UI/CorpseLootWidget.h(244)
+msgctxt "CorpseLoot,BackpackFull"
+msgid "В рюкзак влезло не всё — эти тела остались нетронутыми"
+msgstr "Backpack full. These bodies haven't been searched."
+
+#. Key:	TitleText
+#. SourceLocation:	Source/ContrarySurvivor/UI/DailyRewardWidget.h(42)
+#: Source/ContrarySurvivor/UI/DailyRewardWidget.h(42)
+msgctxt "DailyRewardWidget,TitleText"
+msgid "ЕЖЕДНЕВНАЯ НАГРАДА"
+msgstr "DAILY REWARD"
+
+#. Key:	StreakFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DailyRewardWidget.h(53)
+#: Source/ContrarySurvivor/UI/DailyRewardWidget.h(53)
+msgctxt "DailyRewardWidget,StreakFormat"
+msgid "День серии: {Days}"
+msgstr "Streak: day {Days}"
+
+#. Key:	RewardFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DailyRewardWidget.h(64)
+#: Source/ContrarySurvivor/UI/DailyRewardWidget.h(64)
+msgctxt "DailyRewardWidget,RewardFormat"
+msgid "+{Amount} монет"
+msgstr "+{Amount} coins"
+
+#. Key:	TakeButtonText
+#. SourceLocation:	Source/ContrarySurvivor/UI/DailyRewardWidget.h(73)
+#: Source/ContrarySurvivor/UI/DailyRewardWidget.h(73)
+msgctxt "DailyRewardWidget,TakeButtonText"
+msgid "Забрать"
+msgstr "Claim"
+
+#. Key:	DoubleButtonText
+#. SourceLocation:	Source/ContrarySurvivor/UI/DailyRewardWidget.h(84)
+#: Source/ContrarySurvivor/UI/DailyRewardWidget.h(84)
+msgctxt "DailyRewardWidget,DoubleButtonText"
+msgid "Забрать вдвое больше"
+msgstr "Claim double"
+
+#. Key:	DoubleSubFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DailyRewardWidget.h(89)
+#: Source/ContrarySurvivor/UI/DailyRewardWidget.h(89)
+msgctxt "DailyRewardWidget,DoubleSubFormat"
+msgid "{Double} монет вместо {Base} за просмотр ролика"
+msgstr "Watch an ad for {Double} coins instead of {Base}"
+
+#. Key:	DoubledRewardFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DailyRewardWidget.h(94)
+#: Source/ContrarySurvivor/UI/DailyRewardWidget.h(94)
+msgctxt "DailyRewardWidget,DoubledRewardFormat"
+msgid "+{Amount} монет — удвоено!"
+msgstr "+{Amount} coins — doubled!"
+
+#. Key:	AdNotFinishedText
+#. SourceLocation:	Source/ContrarySurvivor/UI/DailyRewardWidget.h(99)
+#: Source/ContrarySurvivor/UI/DailyRewardWidget.h(99)
+msgctxt "DailyRewardWidget,AdNotFinishedText"
+msgid "Награда даётся за полный просмотр"
+msgstr "Watch the full ad to claim your reward"
+
+#. Key:	LossMoneyPartFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(111)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(111)
+msgctxt "Death,LossMoneyPartFormat"
+msgid "{Money} {Money}|plural(one=монету,few=монеты,many=монет,other=монет)"
+msgstr "{Money} {Money}|plural(one=coin,other=coins)"
+
+#. Key:	LossItemsPartFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(116)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(116)
+msgctxt "Death,LossItemsPartFormat"
+msgid "{Items} {Items}|plural(one=предмет,few=предмета,many=предметов,other=предметов)"
+msgstr "{Items} {Items}|plural(one=item,other=items)"
+
+#. Key:	LossPartsSeparator
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(121)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(121)
+msgctxt "Death,LossPartsSeparator"
+msgid " и "
+msgstr " and "
+
+#. Key:	SaveBackpackSubFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(126)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(126)
+msgctxt "Death,SaveBackpackSubFormat"
+msgid "Сохранишь {Loss}"
+msgstr "You will keep {Loss}"
+
+#. Key:	RespawnSubFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(130)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(130)
+msgctxt "Death,RespawnSubFormat"
+msgid "Потеряешь {Loss}"
+msgstr "You will lose {Loss}"
+
+#. Key:	AdNotFinishedText
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(134)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(134)
+msgctxt "Death,AdNotFinishedText"
+msgid "Награда даётся за полный просмотр"
+msgstr "Watch the full ad to claim your reward"
+
+#. Key:	LifetimeFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(53)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(53)
+msgctxt "Death,LifetimeFormat"
+msgid "{Minutes}:{Seconds}"
+msgstr "{Minutes}:{Seconds}"
+
+#. Key:	KillerPhraseFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(61)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(61)
+msgctxt "Death,KillerPhraseFormat"
+msgid "Тебя убил {Killer}"
+msgstr "Killed by {Killer}"
+
+#. Key:	ThirstDeathText
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(71)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(71)
+msgctxt "Death,ThirstDeathText"
+msgid "Ты умер от жажды"
+msgstr "You died of thirst"
+
+#. Key:	HungerDeathText
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(74)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(74)
+msgctxt "Death,HungerDeathText"
+msgid "Ты умер от голода"
+msgstr "You died of starvation"
+
+#. Key:	UnknownDeathText
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(77)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(77)
+msgctxt "Death,UnknownDeathText"
+msgid "Ты не пережил эту вылазку"
+msgstr "You didn't survive this expedition"
+
+#. Key:	MoneyFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(81)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(81)
+msgctxt "Death,MoneyFormat"
+msgid "{Amount}"
+msgstr "{Amount}"
+
+#. Key:	QuestsFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(85)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(85)
+msgctxt "Death,QuestsFormat"
+msgid "{Count}"
+msgstr "{Count}"
+
+#. Key:	KillsFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(89)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(89)
+msgctxt "Death,KillsFormat"
+msgid "{Count}"
+msgstr "{Count}"
+
+#. Key:	LossCountFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(95)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(95)
+msgctxt "Death,LossCountFormat"
+msgid "×{Count}"
+msgstr "×{Count}"
+
+#. Key:	LossMoreFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DeathScreenWidget.h(99)
+#: Source/ContrarySurvivor/UI/DeathScreenWidget.h(99)
+msgctxt "Death,LossMoreFormat"
+msgid "и ещё {Count} предметов"
+msgstr "and {Count} more items"
+
+#. Key:	NextPage
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.cpp(978)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.cpp(978)
+msgctxt "Dialog,NextPage"
+msgid "Дальше"
+msgstr "Next"
+
+#. Key:	ObjectiveSeparator
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.h(101)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.h(101)
+msgctxt "Quest,ObjectiveSeparator"
+msgid ", "
+msgstr ", "
+
+#. Key:	EarlyHookSeparator
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.h(105)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.h(105)
+msgctxt "Dialog,EarlyHookSeparator"
+msgid " "
+msgstr " "
+
+#. Key:	RewardLineFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.h(112)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.h(112)
+msgctxt "Dialog,RewardLineFormat"
+msgid "Награда: {Reward} монет."
+msgstr "Reward: {Reward} coins."
+
+#. Key:	RewardLineSeparator
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.h(116)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.h(116)
+msgctxt "Dialog,RewardLineSeparator"
+msgid "\n\n"
+msgstr "\n\n"
+
+#. Key:	AcceptButtonLabel
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.h(123)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.h(123)
+msgctxt "Dialog,AcceptButtonLabel"
+msgid "Принять"
+msgstr "Accept"
+
+#. Key:	CloseCross
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.h(140)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.h(140)
+msgctxt "Dialog,CloseCross"
+msgid "×"
+msgstr "×"
+
+#. Key:	TurnInFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.h(88)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.h(88)
+msgctxt "Dialog,TurnInFormat"
+msgid "Сдать (+{Reward})"
+msgstr "Turn in (+{Reward})"
+
+#. Key:	ActiveReplicaFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.h(93)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.h(93)
+msgctxt "Dialog,ActiveReplicaFormat"
+msgid "{Prefix}{Title} — {Objectives}."
+msgstr "{Prefix}{Title} — {Objectives}."
+
+#. Key:	ObjectiveFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/DialogScreenWidget.h(97)
+#: Source/ContrarySurvivor/UI/DialogScreenWidget.h(97)
+msgctxt "Quest,ObjectiveFormat"
+msgid "{Objective} {Done} из {Total}"
+msgstr "{Objective} {Done} of {Total}"
+
+#. Key:	ObjectiveFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/IntroObjectiveWidget.h(47)
+#: Source/ContrarySurvivor/UI/IntroObjectiveWidget.h(47)
+msgctxt "IntroObjectiveWidget,ObjectiveFormat"
+msgid "{Objective}"
+msgstr "{Objective}"
+
+#. Key:	MoneyFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(115)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(115)
+msgctxt "Inventory,MoneyFormat"
+msgid "{Amount}"
+msgstr "{Amount}"
+
+#. Key:	HungerFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(119)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(119)
+msgctxt "Inventory,HungerFormat"
+msgid "{Current} из {Max}"
+msgstr "{Current} of {Max}"
+
+#. Key:	ThirstFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(123)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(123)
+msgctxt "Inventory,ThirstFormat"
+msgid "{Current} из {Max}"
+msgstr "{Current} of {Max}"
+
+#. Key:	EmptySlot
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(127)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(127)
+msgctxt "Inventory,EmptySlot"
+msgid "Пусто"
+msgstr "Empty"
+
+#. Key:	ProtectionFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(131)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(131)
+msgctxt "Inventory,ProtectionFormat"
+msgid "{Percent}%"
+msgstr "{Percent}%"
+
+#. Key:	WeaponFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(136)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(136)
+msgctxt "Inventory,WeaponFormat"
+msgid "{ItemName}"
+msgstr "{ItemName}"
+
+#. Key:	WeaponInHandsFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(140)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(140)
+msgctxt "Inventory,WeaponInHandsFormat"
+msgid "{ItemName} — в руках"
+msgstr "{ItemName} — equipped"
+
+#. Key:	EmptySidearmSlot
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(145)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(145)
+msgctxt "Inventory,EmptySidearmSlot"
+msgid "Пистолет — пусто"
+msgstr "Pistol — empty"
+
+#. Key:	EmptyLongSlot
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(149)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(149)
+msgctxt "Inventory,EmptyLongSlot"
+msgid "Основное оружие — пусто"
+msgstr "Primary weapon — empty"
+
+#. Key:	EmptyMeleeSlot
+#. SourceLocation:	Source/ContrarySurvivor/UI/InventoryScreenWidget.h(153)
+#: Source/ContrarySurvivor/UI/InventoryScreenWidget.h(153)
+msgctxt "Inventory,EmptyMeleeSlot"
+msgid "Нож — пусто"
+msgstr "Knife — empty"
+
+#. Key:	DropLabel
+#. SourceLocation:	Source/ContrarySurvivor/UI/ItemTileWidget.cpp(172)
+#: Source/ContrarySurvivor/UI/ItemTileWidget.cpp(172)
+msgctxt "ItemTile,DropLabel"
+msgid "X"
+msgstr "X"
+
+#. Key:	CountFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ItemTileWidget.h(82)
+#: Source/ContrarySurvivor/UI/ItemTileWidget.h(82)
+msgctxt "ItemTile,CountFormat"
+msgid "x{Count}"
+msgstr "x{Count}"
+
+#. Key:	IndicatorText
+#. SourceLocation:	Source/ContrarySurvivor/UI/LimpIndicatorWidget.h(131)
+#: Source/ContrarySurvivor/UI/LimpIndicatorWidget.h(131)
+msgctxt "LimpIndicator,IndicatorText"
+msgid "Ранен: скорость снижена"
+msgstr "Wounded: movement slowed"
+
+#. Key:	FirstHintText
+#. SourceLocation:	Source/ContrarySurvivor/UI/LimpIndicatorWidget.h(139)
+#: Source/ContrarySurvivor/UI/LimpIndicatorWidget.h(139)
+msgctxt "LimpIndicator,FirstHintText"
+msgid "Тебя сильно потрепали: пока здоровья мало, герой хромает и идёт медленно. Подлечись — аптечкой, едой или водой — и скорость вернётся."
+msgstr "You're badly hurt. With low health, you limp and move slowly. Use a medkit, eat or drink to recover and regain your speed."
+
+#. Key:	SaveHintText
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(124)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(124)
+msgctxt "PauseMenuWidget,SaveHintText"
+msgid "Прогресс сохраняется у костра в деревне"
+msgstr "Save at the village campfire"
+
+#. Key:	TitleText
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(40)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(40)
+msgctxt "PauseMenuWidget,TitleText"
+msgid "ПАУЗА"
+msgstr "PAUSE"
+
+#. Key:	ResumeText
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(49)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(49)
+msgctxt "PauseMenuWidget,ResumeText"
+msgid "Продолжить"
+msgstr "Continue"
+
+#. Key:	QuitText
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(52)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(52)
+msgctxt "PauseMenuWidget,QuitText"
+msgid "Выход"
+msgstr "Quit"
+
+#. Key:	MainMenuText
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(59)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(59)
+msgctxt "PauseMenuWidget,MainMenuText"
+msgid "В главное меню"
+msgstr "Main menu"
+
+#. Key:	ConfirmMainMenuTitle
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(62)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(62)
+msgctxt "PauseMenuWidget,ConfirmMainMenuTitle"
+msgid "Выйти в меню без сохранения?"
+msgstr "Return to the menu without saving?"
+
+#. Key:	ConfirmMainMenuYes
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(66)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(66)
+msgctxt "PauseMenuWidget,ConfirmMainMenuYes"
+msgid "Да, выйти"
+msgstr "Yes, leave"
+
+#. Key:	ConfirmMainMenuCancel
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(69)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(69)
+msgctxt "PauseMenuWidget,ConfirmMainMenuCancel"
+msgid "Отмена"
+msgstr "Cancel"
+
+#. Key:	SettingsText
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(77)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(77)
+msgctxt "PauseMenuWidget,SettingsText"
+msgid "Настройки"
+msgstr "Settings"
+
+#. Key:	CommunityText
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(80)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(80)
+msgctxt "PauseMenuWidget,CommunityText"
+msgid "Сообщество"
+msgstr "Community"
+
+#. Key:	SupportText
+#. SourceLocation:	Source/ContrarySurvivor/UI/PauseMenuWidget.h(86)
+#: Source/ContrarySurvivor/UI/PauseMenuWidget.h(86)
+msgctxt "PauseMenuWidget,SupportText"
+msgid "Поддержать автора"
+msgstr "Support the developer"
+
+#. Key:	Title
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(102)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(102)
+msgctxt "Pda,Title"
+msgid "Смартфон"
+msgstr "Phone"
+
+#. Key:	QuestsTab
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(105)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(105)
+msgctxt "Pda,QuestsTab"
+msgid "Задания"
+msgstr "Quests"
+
+#. Key:	MapTab
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(108)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(108)
+msgctxt "Pda,MapTab"
+msgid "Карта"
+msgstr "Map"
+
+#. Key:	Close
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(111)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(111)
+msgctxt "Pda,Close"
+msgid "Закрыть"
+msgstr "Close"
+
+#. Key:	ZoomIn
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(114)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(114)
+msgctxt "Pda,ZoomIn"
+msgid "+"
+msgstr "+"
+
+#. Key:	ZoomOut
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(117)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(117)
+msgctxt "Pda,ZoomOut"
+msgid "−"
+msgstr "−"
+
+#. Key:	FindHero
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(122)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(122)
+msgctxt "Pda,FindHero"
+msgid "Моя\nпозиция"
+msgstr "My\nlocation"
+
+#. Key:	SearchArea
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(126)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(126)
+msgctxt "Pda,SearchArea"
+msgid "Ещё одно логово волков, староста предлагает отправиться туда, раздобыть их шкуры. Торговец хорошо за них платит"
+msgstr "Another wolf den. The elder suggested hunting here for pelts. The trader pays well for them."
+
+#. Key:	MapHint
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(130)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(130)
+msgctxt "Pda,MapHint"
+msgid "Нажмите на отметку задания, чтобы отслеживать его. Оранжевые точки — костры, где можно сохраниться."
+msgstr "Tap a quest marker to track it. Orange dots mark campfires where you can save."
+
+#. Key:	Empty
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(134)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(134)
+msgctxt "Pda,Empty"
+msgid "Заданий пока нет. Поговорите со старостой."
+msgstr "No quests yet. Talk to the village elder."
+
+#. Key:	MainHeader
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(139)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(139)
+msgctxt "Pda,MainHeader"
+msgid "Основные"
+msgstr "Main"
+
+#. Key:	SideHeader
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(142)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(142)
+msgctxt "Pda,SideHeader"
+msgid "Побочные"
+msgstr "Side"
+
+#. Key:	DoneCollapsed
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(146)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(146)
+msgctxt "Pda,DoneCollapsed"
+msgid "Выполненные: {Count} (показать)"
+msgstr "Completed: {Count} (show)"
+
+#. Key:	DoneExpanded
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(149)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(149)
+msgctxt "Pda,DoneExpanded"
+msgid "Выполненные: {Count} (скрыть)"
+msgstr "Completed: {Count} (hide)"
+
+#. Key:	TrackedRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(153)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(153)
+msgctxt "Pda,TrackedRow"
+msgid "{Title} (отслеживается)"
+msgstr "{Title} (tracked)"
+
+#. Key:	Giver
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(156)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(156)
+msgctxt "Pda,Giver"
+msgid "Выдал: {Giver}"
+msgstr "Given by: {Giver}"
+
+#. Key:	Receiver
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(159)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(159)
+msgctxt "Pda,Receiver"
+msgid "Сдать: {Receiver}"
+msgstr "Turn in to: {Receiver}"
+
+#. Key:	Objectives
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(163)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(163)
+msgctxt "Pda,Objectives"
+msgid "Цели:\n{Objectives}"
+msgstr "Objectives:\n{Objectives}"
+
+#. Key:	Objective
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(167)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(167)
+msgctxt "Pda,Objective"
+msgid "{Objective} {Done} из {Total}"
+msgstr "{Objective} {Done} of {Total}"
+
+#. Key:	Ready
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(170)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(170)
+msgctxt "Pda,Ready"
+msgid "Цели выполнены — задание можно сдавать."
+msgstr "Objectives complete. Ready to turn in."
+
+#. Key:	TurnedIn
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(173)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(173)
+msgctxt "Pda,TurnedIn"
+msgid "Задание выполнено и сдано."
+msgstr "Quest complete and reward claimed."
+
+#. Key:	Reward
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(177)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(177)
+msgctxt "Pda,Reward"
+msgid "Награда: {Reward}"
+msgstr "Reward: {Reward}"
+
+#. Key:	RewardMoney
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(181)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(181)
+msgctxt "Pda,RewardMoney"
+msgid "{Amount} {Word}"
+msgstr "{Amount} {Word}"
+
+#. Key:	MoneyOne
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(184)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(184)
+msgctxt "Pda,MoneyOne"
+msgid "монета"
+msgstr "coin"
+
+#. Key:	MoneyFew
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(187)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(187)
+msgctxt "Pda,MoneyFew"
+msgid "монеты"
+msgstr "coins"
+
+#. Key:	MoneyMany
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(190)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(190)
+msgctxt "Pda,MoneyMany"
+msgid "монет"
+msgstr "coins"
+
+#. Key:	RewardItem
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(194)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(194)
+msgctxt "Pda,RewardItem"
+msgid "{Item} — {Count} шт."
+msgstr "{Item} × {Count}"
+
+#. Key:	Track
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(197)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(197)
+msgctxt "Pda,Track"
+msgid "Отслеживать"
+msgstr "Track"
+
+#. Key:	Tracked
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(200)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(200)
+msgctxt "Pda,Tracked"
+msgid "Отслеживается"
+msgstr "Tracking"
+
+#. Key:	Village
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.h(215)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.h(215)
+msgctxt "Pda,Village"
+msgid "Деревня"
+msgstr "Village"
+
+#. Key:	HealthFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/PlayerStatsWidget.h(61)
+#: Source/ContrarySurvivor/UI/PlayerStatsWidget.h(61)
+msgctxt "PlayerStatsWidget,HealthFormat"
+msgid "{Current}/{Max}"
+msgstr "{Current}/{Max}"
+
+#. Key:	HungerFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/PlayerStatsWidget.h(65)
+#: Source/ContrarySurvivor/UI/PlayerStatsWidget.h(65)
+msgctxt "PlayerStatsWidget,HungerFormat"
+msgid "{Current}"
+msgstr "{Current}"
+
+#. Key:	ThirstFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/PlayerStatsWidget.h(69)
+#: Source/ContrarySurvivor/UI/PlayerStatsWidget.h(69)
+msgctxt "PlayerStatsWidget,ThirstFormat"
+msgid "{Current}"
+msgstr "{Current}"
+
+#. Key:	AmmoFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/PlayerStatsWidget.h(78)
+#: Source/ContrarySurvivor/UI/PlayerStatsWidget.h(78)
+msgctxt "PlayerStatsWidget,AmmoFormat"
+msgid "{InClip} / {Total}"
+msgstr "{InClip} / {Total}"
+
+#. Key:	AmmoBagFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/PlayerStatsWidget.h(82)
+#: Source/ContrarySurvivor/UI/PlayerStatsWidget.h(82)
+msgctxt "PlayerStatsWidget,AmmoBagFormat"
+msgid "{Total}"
+msgstr "{Total}"
+
+#. Key:	MoneyFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/PlayerStatsWidget.h(86)
+#: Source/ContrarySurvivor/UI/PlayerStatsWidget.h(86)
+msgctxt "PlayerStatsWidget,MoneyFormat"
+msgid "{Amount}"
+msgstr "{Amount}"
+
+#. Key:	SamplesReturnToCamp
+#. SourceLocation:	Source/ContrarySurvivor/UI/QuestTargets.cpp(36)
+#: Source/ContrarySurvivor/UI/QuestTargets.cpp(36)
+msgctxt "Quest,SamplesReturnToCamp"
+msgid "Вернуться в лагерь учёных"
+msgstr "Return to the scientists' camp"
+
+#. Key:	TrackerFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/QuestTrackerWidget.h(32)
+#: Source/ContrarySurvivor/UI/QuestTrackerWidget.h(32)
+msgctxt "QuestTracker,TrackerFormat"
+msgid "Квест: {Objectives}"
+msgstr "Quest: {Objectives}"
+
+#. Key:	DoneFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/QuestTrackerWidget.h(36)
+#: Source/ContrarySurvivor/UI/QuestTrackerWidget.h(36)
+msgctxt "QuestTracker,DoneFormat"
+msgid "Квест выполнен: {Title} — вернись к старосте"
+msgstr "Quest complete: {Title} — return to the elder"
+
+#. Key:	DoneWithHintFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/QuestTrackerWidget.h(42)
+#: Source/ContrarySurvivor/UI/QuestTrackerWidget.h(42)
+msgctxt "QuestTracker,DoneWithHintFormat"
+msgid "Квест: {Title} — {Hint}"
+msgstr "Quest: {Title} — {Hint}"
+
+#. Key:	ElderWaitFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/QuestTrackerWidget.h(57)
+#: Source/ContrarySurvivor/UI/QuestTrackerWidget.h(57)
+msgctxt "QuestTracker,ElderWaitFormat"
+msgid "Староста разбирается с ноутбуком — осталось около {Minutes} мин.\nПока можно заработать на волчьих шкурах."
+msgstr "The elder is examining the laptop. About {Minutes} min left.\nYou can earn coins from wolf pelts in the meantime."
+
+#. Key:	ElderWaitReady
+#. SourceLocation:	Source/ContrarySurvivor/UI/QuestTrackerWidget.h(62)
+#: Source/ContrarySurvivor/UI/QuestTrackerWidget.h(62)
+msgctxt "QuestTracker,ElderWaitReady"
+msgid "Староста зовёт: есть новости про ноутбук."
+msgstr "The elder is looking for you. There's news about the laptop."
+
+#. Key:	SideTurnIn
+#. SourceLocation:	Source/ContrarySurvivor/UI/QuestTrackerWidget.h(98)
+#: Source/ContrarySurvivor/UI/QuestTrackerWidget.h(98)
+msgctxt "QuestTracker,SideTurnIn"
+msgid "Сдать: "
+msgstr "Turn in: "
+
+#. Key:	Title
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(235)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(235)
+msgctxt "SettingsScreenWidget,Title"
+msgid "НАСТРОЙКИ"
+msgstr "SETTINGS"
+
+#. Key:	GraphicsHeader
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(236)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(236)
+msgctxt "SettingsScreenWidget,GraphicsHeader"
+msgid "Картинка"
+msgstr "Graphics"
+
+#. Key:	SoundHeader
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(237)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(237)
+msgctxt "SettingsScreenWidget,SoundHeader"
+msgid "Звук"
+msgstr "Sound"
+
+#. Key:	ControlsHeader
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(238)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(238)
+msgctxt "SettingsScreenWidget,ControlsHeader"
+msgid "Управление"
+msgstr "Controls"
+
+#. Key:	MiscHeader
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(239)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(239)
+msgctxt "SettingsScreenWidget,MiscHeader"
+msgid "Прочее"
+msgstr "Other"
+
+#. Key:	PresetRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(261)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(261)
+msgctxt "SettingsScreenWidget,PresetRow"
+msgid "Качество картинки: {Value}"
+msgstr "Graphics quality: {Value}"
+
+#. Key:	ResolutionRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(265)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(265)
+msgctxt "SettingsScreenWidget,ResolutionRow"
+msgid "Масштаб разрешения"
+msgstr "Resolution scale"
+
+#. Key:	Minus
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(275)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(275)
+msgctxt "SettingsScreenWidget,Minus"
+msgid "−"
+msgstr "−"
+
+#. Key:	Plus
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(276)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(276)
+msgctxt "SettingsScreenWidget,Plus"
+msgid "+"
+msgstr "+"
+
+#. Key:	FrameLimit30
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(283)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(283)
+msgctxt "SettingsScreenWidget,FrameLimit30"
+msgid "30 кадров"
+msgstr "30 FPS"
+
+#. Key:	FrameLimitOff
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(284)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(284)
+msgctxt "SettingsScreenWidget,FrameLimitOff"
+msgid "без ограничения"
+msgstr "Unlimited"
+
+#. Key:	FrameLimitRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(287)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(287)
+msgctxt "SettingsScreenWidget,FrameLimitRow"
+msgid "Ограничение кадров: {Value}"
+msgstr "Frame rate limit: {Value}"
+
+#. Key:	Off
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(293)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(293)
+msgctxt "SettingsScreenWidget,Off"
+msgid "выключен"
+msgstr "off"
+
+#. Key:	On
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(293)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(293)
+msgctxt "SettingsScreenWidget,On"
+msgid "включён"
+msgstr "on"
+
+#. Key:	FpsCounterRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(296)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(296)
+msgctxt "SettingsScreenWidget,FpsCounterRow"
+msgid "Счётчик кадров: {Value}"
+msgstr "FPS counter: {Value}"
+
+#. Key:	MusicRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(299)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(299)
+msgctxt "SettingsScreenWidget,MusicRow"
+msgid "Громкость музыки"
+msgstr "Music volume"
+
+#. Key:	EffectsRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(300)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(300)
+msgctxt "SettingsScreenWidget,EffectsRow"
+msgid "Громкость эффектов"
+msgstr "Effects volume"
+
+#. Key:	SensitivityRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(313)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(313)
+msgctxt "SettingsScreenWidget,SensitivityRow"
+msgid "Чувствительность управления"
+msgstr "Control sensitivity"
+
+#. Key:	OpacityRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(315)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(315)
+msgctxt "SettingsScreenWidget,OpacityRow"
+msgid "Прозрачность экранных кнопок"
+msgstr "On-screen button opacity"
+
+#. Key:	VibrationOff
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(330)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(330)
+msgctxt "SettingsScreenWidget,VibrationOff"
+msgid "выключена"
+msgstr "off"
+
+#. Key:	VibrationOn
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(330)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(330)
+msgctxt "SettingsScreenWidget,VibrationOn"
+msgid "включена"
+msgstr "on"
+
+#. Key:	VibrationRow
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(333)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(333)
+msgctxt "SettingsScreenWidget,VibrationRow"
+msgid "Вибрация: {Value}"
+msgstr "Vibration: {Value}"
+
+#. Key:	ReportBug
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(336)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(336)
+msgctxt "SettingsScreenWidget,ReportBug"
+msgid "Сообщить об ошибке"
+msgstr "Report a bug"
+
+#. Key:	ResetProgress
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(337)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(337)
+msgctxt "SettingsScreenWidget,ResetProgress"
+msgid "Сбросить прогресс"
+msgstr "Reset progress"
+
+#. Key:	Close
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(338)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(338)
+msgctxt "SettingsScreenWidget,Close"
+msgid "Назад"
+msgstr "Back"
+
+#. Key:	ReportBugHint
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(348)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(348)
+msgctxt "SettingsScreenWidget,ReportBugHint"
+msgid "В сообщении укажите номер сборки: {Version}"
+msgstr "Include the build number in your report: {Version}"
+
+#. Key:	ResetAsk1
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(381)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(381)
+msgctxt "SettingsScreenWidget,ResetAsk1"
+msgid "Сбросить весь прогресс?"
+msgstr "Reset all progress?"
+
+#. Key:	ResetAsk2
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(382)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(382)
+msgctxt "SettingsScreenWidget,ResetAsk2"
+msgid "Точно стереть? Вернуть прогресс будет нельзя."
+msgstr "Erase everything? This cannot be undone."
+
+#. Key:	ResetYes1
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(387)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(387)
+msgctxt "SettingsScreenWidget,ResetYes1"
+msgid "Да, сбросить"
+msgstr "Yes, reset"
+
+#. Key:	ResetYes2
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(388)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(388)
+msgctxt "SettingsScreenWidget,ResetYes2"
+msgid "Да, стереть навсегда"
+msgstr "Yes, erase permanently"
+
+#. Key:	ResetNo
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(390)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(390)
+msgctxt "SettingsScreenWidget,ResetNo"
+msgid "Отмена"
+msgstr "Cancel"
+
+#. Key:	MoneyFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(156)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(156)
+msgctxt "Shop,MoneyFormat"
+msgid "{Amount}"
+msgstr "{Amount}"
+
+#. Key:	BuyAction
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(161)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(161)
+msgctxt "Shop,BuyAction"
+msgid "Купить"
+msgstr "Buy"
+
+#. Key:	SellAction
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(164)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(164)
+msgctxt "Shop,SellAction"
+msgid "Продать"
+msgstr "Sell"
+
+#. Key:	BuyPriceFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(168)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(168)
+msgctxt "Shop,BuyPriceFormat"
+msgid "{Price}"
+msgstr "{Price}"
+
+#. Key:	SellPriceFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(171)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(171)
+msgctxt "Shop,SellPriceFormat"
+msgid "+{Price}"
+msgstr "+{Price}"
+
+#. Key:	NotEnoughMoney
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(176)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(176)
+msgctxt "Shop,NotEnoughMoney"
+msgid "Не хватает монет"
+msgstr "Not enough coins"
+
+#. Key:	ArmorBonusFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(180)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(180)
+msgctxt "Shop,ArmorBonusFormat"
+msgid "{ItemName} (+{Percent}% защиты)"
+msgstr "{ItemName} (+{Percent}% protection)"
+
+#. Key:	BuyTitleFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(185)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(185)
+msgctxt "Shop,BuyTitleFormat"
+msgid "Купить: {ItemName}"
+msgstr "Buy: {ItemName}"
+
+#. Key:	SellTitleFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(188)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(188)
+msgctxt "Shop,SellTitleFormat"
+msgid "Продать: {ItemName}"
+msgstr "Sell: {ItemName}"
+
+#. Key:	QtyFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(192)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(192)
+msgctxt "Shop,QtyFormat"
+msgid "{Qty} из {Max}"
+msgstr "{Qty} of {Max}"
+
+#. Key:	QtyAmmoFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(197)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(197)
+msgctxt "Shop,QtyAmmoFormat"
+msgid "всего {Rounds} патронов"
+msgstr "{Rounds} rounds in total"
+
+#. Key:	TotalFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(201)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(201)
+msgctxt "Shop,TotalFormat"
+msgid "Итого: {Total}"
+msgstr "Total: {Total}"
+
+#. Key:	RevenueFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(204)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(204)
+msgctxt "Shop,RevenueFormat"
+msgid "Выручка: +{Total}"
+msgstr "Proceeds: +{Total}"
+
+#. Key:	SellAdPriceFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(233)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(233)
+msgctxt "Shop,SellAdPriceFormat"
+msgid "Продать за {Bonus} вместо {Base}"
+msgstr "Sell for {Bonus} instead of {Base}"
+
+#. Key:	SellAdSubFormat
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(237)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(237)
+msgctxt "Shop,SellAdSubFormat"
+msgid "на {Percent}% больше за просмотр ролика"
+msgstr "Watch an ad for {Percent}% more"
+
+#. Key:	AdNotFinishedText
+#. SourceLocation:	Source/ContrarySurvivor/UI/ShopScreenWidget.h(241)
+#: Source/ContrarySurvivor/UI/ShopScreenWidget.h(241)
+msgctxt "Shop,AdNotFinishedText"
+msgid "Награда даётся за полный просмотр"
+msgstr "Watch the full ad to claim your reward"
+
+#. Key:	TitleText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(137)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(137)
+msgctxt "StartScreenWidget,TitleText"
+msgid "С ВОЗВРАЩЕНИЕМ"
+msgstr "WELCOME BACK"
+
+#. Key:	SubtitleText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(147)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(147)
+msgctxt "StartScreenWidget,SubtitleText"
+msgid "Найдено сохранение прошлой игры."
+msgstr "A previous save was found."
+
+#. Key:	ContinueText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(156)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(156)
+msgctxt "StartScreenWidget,ContinueText"
+msgid "Продолжить"
+msgstr "Continue"
+
+#. Key:	NewGameText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(159)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(159)
+msgctxt "StartScreenWidget,NewGameText"
+msgid "Новая игра"
+msgstr "New game"
+
+#. Key:	SettingsText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(164)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(164)
+msgctxt "StartScreenWidget,SettingsText"
+msgid "Настройки"
+msgstr "Settings"
+
+#. Key:	SupportText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(171)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(171)
+msgctxt "StartScreenWidget,SupportText"
+msgid "Поддержать автора"
+msgstr "Support the developer"
+
+#. Key:	CommunityText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(174)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(174)
+msgctxt "StartScreenWidget,CommunityText"
+msgid "Сообщество"
+msgstr "Community"
+
+#. Key:	ExitText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(177)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(177)
+msgctxt "StartScreenWidget,ExitText"
+msgid "Выход"
+msgstr "Quit"
+
+#. Key:	ConfirmTitleText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(198)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(198)
+msgctxt "StartScreenWidget,ConfirmTitleText"
+msgid "Начать заново?"
+msgstr "Start over?"
+
+#. Key:	ConfirmSubtitleText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(201)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(201)
+msgctxt "StartScreenWidget,ConfirmSubtitleText"
+msgid "Текущий прогресс будет удалён."
+msgstr "Your current progress will be deleted."
+
+#. Key:	ConfirmYesText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(205)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(205)
+msgctxt "StartScreenWidget,ConfirmYesText"
+msgid "Да, начать заново"
+msgstr "Yes, start over"
+
+#. Key:	ConfirmCancelText
+#. SourceLocation:	Source/ContrarySurvivor/UI/StartScreenWidget.h(208)
+#: Source/ContrarySurvivor/UI/StartScreenWidget.h(208)
+msgctxt "StartScreenWidget,ConfirmCancelText"
+msgid "Отмена"
+msgstr "Cancel"
+
+#. Key:	Support
+#. SourceLocation:	Source/ContrarySurvivor/UI/SupportAuthorWidget.cpp(390)
+#: Source/ContrarySurvivor/UI/SupportAuthorWidget.cpp(390)
+msgctxt "StoreConsent,Support"
+msgid "Игру делает один человек. Спасибо за вашу поддержку!"
+msgstr "This game is made by one person. Thank you for your support!"
+
+#. Key:	Title
+#. SourceLocation:	Source/ContrarySurvivor/UI/SupportAuthorWidget.h(56)
+#: Source/ContrarySurvivor/UI/SupportAuthorWidget.h(56)
+msgctxt "SupportAuthorWidget,Title"
+msgid "Поддержать автора"
+msgstr "Support the developer"
+
+#. Key:	Message
+#. SourceLocation:	Source/ContrarySurvivor/UI/SupportAuthorWidget.h(60)
+#: Source/ContrarySurvivor/UI/SupportAuthorWidget.h(60)
+msgctxt "SupportAuthorWidget,Message"
+msgid "Игру делает один человек. Самый простой способ помочь — посмотреть короткую рекламу: мне за это заплатят, с тебя ничего."
+msgstr "I make this game on my own. The easiest way to help is to watch a short ad. I get paid and it costs you nothing."
+
+#. Key:	WatchAd
+#. SourceLocation:	Source/ContrarySurvivor/UI/SupportAuthorWidget.h(65)
+#: Source/ContrarySurvivor/UI/SupportAuthorWidget.h(65)
+msgctxt "SupportAuthorWidget,WatchAd"
+msgid "Посмотреть рекламу"
+msgstr "Watch an ad"
+
+#. Key:	SupportLink
+#. SourceLocation:	Source/ContrarySurvivor/UI/SupportAuthorWidget.h(68)
+#: Source/ContrarySurvivor/UI/SupportAuthorWidget.h(68)
+msgctxt "SupportAuthorWidget,SupportLink"
+msgid "Другие способы поддержать"
+msgstr "Other ways to help"
+
+#. Key:	Thanks
+#. SourceLocation:	Source/ContrarySurvivor/UI/SupportAuthorWidget.h(74)
+#: Source/ContrarySurvivor/UI/SupportAuthorWidget.h(74)
+msgctxt "SupportAuthorWidget,Thanks"
+msgid "Спасибо"
+msgstr "Thank you"
+
+#. Key:	NextAdHint
+#. SourceLocation:	Source/ContrarySurvivor/UI/SupportAuthorWidget.h(87)
+#: Source/ContrarySurvivor/UI/SupportAuthorWidget.h(87)
+msgctxt "SupportAuthorWidget,NextAdHint"
+msgid "Новый ролик уже загружается — загляните в это окно ещё раз."
+msgstr "The next ad is loading. Check back here in a moment."
+
+#. Key:	Close
+#. SourceLocation:	Source/ContrarySurvivor/UI/SupportAuthorWidget.h(92)
+#: Source/ContrarySurvivor/UI/SupportAuthorWidget.h(92)
+msgctxt "SupportAuthorWidget,Close"
+msgid "X"
+msgstr "X"
+
+#. Key:	PdaButton
+#. SourceLocation:	Source/ContrarySurvivor/UI/TouchControlsWidget.cpp(293)
+#: Source/ContrarySurvivor/UI/TouchControlsWidget.cpp(293)
+msgctxt "TouchControls,PdaButton"
+msgid "КАРТА"
+msgstr "MAP"
+
+#. Key:	FpsSuffix
+#. SourceLocation:	Source/ContrarySurvivor/UI/TouchControlsWidget.h(204)
+#: Source/ContrarySurvivor/UI/TouchControlsWidget.h(204)
+msgctxt "Touch,FpsSuffix"
+msgid " FPS"
+msgstr " FPS"
+
+#. Key:	CarCategory
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(27)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(27)
+msgctxt "AbandonedCarDetails,CarCategory"
+msgid "Машина"
+msgstr "Car"
+
+#. Key:	PartsFilter
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(35)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(35)
+msgctxt "AbandonedCarDetails,PartsFilter"
+msgid "Детали кузова"
+msgstr "Bodywork"
+
+#. Key:	HeaderPart
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(39)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(39)
+msgctxt "AbandonedCarDetails,HeaderPart"
+msgid "Деталь"
+msgstr "Part"
+
+#. Key:	HeaderPresent
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(52)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(52)
+msgctxt "AbandonedCarDetails,HeaderPresent"
+msgid "Есть"
+msgstr "Present"
+
+#. Key:	HeaderBroken
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(60)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(60)
+msgctxt "AbandonedCarDetails,HeaderBroken"
+msgid "Битая"
+msgstr "Damaged"
+
+#. Key:	DoorFL
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(76)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(76)
+msgctxt "AbandonedCarDetails,DoorFL"
+msgid "Дверь передняя левая"
+msgstr "Front left door"
+
+#. Key:	DoorFR
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(77)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(77)
+msgctxt "AbandonedCarDetails,DoorFR"
+msgid "Дверь передняя правая"
+msgstr "Front right door"
+
+#. Key:	DoorRL
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(78)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(78)
+msgctxt "AbandonedCarDetails,DoorRL"
+msgid "Дверь задняя левая"
+msgstr "Rear left door"
+
+#. Key:	DoorRR
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(79)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(79)
+msgctxt "AbandonedCarDetails,DoorRR"
+msgid "Дверь задняя правая"
+msgstr "Rear right door"
+
+#. Key:	Hood
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(80)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(80)
+msgctxt "AbandonedCarDetails,Hood"
+msgid "Капот"
+msgstr "Hood"
+
+#. Key:	Trunk
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(81)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(81)
+msgctxt "AbandonedCarDetails,Trunk"
+msgid "Багажник"
+msgstr "Trunk"
+
+#. Key:	WheelFL
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(82)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(82)
+msgctxt "AbandonedCarDetails,WheelFL"
+msgid "Колесо переднее левое"
+msgstr "Front left wheel"
+
+#. Key:	WheelFR
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(83)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(83)
+msgctxt "AbandonedCarDetails,WheelFR"
+msgid "Колесо переднее правое"
+msgstr "Front right wheel"
+
+#. Key:	WheelRL
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(84)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(84)
+msgctxt "AbandonedCarDetails,WheelRL"
+msgid "Колесо заднее левое"
+msgstr "Rear left wheel"
+
+#. Key:	WheelRR
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(85)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(85)
+msgctxt "AbandonedCarDetails,WheelRR"
+msgid "Колесо заднее правое"
+msgstr "Rear right wheel"
+
+#. Key:	Scratches
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(86)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(86)
+msgctxt "AbandonedCarDetails,Scratches"
+msgid "Царапины на кузове"
+msgstr "Body scratches"
+
+#. Key:	Block
+#. SourceLocation:	Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(87)
+#: Source/ContrarySurvivorEditor/AbandonedCarDetails.cpp(87)
+msgctxt "AbandonedCarDetails,Block"
+msgid "Блок-подпорка"
+msgstr "Support block"
+
+#. Key:	ObjGoVillage
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(1440)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(1440)
+msgctxt "Intro,ObjGoVillage"
+msgid "Впереди деревня. Дойти до неё."
+msgstr "There is a village ahead. Reach it."
+
+#. Key:	SellAdSample
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(1672)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(1672)
+msgctxt "Shop,SellAdSample"
+msgid "Продать за 225 вместо 150"
+msgstr "Sell for 225 instead of 150"
+
+#. Key:	SellAdSubSample
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(1680)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(1680)
+msgctxt "Shop,SellAdSubSample"
+msgid "на 50% больше за просмотр ролика"
+msgstr "Watch an ad for 50% more"
+
+#. Key:	FrameLimitSample
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(2755)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(2755)
+msgctxt "SettingsScreenWidget,FrameLimitSample"
+msgid "Ограничение кадров: 30 кадров"
+msgstr "Frame rate limit: 30 FPS"
+
+#. Key:	FpsCounterSample
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(2758)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(2758)
+msgctxt "SettingsScreenWidget,FpsCounterSample"
+msgid "Счётчик кадров: выключен"
+msgstr "FPS counter: off"
+
+#. Key:	VibrationSample
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(2784)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(2784)
+msgctxt "SettingsScreenWidget,VibrationSample"
+msgid "Вибрация: включена"
+msgstr "Vibration: on"
+
+#. Key:	PolicySample
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(2989)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(2989)
+msgctxt "PauseMenuWidget,PolicySample"
+msgid "Политика конфиденциальности"
+msgstr "Privacy policy"
+
+#. Key:	Close
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(3173)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(3173)
+msgctxt "MockAd,Close"
+msgid "Закрыть"
+msgstr "Close"
+
+#. Key:	HeaderText
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4324)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4324)
+msgctxt "Shop,HeaderText"
+msgid "Торговец"
+msgstr "Trader"
+
+#. Key:	BuyHeaderText
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4325)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4325)
+msgctxt "Shop,BuyHeaderText"
+msgid "Товары торговца"
+msgstr "Trader's stock"
+
+#. Key:	SellHeaderText
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4326)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4326)
+msgctxt "Shop,SellHeaderText"
+msgid "Рюкзак"
+msgstr "Backpack"
+
+#. Key:	CloseLabel
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4327)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4327)
+msgctxt "Shop,CloseLabel"
+msgid "Закрыть"
+msgstr "Close"
+
+#. Key:	ConfirmLabel
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4328)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4328)
+msgctxt "Shop,ConfirmLabel"
+msgid "Подтвердить"
+msgstr "Confirm"
+
+#. Key:	CancelLabel
+#. SourceLocation:	Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4329)
+#: Source/ContrarySurvivorEditor/GenerateWbpCommandlet.cpp(4329)
+msgctxt "Shop,CancelLabel"
+msgid "Отмена"
+msgstr "Cancel"
+

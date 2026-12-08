@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySurvivor/UI/SupportAuthorWidget.h"
+#include "ContrarySurvivor/Ads/ContraryAdSettings.h"
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA: предупреждения о недостающих кубиках
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
@@ -384,6 +385,10 @@ void USupportAuthorWidget::ApplyStyle(const FSupportAuthorStyle& Style)
 void USupportAuthorWidget::SetAdAvailable(bool bInAdAvailable)
 {
 	bAdAvailable = bInAdAvailable;
+    if (!UContraryAdSettings::Get().bAdvertisingEnabled && MessageText)
+    {
+        MessageText->SetText(NSLOCTEXT("StoreConsent", "Support", "Игру делает один человек. Спасибо за вашу поддержку!"));
+    }
 	const bool bShowWatchAd = ShouldShowWatchAdButton(bAdAvailable);
 	SetRowVisibility(WatchAdButton, WatchAdVisibilityFor(bShowWatchAd));
 	ApplySingleButtonLayout(bShowWatchAd);

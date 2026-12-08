@@ -34,7 +34,7 @@ bool UYandexAdService::ShouldCreateSubsystem(UObject* Outer) const
 
 	// Реальный SDK есть только под Android. В редакторе и на десктопе сабсистемы нет,
 	// поэтому AdService::Get() возвращает прежнюю заглушку и проверки в редакторе живут.
-	return FYandexAdsBridge::IsSupported();
+	return UContraryAdSettings::Get().bAdvertisingEnabled && FYandexAdsBridge::IsSupported();
 }
 
 void UYandexAdService::Initialize(FSubsystemCollectionBase& Collection)

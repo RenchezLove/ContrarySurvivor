@@ -836,7 +836,7 @@ protected:
 
 	// Задача вверху по центру после проявления мира: дойти до деревни.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Intro|Texts", meta = (DisplayPriority = "3"))
-	FText IntroObjectiveGoToVillage = NSLOCTEXT("Intro", "ObjGoVillage", "Впереди деревня. Дойди до неё.");
+	FText IntroObjectiveGoToVillage = NSLOCTEXT("Intro", "ObjGoVillageAction", "Впереди деревня. Дойди до неё.");
 
 	// Задача при входе в безопасную зону деревни: найти старосту.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Intro|Texts", meta = (DisplayPriority = "4"))

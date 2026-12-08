@@ -20,7 +20,20 @@ public class YandexAds : ModuleRules
 			// в сборочную папку. Путь относительно движка — тот же приём, что у плагина
 			// GameAnalytics в этом проекте (Plugins/GameAnalytics/.../GameAnalytics.Build.cs).
 			string PluginPath = Utils.MakePathRelativeTo(ModuleDirectory, Target.RelativeEnginePath);
-			AdditionalPropertiesForReceipt.Add("AndroidPlugin", Path.Combine(PluginPath, "YandexAds_UPL.xml"));
+			bool bPackageAdSdk = true;
+			if (Target.ProjectFile != null)
+			{
+				string StoreMode = Path.Combine(Target.ProjectFile.Directory.FullName, "Build", "Android", "HuaweiAdsMode.txt");
+				if (File.Exists(StoreMode))
+				{
+					ExternalDependencies.Add(StoreMode);
+					bPackageAdSdk = File.ReadAllText(StoreMode).Trim() == "online";
+				}
+			}
+			if (bPackageAdSdk)
+			{
+				AdditionalPropertiesForReceipt.Add("AndroidPlugin", Path.Combine(PluginPath, "YandexAds_UPL.xml"));
+			}
 		}
 	}
 }
