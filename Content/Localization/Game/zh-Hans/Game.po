@@ -4381,3 +4381,17 @@ msgctxt "Shop,CancelLabel"
 msgid "Отмена"
 msgstr "取消"
 
+#. Key:	ObjectName
+#. SourceLocation:	Source/ContrarySurvivor/Actors/LootCrate.cpp(17)
+#: Source/ContrarySurvivor/Actors/LootCrate.cpp(17)
+msgctxt "LootCrate,ObjectName"
+msgid "Ящик"
+msgstr "箱子"
+
+#. Key:	SearchTitle
+#. SourceLocation:	Source/ContrarySurvivor/Actors/LootCrate.cpp(16)
+#: Source/ContrarySurvivor/Actors/LootCrate.cpp(16)
+msgctxt "LootCrate,SearchTitle"
+msgid "Обыск ящика"
+msgstr "搜查箱子"
+
