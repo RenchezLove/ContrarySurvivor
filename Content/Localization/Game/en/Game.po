@@ -59,22 +59,22 @@ msgstr "Bandit's jacket"
 #. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t3_head.DisplayText
 #: /Game/Data/DT_Items.DT_Items.armor_t3_head.DisplayText
 msgctxt "Items,Helmet"
-msgid "Шлем"
-msgstr "Helmet"
+msgid "Мотошлем рейдера"
+msgstr "Raider's motorcycle helmet"
 
 #. Key:	MilitaryPants
 #. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t3_pants.DisplayText
 #: /Game/Data/DT_Items.DT_Items.armor_t3_pants.DisplayText
 msgctxt "Items,MilitaryPants"
-msgid "Военные штаны"
-msgstr "Military trousers"
+msgid "Штаны рейдера"
+msgstr "Raider's trousers"
 
 #. Key:	MilitaryJacket
 #. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t3_torso.DisplayText
 #: /Game/Data/DT_Items.DT_Items.armor_t3_torso.DisplayText
 msgctxt "Items,MilitaryJacket"
-msgid "Военная куртка"
-msgstr "Military jacket"
+msgid "Рейдерская броня"
+msgstr "Raider armor"
 
 #. Key:	QuestGuardRadio
 #. SourceLocation:	/Game/Data/DT_Items.DT_Items.guard_radio.DisplayText

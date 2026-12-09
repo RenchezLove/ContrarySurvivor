@@ -59,22 +59,22 @@ msgstr "匪徒夹克"
 #. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t3_head.DisplayText
 #: /Game/Data/DT_Items.DT_Items.armor_t3_head.DisplayText
 msgctxt "Items,Helmet"
-msgid "Шлем"
-msgstr "头盔"
+msgid "Мотошлем рейдера"
+msgstr "掠夺者摩托头盔"
 
 #. Key:	MilitaryPants
 #. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t3_pants.DisplayText
 #: /Game/Data/DT_Items.DT_Items.armor_t3_pants.DisplayText
 msgctxt "Items,MilitaryPants"
-msgid "Военные штаны"
-msgstr "军用长裤"
+msgid "Штаны рейдера"
+msgstr "掠夺者长裤"
 
 #. Key:	MilitaryJacket
 #. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t3_torso.DisplayText
 #: /Game/Data/DT_Items.DT_Items.armor_t3_torso.DisplayText
 msgctxt "Items,MilitaryJacket"
-msgid "Военная куртка"
-msgstr "军用夹克"
+msgid "Рейдерская броня"
+msgstr "掠夺者护甲"
 
 #. Key:	QuestGuardRadio
 #. SourceLocation:	/Game/Data/DT_Items.DT_Items.guard_radio.DisplayText
