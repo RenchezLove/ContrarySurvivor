@@ -90,6 +90,12 @@ void AWanderingWolfSpawner::TrySpawnWolf()
 
 	const FVector PlayerLoc = Player->GetActorLocation();
 	const float MaxDist = FMath::Max(MinSpawnDistance, MaxSpawnDistance);
+	int32 ViewWidth = 0, ViewHeight = 0;
+	if (const APlayerController* PC = UGameplayStatics::GetPlayerController(World, 0))
+	{
+		PC->GetViewportSize(ViewWidth, ViewHeight);
+	}
+	int32 OffNav = 0, InZone = 0, InView = 0;
 
 	for (int32 Attempt = 0; Attempt < FMath::Max(1, MaxSpawnAttempts); ++Attempt)
 	{
@@ -105,6 +111,7 @@ void AWanderingWolfSpawner::TrySpawnWolf()
 			FVector(500.0f, 500.0f, 500.0f));
 		if (!bProjected)
 		{
+			++OffNav;
 			continue;
 		}
 		Candidate.X = ProjectedOut.X;
@@ -116,11 +123,13 @@ void AWanderingWolfSpawner::TrySpawnWolf()
 
 		if (!IsSpawnPointClearOfZones(Candidate))
 		{
+			++InZone;
 			continue;
 		}
 
 		if (IsPointOnPlayerScreen(Candidate))
 		{
+			++InView;
 			continue; // точка в кадре камеры — волк появился бы на глазах
 		}
 
@@ -133,16 +142,16 @@ void AWanderingWolfSpawner::TrySpawnWolf()
 		if (Wolf)
 		{
 			AliveWolves.Add(Wolf);
-			UE_LOG(LogTemp, Log, TEXT("WanderingWolfSpawner '%s': spawned %s at %s (dist to player %.0f, alive %d/%d, attempt %d)"),
+			UE_LOG(LogTemp, Log, TEXT("WanderingWolfSpawner '%s': spawned %s at %s (dist to player %.0f, alive %d/%d, attempt %d, viewport %dx%d)"),
 				*GetName(), *Wolf->GetName(), *Candidate.ToCompactString(),
-				FVector::DistXY(Candidate, PlayerLoc), AliveWolves.Num(), MaxAliveWolves, Attempt + 1);
+				FVector::DistXY(Candidate, PlayerLoc), AliveWolves.Num(), MaxAliveWolves, Attempt + 1, ViewWidth, ViewHeight);
 		}
 		return; // один волк (одна попытка SpawnActor) за тик таймера
 	}
 
 	// Все попытки мимо (навмеш/зоны/кадр камеры) — молча ждём следующего тика (по задаче).
-	UE_LOG(LogTemp, Verbose, TEXT("WanderingWolfSpawner '%s': no valid spawn point this tick (%d attempts)"),
-		*GetName(), MaxSpawnAttempts);
+	UE_LOG(LogTemp, Verbose, TEXT("WanderingWolfSpawner '%s': no valid point (off NavMesh %d, protected zone %d, on screen %d, viewport %dx%d)"),
+		*GetName(), OffNav, InZone, InView, ViewWidth, ViewHeight);
 }
 
 void AWanderingWolfSpawner::PruneDeadWolves()

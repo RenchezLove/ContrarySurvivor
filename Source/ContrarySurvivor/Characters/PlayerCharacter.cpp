@@ -44,6 +44,7 @@
 #include "ContrarySurvivor/Actors/Campfire.h"  // смертельное возрождение — всегда у костра (вариант 1+3)
 #include "ContrarySurvivor/Actors/MasterEnemyBase.h" // «Новая игра» сбрасывает память баз (баг Рината 23.08)
 #include "ContrarySurvivor/Actors/StashChest.h"      // личный сундук: общее хранилище в сохранении
+#include "ContrarySurvivor/Actors/LootCrate.h"
 #include "ContrarySurvivor/Actors/ElderNPC.h"        // правило ожидания старосты после сценки про ноутбук
 #include "ContrarySurvivor/Data/ContraryItemRow.h"   // класс строки предмета подготовительного шага
 #include "EngineUtils.h"                        // TActorIterator: поиск костра по классу
@@ -2594,6 +2595,7 @@ bool APlayerCharacter::SaveGame()
 
     // Личный сундук (Ринат 09.10.2026): общее хранилище пишется тем же снимком, что рюкзак.
     APersonalStashStorage::WriteToSave(GetWorld(), Save);
+    ALootCrate::WriteToSave(GetWorld(), Save);
 
     // Б3: журнал квестов — полный снимок (см. комментарий у поля Quests в ContrarySaveGame.h).
     Save->Quests.Reset();
@@ -2867,6 +2869,7 @@ bool APlayerCharacter::LoadGameForContinue()
     // Личный сундук: содержимое общего хранилища — из того же сохранения, что рюкзак
     // (сохранение, записанное до сундука, даёт пустой сундук).
     APersonalStashStorage::RestoreFromSave(GetWorld(), Save);
+    ALootCrate::RestoreFromSave(GetWorld(), Save);
 
     if (Quests)
     {
@@ -2942,6 +2945,7 @@ void APlayerCharacter::ResetToNewGame()
 
         // Личный сундук новой игры пуст: вещи прошлой игры в нём остаться не должны.
         APersonalStashStorage::ClearInWorld(World);
+        ALootCrate::ResetForNewGame(World);
     }
 
     if (Stats)

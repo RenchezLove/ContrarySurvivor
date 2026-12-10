@@ -173,24 +173,6 @@ void UChapter2ScreenWidget::BuildTree()
 			PhotoImage->SetVisibility(ESlateVisibility::Collapsed);
 			PhotoAspect = 1.5f; // до загрузки картинки — пропорции обычной фотографии
 
-			// «Конец первой главы. Продолжение следует…» — тёмный экран с крупной надписью.
-			EndCard = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("ChapterEndCard"));
-			EndCard->SetBrushColor(FLinearColor(0.0f, 0.0f, 0.0f, 0.88f));
-			EndCard->SetHorizontalAlignment(HAlign_Center);
-			EndCard->SetVerticalAlignment(VAlign_Center);
-			UTextBlock* EndText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("ChapterEndText"));
-			EndText->SetText(S->ChapterEndText);
-			EndText->SetFont(FCoreStyle::GetDefaultFontStyle("Bold", 40));
-			EndText->SetColorAndOpacity(FSlateColor(FLinearColor(0.95f, 0.95f, 0.95f, 1.0f)));
-			EndText->SetJustification(ETextJustify::Center);
-			EndText->SetAutoWrapText(true);
-			EndCard->SetContent(EndText);
-			if (UCanvasPanelSlot* CardSlot = Root->AddChildToCanvas(EndCard))
-			{
-				CardSlot->SetAnchors(FAnchors(0.0f, 0.0f, 1.0f, 1.0f));
-				CardSlot->SetOffsets(FMargin(0.0f));
-			}
-			EndCard->SetVisibility(ESlateVisibility::Collapsed);
 			break;
 		}
 	}
@@ -229,7 +211,6 @@ void UChapter2ScreenWidget::NativeTick(const FGeometry& MyGeometry, float InDelt
 	const UChapter2Component* Chapter2 = FindChapter2();
 	const AContrarySurvivorPlayerController* PC = Cast<AContrarySurvivorPlayerController>(GetOwningPlayer());
 	const bool bMenu = PC && PC->IsMainMenuOnScreen();
-	const UChapter2Settings* S = UChapter2Settings::Get();
 
 	switch (Layer)
 	{
@@ -239,7 +220,7 @@ void UChapter2ScreenWidget::NativeTick(const FGeometry& MyGeometry, float InDelt
 			if (bWanted && !bGlassResolved && GlassImage)
 			{
 				bGlassResolved = true;
-				if (UTexture2D* Tex = UChapter2Settings::ResolveTexture(S->MaskGlassTexture, UChapter2Settings::ExpectedMaskGlassPath))
+				if (UTexture2D* Tex = UChapter2Settings::ResolveTexture(UChapter2Settings::Get()->MaskGlassTexture, UChapter2Settings::ExpectedMaskGlassPath))
 				{
 					GlassImage->SetBrushFromTexture(Tex);
 					bHasGlass = true;
@@ -276,15 +257,6 @@ void UChapter2ScreenWidget::NativeTick(const FGeometry& MyGeometry, float InDelt
 		{
 			TickPhoto(MyGeometry, Chapter2, bMenu);
 
-			const float Remaining = Chapter2 ? Chapter2->GetChapterEndCardRemaining() : 0.0f;
-			SetShown(EndCard, Remaining > 0.0f && !bMenu);
-			if (EndCard && Remaining > 0.0f)
-			{
-				// Плавно проступает в первую секунду и гаснет в последнюю.
-				const float Total = FMath::Max(1.0f, S->ChapterEndCardSeconds);
-				const float Shown = Total - Remaining;
-				EndCard->SetRenderOpacity(FMath::Clamp(FMath::Min(Shown, Remaining), 0.0f, 1.0f));
-			}
 			break;
 		}
 	}

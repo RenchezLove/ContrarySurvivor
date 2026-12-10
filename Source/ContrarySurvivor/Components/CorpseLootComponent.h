@@ -81,6 +81,12 @@ public:
 	// своего таймера, как и раньше.
 	FSimpleMulticastDelegate OnLootChanged;
 
+	// Placed crates can still receive items while their search window is open.
+	bool bRemoveOnEmptyWindowClose = false;
+	FSimpleDelegate OnRemovalFinished;
+	bool CanOpenSearch() const;
+	void CancelSearchedRemoval();
+
 	// Заголовок окна обыска для ЭТОГО контейнера (пусто = окно берёт свой заголовок
 	// «Обыск трупа»). Пикап ставит сюда своё название, чтобы над мешком с вещами не
 	// висела надпись про труп.
@@ -306,7 +312,6 @@ private:
 	// или высоту и гравитацию рэгдолла (уход в землю), сбрасывает bSinking/bDissolving и
 	// выключает тик. Зовётся из AddLoot, когда в контейнер, уже начавший исчезать, снова
 	// попал предмет или деньги. Ничего не начато — тихо выходит.
-	void CancelSearchedRemoval();
 
 	// Меш, упавший рэгдоллом: его физические тела живут в МИРОВЫХ координатах и за актором
 	// не едут, поэтому такому мешу двигаем сами тела. Пусто — меш обычный, хватит переноса актора.

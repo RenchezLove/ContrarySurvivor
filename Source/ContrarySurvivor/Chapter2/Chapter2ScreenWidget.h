@@ -91,9 +91,6 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UImage> PhotoImage;
 
-	UPROPERTY(Transient)
-	TObjectPtr<UBorder> EndCard;
-
 	// Окно разговора, поджатое под фотографию (вернуть к виду из файла, когда фотографии нет).
 	TWeakObjectPtr<UDialogScreenWidget> SqueezedDialog;
 

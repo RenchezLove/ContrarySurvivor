@@ -163,12 +163,11 @@ public:
 	void NotePhotoSeen();
 	bool IsPhotoShown() const { return bPhotoShown; }
 
-	// Последний разговор с Верой закрыт: экран «Конец первой главы» и запись в сохранение.
+	// Фотография узнана: сохранить веху и открыть продолжение разговора.
 	void StartChapterEnd();
 	AActor* GetPumpInteraction() const;
 	void UsePumpInteraction(AActor* Target, float Range);
 	bool IsChapterEndShown() const { return bChapterEndShown; }
-	float GetChapterEndCardRemaining() const { return ChapterEndCardRemaining; }
 
 	const FEnv& GetLastEnv() const { return LastEnv; }
 
@@ -183,14 +182,13 @@ private:
 	UQuestComponent* GetQuests() const;
 	void ShowMessage(const FText& Text) const;
 	void PlayBeep() const;
-	void FinishChapterEndCard();
 	TWeakObjectPtr<AActor> PumpGenerator;
 	TWeakObjectPtr<AActor> PumpRadio;
 	UPROPERTY(EditDefaultsOnly, Category = "Последняя смена")
 	TObjectPtr<USoundBase> PumpRecording;
 
 	// Положить в сумку недостающее снаряжение (bWant) либо забрать его оттуда.
-	void SyncGearInBag(bool bWant);
+	void SyncGearInBag(bool bWantTank, bool bWantDetector);
 
 	// Встречи с наёмником на уровне — к исходному состоянию (новая игра, точки сюжета).
 	void ResetMercenaryEncounters();
@@ -216,5 +214,4 @@ private:
 	int32 BeepCount = 0;
 	float LocatorSecondsWithoutPickup = 0.0f;
 	bool bPhotoShown = false;
-	float ChapterEndCardRemaining = 0.0f;
 };

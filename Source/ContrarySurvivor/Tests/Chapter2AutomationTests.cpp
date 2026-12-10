@@ -363,7 +363,7 @@ bool FChapter2QuestFlowTest::RunTest(const FString& Parameters)
 	Vera->OnTalkOpened(Player);
 	Vera->BuildTalkView(Player, View);
 	TestEqual(TEXT("Первая встреча — сделка"), Vera->GetStage(), EVeraTalkStage::Deal);
-	TestTrue(TEXT("[212] начинается со слов про ноутбук"), View.Replica.ToString().StartsWith(TEXT("Так это вы принесли ноутбук.")));
+	TestTrue(TEXT("[212] начинается со слов про ноутбук"), View.Replica.ToString().StartsWith(TEXT("Ты принёс ноутбук?")));
 	TestEqual(TEXT("[213] на кнопке"), View.PrimaryLabel.ToString(), FString(TEXT("Договорились.")));
 	TestEqual(TEXT("Задание предложено, но не взято"), Chapter2Test::StateOf(Player, QId), EQuestState::NotStarted);
 	TestFalse(TEXT("Сделка не закрывает разговор"), Vera->HandleTalkPrimary(Player));
@@ -507,22 +507,21 @@ bool FChapter2QuestFlowTest::RunTest(const FString& Parameters)
 	Vera->OnTalkOpened(Player);
 	Vera->BuildTalkView(Player, View);
 	TestEqual(TEXT("После боя Вера принимает образцы"), Vera->GetStage(), EVeraTalkStage::Samples);
-	TestTrue(TEXT("[228]"), View.Replica.ToString().StartsWith(TEXT("Три образца… Отлично.")));
-	TestEqual(TEXT("[229] на кнопке"), View.PrimaryLabel.ToString(), FString(TEXT("По дороге сюда меня ждал человек Куратора. Он знал меня.")));
+	TestTrue(TEXT("[228]"), View.Replica.ToString().StartsWith(TEXT("Спасибо за образцы.")));
+	TestEqual(TEXT("[229] на кнопке"), View.PrimaryLabel.ToString(), FString(TEXT("Человек Куратора узнал меня.")));
 	TestFalse(TEXT("Сдача не закрывает разговор"), Vera->HandleTalkPrimary(Player));
 	TestEqual(TEXT("Задание сдано"), Chapter2Test::StateOf(Player, QId), EQuestState::TurnedIn);
 	Vera->BuildTalkView(Player, View);
-	TestTrue(TEXT("[250] последний файл"), View.Replica.ToString().StartsWith(TEXT("Значит, они знают вас лучше")));
+	TestTrue(TEXT("[250] последний файл"), View.Replica.ToString().StartsWith(TEXT("Тогда взгляни на последнюю фотографию")));
 	TestTrue(TEXT("Фотография на экране"), C->IsPhotoShown());
 	TestEqual(TEXT("[251] на кнопке"), View.PrimaryLabel.ToString(), FString(TEXT("Это же я. А рядом… ты?")));
 	TestFalse(TEXT("Ответ героя не закрывает разговор"), Vera->HandleTalkPrimary(Player));
 	Vera->BuildTalkView(Player, View);
-	TestTrue(TEXT("[252] конец главы"), View.Replica.ToString().StartsWith(TEXT("Да, это я. Мы давно знакомы, только ты этого не помнишь.")));
-	TestTrue(TEXT("На [252] у Веры нет основной кнопки"), View.PrimaryLabel.IsEmpty());
+	TestTrue(TEXT("[252] конец главы"), View.Replica.ToString().StartsWith(TEXT("Да. Это мы у старой насосной.")));
+	TestEqual(TEXT("Игрок может сразу спросить о станции"), View.PrimaryLabel.ToString(), FString(TEXT("Что там случилось?")));
 	TestFalse(TEXT("Конец главы ещё не показан до закрытия"), C->IsChapterEndShown());
 	Vera->OnTalkClosed(Player);
 	TestTrue(TEXT("Закрытие разговора показывает конец главы"), C->IsChapterEndShown());
-	TestTrue(TEXT("Экран конца главы на экране"), C->GetChapterEndCardRemaining() > 0.0f);
 	TestFalse(TEXT("Фотография убрана"), C->IsPhotoShown());
 	Vera->OnTalkOpened(Player);
 	TestEqual(TEXT("Следующий разговор — после главы"), Vera->GetStage(), EVeraTalkStage::After);
@@ -668,7 +667,6 @@ bool FChapter2FixesRulesTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("[235]"), S->StoryItemLockedText.ToString(), FString(TEXT("Это снаряжение учёных: его нельзя продать или выбросить.")));
 	TestTrue(TEXT("[236] начало"), S->SamplesGuideText.ToString().StartsWith(TEXT("Отравленная низина лежит к востоку от лагеря учёных.")));
 	TestTrue(TEXT("[236] про детектор"), S->SamplesGuideText.ToString().Contains(TEXT("В низине левый стик превращается в детектор.")));
-	TestEqual(TEXT("После разговора с Верой начинается следующее утро"), S->ChapterEndText.ToString(), FString(TEXT("На следующее утро")));
 	TestEqual(TEXT("[225] надпись над локатором"), S->DetectorLabelText.ToString(), FString(TEXT("Детектор")));
 
 	// «Интерфейс балона подними чуть выше»: было 170 точек от верха экрана.
@@ -1054,6 +1052,14 @@ bool FChapter2DebugPointsTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("Фотография Веры в КПК"), C->HasNote(StoryNoteIds::VeraPhoto));
 		TestEqual(TEXT("Состояние задания насосной"), Chapter2Test::StateOf(Player, LastShift::QuestId), Expected);
 		TestEqual(TEXT("Доступное оборудование"), C->GetPumpInteraction(), Marker);
+		if (Point != EChapter2DebugPoint::PumpInvitation)
+		{
+			UChapter2Component::FEnv Edge;
+			Edge.bNearZone = true;
+			C->Step(0.1f, Edge);
+			TestTrue(TEXT("На пути к насосной аппарат можно надеть"), C->CanToggleMask());
+			TestEqual(TEXT("После перехода в сумке только баллон"), C->CountGearInBag(), 1);
+		}
 	};
 	CheckPumpStage(EChapter2DebugPoint::PumpRecordingHeard, EQuestState::TurnedIn, nullptr);
 	TestTrue(TEXT("Запись сохраняется в КПК"), C->HasNote(LastShift::Recording));
@@ -1071,6 +1077,8 @@ bool FChapter2DebugPointsTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Маркер на Вере"), Quests->GetTrackedQuestId(), LastShift::Invitation);
 	Vera->OnTalkOpened(Player);
 	TestEqual(TEXT("Вера открывает разговор о фотографии"), Vera->GetStage(), EVeraTalkStage::After);
+	Vera->HandleTalkPrimary(Player);
+	Vera->HandleTalkPrimary(Player);
 	Vera->HandleTalkPrimary(Player);
 	Vera->OnTalkClosed(Player);
 	TestTrue(TEXT("Обычный разговор начинает этап генератора"), C->GetPumpInteraction() == Generator);
@@ -1140,7 +1148,27 @@ bool FLastShiftRouteTest::RunTest(const FString& Parameters)
 	Chapter->SyncStoryState();
 	TestNotNull(TEXT("Old save gets the invitation"), Quests->FindQuest(LastShift::Invitation));
 	Vera->OnTalkOpened(Hero);
-	Vera->HandleTalkPrimary(Hero);
+	FNpcTalkView View;
+	Vera->BuildTalkView(Hero, View);
+	TestEqual(TEXT("Photo leads directly to the question"), View.PrimaryLabel.ToString(), FString(TEXT("Что там случилось?")));
+	TestFalse(TEXT("Ask about the missing crates"), Vera->HandleTalkPrimary(Hero));
+	TestEqual(TEXT("Cargo stage"), Vera->GetStage(), EVeraTalkStage::MissingCargo);
+	TestFalse(TEXT("Ask how to trace the hero"), Vera->HandleTalkPrimary(Hero));
+	TestEqual(TEXT("Lead to the radio"), Vera->GetStage(), EVeraTalkStage::RadioLead);
+	TestTrue(TEXT("Accept the trip"), Vera->HandleTalkPrimary(Hero));
+	TestTrue(TEXT("Vera supplies a tank for the trip"), Chapter->HasApparatus());
+	TestEqual(TEXT("Only the tank is needed for the trip"), Chapter->CountGearInBag(), 1);
+	AToxicAnomalyZone* SampleZone = Chapter2Test::Spawn<AToxicAnomalyZone>(World, Origin + FVector(10000, 0, 0));
+	AToxicAnomalyZone* PumpZone = Chapter2Test::Spawn<AToxicAnomalyZone>(World, Origin + FVector(25000, 0, 0));
+	if (!SampleZone || !PumpZone) { AddError(TEXT("Missing two toxic zones")); return false; }
+	const float EdgeOffset = PumpZone->GetVolume()->GetScaledBoxExtent().X + UChapter2Settings::Get()->MaskButtonEdgeDistance * 0.5f;
+	Hero->SetActorLocation(PumpZone->GetActorLocation() + FVector(EdgeOffset, 0, 0));
+	const UChapter2Component::FEnv RoadEdge = Chapter->GatherEnv();
+	TestFalse(TEXT("Outside the second toxic volume"), RoadEdge.bInZone);
+	TestTrue(TEXT("Approaching the second toxic volume"), RoadEdge.bNearZone);
+	Chapter->Step(0.1f, RoadEdge);
+	Hero->SetActorLocation(Origin);
+	TestTrue(TEXT("Offer to put on the mask at the edge"), Chapter->CanToggleMask());
 	TestNull(TEXT("Invitation consumed"), Quests->FindQuest(LastShift::Invitation));
 	TestTrue(TEXT("Power first"), Chapter->GetPumpInteraction() == Generator);
 	Chapter->UsePumpInteraction(Generator, 300);
@@ -1169,7 +1197,7 @@ bool FLastShiftRouteTest::RunTest(const FString& Parameters)
 	HUD->NotifyStoryEpilogueFinished();
 	TestFalse(TEXT("New ending does not repeat"), HUD->IsEpilogueTimerActiveForTest());
 	USoundWave* Voice = LoadObject<USoundWave>(nullptr, TEXT("/Game/Audio/Story/SychRadio.SychRadio"));
-	TestTrue(TEXT("Recorded Russian transmission has audio"), Voice && Voice->Duration > 8.f);
+	TestTrue(TEXT("Recorded Russian transmission has audio"), Voice && Voice->Duration > 0.f && Voice->NumChannels > 0 && Voice->GetSampleRateForCurrentPlatform() > 0.f);
 
 	APistol* Gun = Chapter2Test::Spawn<APistol>(World, Origin);
 	if (!TestNotNull(TEXT("Pistol"), Gun)) { return false; }

@@ -139,6 +139,12 @@ bool UCorpseLootComponent::HasLoot() const
 	return false;
 }
 
+bool UCorpseLootComponent::CanOpenSearch() const
+{
+	return HasLoot() || (bRemoveOnEmptyWindowClose && IsValid(GetOwner()) && !GetOwner()->IsHidden()
+		&& !bDissolving && !bSinking);
+}
+
 TArray<AMasterInventoryItem*> UCorpseLootComponent::GetLootItems() const
 {
 	TArray<AMasterInventoryItem*> Result;
@@ -163,7 +169,7 @@ float UCorpseLootComponent::TakeMoney()
 
 		// Забрали всё — тело обыскано, и теперь уходит в землю (п.3.2). Проверка идёт ДО
 		// броадкаста: после него владельца может уже не быть.
-		if (!HasLoot())
+		if (!bRemoveOnEmptyWindowClose && !HasLoot())
 		{
 			StartSearchedSink();
 		}
@@ -185,7 +191,7 @@ bool UCorpseLootComponent::TakeItem(AMasterInventoryItem* Item)
 		*Item->ItemName, *GetNameSafe(GetOwner()), Money, GetLootItems().Num());
 
 	// Забрали последнее — тело обыскано и уходит в землю (п.3.2), см. TakeMoney.
-	if (!HasLoot())
+	if (!bRemoveOnEmptyWindowClose && !HasLoot())
 	{
 		StartSearchedSink();
 	}
@@ -468,7 +474,7 @@ void UCorpseLootComponent::CancelSearchedRemoval()
 	}
 
 	SetComponentTickEnabled(false);
-	UE_LOG(LogQA, Display, TEXT("QA: CORPSE '%s' searched-removal CANCELLED - new loot arrived"),
+	UE_LOG(LogQA, Display, TEXT("QA: CORPSE '%s' searched-removal effect reset"),
 		*GetNameSafe(CorpseOwner));
 }
 
@@ -503,6 +509,10 @@ void UCorpseLootComponent::ResumeLifeSpanAfterSearchWindow()
 		CorpseOwner->SetLifeSpan(SavedLifeSpanOnWindowOpen);
 	}
 	SavedLifeSpanOnWindowOpen = -1.0f;
+	if (bRemoveOnEmptyWindowClose && !HasLoot())
+	{
+		StartSearchedSink();
+	}
 }
 
 void UCorpseLootComponent::TickComponent(float DeltaTime, ELevelTick TickType,
@@ -571,6 +581,16 @@ void UCorpseLootComponent::FinishSearchedSink()
 	AActor* CorpseOwner = GetOwner();
 	if (!IsValid(CorpseOwner))
 	{
+		return;
+	}
+
+	if (OnRemovalFinished.IsBound())
+	{
+		CancelSearchedRemoval();
+		if (!HasLoot())
+		{
+			OnRemovalFinished.Execute();
+		}
 		return;
 	}
 

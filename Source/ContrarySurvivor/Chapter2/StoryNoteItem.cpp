@@ -15,7 +15,7 @@ namespace StoryNotes
 		OutView.Id = NoteId;
 		if (NoteId == LastShift::Recording)
 		{
-			OutView.Title = NSLOCTEXT("LastShift", "NoteTitle", "Запись Сыча с насосной");
+			OutView.Title = NSLOCTEXT("LastShift", "NoteTitle", "Запись с насосной");
 			OutView.Body = LastShift::Transmission();
 			OutView.bPaper = true;
 			OutView.FallbackAspect = S->NoteFallbackAspect;

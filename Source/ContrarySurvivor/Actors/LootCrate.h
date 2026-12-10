@@ -6,6 +6,7 @@
 #include "LootCrate.generated.h"
 
 class UCorpseLootComponent;
+class UContrarySaveGame;
 
 /** Stationary world container. BP_LootCrate supplies the visible crate. */
 UCLASS(Blueprintable)
@@ -15,6 +16,9 @@ class CONTRARYSURVIVOR_API ALootCrate : public AActor
 
 public:
 	ALootCrate();
+	static void WriteToSave(UWorld* World, UContrarySaveGame* Save);
+	static void RestoreFromSave(UWorld* World, const UContrarySaveGame* Save);
+	static void ResetForNewGame(UWorld* World);
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Loot", meta = (DisplayName = "Предметы в ящике", TitleProperty = "ItemRow"))
 	TArray<FPlacedLootEntry> PlacedLootList;
@@ -27,4 +31,10 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+
+private:
+	void FillInitialLoot();
+	void Retire();
+	void ShowForRestore();
+	bool bInitialized = false;
 };

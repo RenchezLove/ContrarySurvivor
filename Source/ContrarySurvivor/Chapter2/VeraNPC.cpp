@@ -17,46 +17,29 @@ AVeraNPC::AVeraNPC()
 	InteractPromptAction = NSLOCTEXT("Chapter2", "VeraPrompt", "Поговорить с Верой");
 
 	// До сдачи ноутбука своей реплики у Веры нет — та же занятость, что у учёных ([035]).
-	IdleText = NSLOCTEXT("Chapter2", "VeraIdle",
-		"Простите, я занята: приборы с самого утра показывают что-то странное. Если у вас нет ко мне дела, не отвлекайте меня.");
+	IdleText = NSLOCTEXT("Chapter2", "VeraIdle", "Прости, я занята. Приборы с самого утра дают странные показания.");
 
 	// [212], [213]
-	DealText = NSLOCTEXT("Chapter2", "VeraDeal",
-		"Так это вы принесли ноутбук. Я Вера, руковожу этим лагерем. Защиту на нём ставили серьёзные люди, но мы её вскроем.\n"
-		"Только у меня к вам встречная просьба: людей мало, а работы много. Поможете нам — а мы за это расшифруем ноутбук. Договорились?");
+	DealText = NSLOCTEXT("Chapter2", "VeraDeal", "Ты принёс ноутбук? Я Вера, руковожу лагерем. Мы попробуем его расшифровать. Пока мы работаем, поможешь мне собрать образцы?");
 	DealReplyText = NSLOCTEXT("Chapter2", "VeraDealReply", "Договорились.");
 
 	// [227]
-	ActiveText = NSLOCTEXT("Chapter2", "VeraActive",
-		"Образцы в низине, к востоку от лагеря. Если воздух кончится — возвращайтесь в лагерь, мы заправим баллон.");
+	ActiveText = NSLOCTEXT("Chapter2", "VeraActive", "Низина к востоку от лагеря. Если воздух на исходе, возвращайся. Здесь заправят баллон.");
 
 	// ЧЕРНОВИК, в РЕПЛИКИ.txt такой нет: образцы собраны, а наёмник на дороге жив.
-	WaitMercenaryText = NSLOCTEXT("Chapter2", "VeraWaitMercenary",
-		"Образцы у вас? Хорошо. Но мне передали, что на дороге из низины вас кто-то ждёт. Будьте осторожны.");
+	WaitMercenaryText = NSLOCTEXT("Chapter2", "VeraWaitMercenary", "Образцы при тебе? Хорошо. Мне передали, что на дороге из низины тебя кто-то ждёт. Будь осторожен.");
 
 	// [228], [250], [251], [252]
-	SamplesText = NSLOCTEXT("Chapter2", "VeraSamples",
-		"Три образца… Отлично. А пока вы ходили, мы вскрыли ноутбук. Бандиты возили для Куратора ящики. В ящиках были такие же образцы, как эти.\n"
-		"Кому-то очень нужно то, что растёт в аномалиях. И, кажется, вы как-то с этим связаны.");
-	LastFileText = NSLOCTEXT("Chapter2", "VeraLastFile",
-		"Значит, они знают вас лучше, чем вы сами. Тогда вам нужно это увидеть: мы вскрыли последний файл ноутбука.");
+	SamplesText = NSLOCTEXT("Chapter2", "VeraSamples", "Спасибо за образцы. Мы расшифровали ноутбук. Судя по списку грузов, бандиты возили Куратору такие же образцы. Целыми ящиками.");
+	LastFileText = NSLOCTEXT("Chapter2", "VeraLastFile", "Тогда взгляни на последнюю фотографию из ноутбука. Узнаёшь кого-нибудь?");
 	LastFileReplyText = NSLOCTEXT("Chapter2", "VeraLastFileReply", "Это же я. А рядом… ты?");
-	// [252] исправлена 25.10 вечер (Ринат: «Вера завершает диалог странными словами. Нужно
-	// что-то более живое»).
-	ChapterEndText = NSLOCTEXT("Chapter2", "VeraChapterEnd",
-		"Да, это я. Мы давно знакомы, только ты этого не помнишь. Прости, что молчала: боялась, что правда сделает только хуже.\n"
-		"Иди отдохни, а утром поговорим. Я расскажу всё, что знаю, обещаю.");
-	// Следующие разговоры после конца главы — вторая половина [252] дословно: своей реплики в
-	// РЕПЛИКИ.txt нет, а прежний черновик повторял отменённые «странные слова».
-	AfterText = NSLOCTEXT("Chapter2", "VeraAfter", "Иди отдохни, а утром поговорим. Я расскажу всё, что знаю, обещаю.");
+	ChapterEndText = NSLOCTEXT("Chapter2", "VeraChapterEnd", "Да. Это мы у старой насосной. Там была наша полевая лаборатория. Ты знал дорогу через низину и водил нас за образцами.");
 
 	// Задание «Образцы из аномалий»: три образца — счётчик цели (событие «образец подобран»).
 	SamplesQuest.QuestId = Chapter2Ids::SamplesQuest;
 	SamplesQuest.Title = NSLOCTEXT("Quest", "SamplesTitle", "Образцы из аномалий");
 	// [214]
-	SamplesQuest.Description = NSLOCTEXT("Quest", "SamplesDescription",
-		"К востоку от лагеря есть отравленная низина: там когда-то разлилась какая-то химия, и с тех пор в ней растут аномальные образования. Нам нужны три образца.\n"
-		"Дышать там нельзя, поэтому возьмите дыхательный аппарат — воздуха в баллоне хватит ненадолго, следите за ним. И вот детектор: чем ближе образец, тем чаще он пищит.");
+	SamplesQuest.Description = NSLOCTEXT("Quest", "SamplesDescription", "К востоку от лагеря есть отравленная низина. Принеси оттуда три образца. Возьми дыхательный аппарат и следи за запасом воздуха. А это детектор: чем ближе образец, тем чаще он пищит.");
 	SamplesQuest.Type = EQuestType::Collect;
 	SamplesQuest.Kind = EQuestKind::Main; // сюжет главы 2
 	SamplesQuest.KillTargetTag = Chapter2Ids::SampleObjectiveTag;
@@ -71,7 +54,7 @@ AVeraNPC::AVeraNPC()
 	SamplesQuest.RewardMoney = 0.0f; // плата — расшифровка ноутбука
 	// [215], [229]
 	SamplesQuest.AcceptReplyText = NSLOCTEXT("Quest", "SamplesAccept", "Принесу.");
-	SamplesQuest.TurnInReplyText = NSLOCTEXT("Quest", "SamplesTurnIn", "По дороге сюда меня ждал человек Куратора. Он знал меня.");
+	SamplesQuest.TurnInReplyText = NSLOCTEXT("Quest", "SamplesTurnIn", "Человек Куратора узнал меня.");
 	SamplesQuest.GiverNpcTag = Chapter2Ids::VeraTag;
 	SamplesQuest.TurnInNpcTag = Chapter2Ids::VeraTag;
 }
@@ -182,7 +165,7 @@ void AVeraNPC::OnTalkClosed(APlayerCharacter* Player)
 		Chapter2->SetPhotoShown(false);
 		if (Stage == EVeraTalkStage::ChapterEnd)
 		{
-			Chapter2->StartChapterEnd(); // экран «Конец первой главы» и запись в сохранение
+			Chapter2->StartChapterEnd();
 		}
 	}
 }
@@ -214,28 +197,31 @@ void AVeraNPC::BuildTalkView(APlayerCharacter* Player, FNpcTalkView& OutView) co
 			OutView.Replica = LastFileText;
 			OutView.PrimaryLabel = LastFileReplyText;
 			break;
-		case EVeraTalkStage::ChapterEnd:
-			OutView.Replica = ChapterEndText;
-			break;
 		case EVeraTalkStage::After:
 		{
 			const UQuestComponent* Quests = Player ? Player->GetQuests() : nullptr;
 			const FQuest* Quest = Quests ? Quests->FindQuest(LastShift::QuestId) : nullptr;
-			if (!Quest || Quest->State == EQuestState::NotStarted)
+			if (Quest && Quest->State != EQuestState::NotStarted)
 			{
-				OutView.Replica = NSLOCTEXT("LastShift", "VeraOffer", "На снимке мы у старой насосной. Там была наша лаборатория, а ты водил меня в низину. В тот день кто-то забрал со склада три ящика с образцами. У нас даже бланка на вывоз не было. Ты вывел меня из низины и вернулся узнать, кто их забрал. Больше я тебя не видела, Сыч.\n\nРадиоузел записывал весь эфир. Включи резервное питание и послушай последнюю запись.");
-				OutView.PrimaryLabel = NSLOCTEXT("LastShift", "VeraAccept", "Проверю запись на насосной.");
+				OutView.Replica = Quest->State == EQuestState::TurnedIn
+					? NSLOCTEXT("LastShift", "VeraAfterRadio", "Старая переправа… Значит, туда ты отвёз третий ящик. Теперь хоть знаем, где искать.")
+					: NSLOCTEXT("LastShift", "VeraReminder", "Насосная стоит западнее базы бандитов. Держись края низины. Щит резервного питания рядом с радиоузлом.");
+				break;
 			}
-			else if (Quest->State == EQuestState::TurnedIn)
-			{
-				OutView.Replica = NSLOCTEXT("LastShift", "VeraAfterRadio", "Старая переправа… Значит, туда ты отвёз третий ящик. Теперь хоть знаем, где искать.");
-			}
-			else
-			{
-				OutView.Replica = NSLOCTEXT("LastShift", "VeraReminder", "Насосная стоит западнее базы бандитов. Держись края низины. Щит резервного питания рядом с радиоузлом.");
-			}
-			break;
 		}
+			[[fallthrough]];
+		case EVeraTalkStage::ChapterEnd:
+			OutView.Replica = ChapterEndText;
+			OutView.PrimaryLabel = NSLOCTEXT("LastShift", "StationQuestion", "Что там случилось?");
+			break;
+		case EVeraTalkStage::MissingCargo:
+			OutView.Replica = NSLOCTEXT("LastShift", "MissingCargo", "Когда мы вернулись из низины, на складе не хватало трёх ящиков с образцами. Ты проводил меня в лагерь, а сам пошёл обратно — хотел узнать, кто их забрал. В ту ночь ты в лагерь не вернулся.");
+			OutView.PrimaryLabel = NSLOCTEXT("LastShift", "CargoQuestion", "Как узнать, что было дальше?");
+			break;
+		case EVeraTalkStage::RadioLead:
+			OutView.Replica = NSLOCTEXT("LastShift", "VeraOffer", "На насосной мы записывали переговоры. Если ты вышел на связь, твой голос остался на записи. Станция западнее базы бандитов. Включи питание на щите у радиоузла и послушай последнюю запись. Возьми баллон: дорога идёт через низину.");
+			OutView.PrimaryLabel = NSLOCTEXT("LastShift", "VeraAccept", "Проверю запись на насосной.");
+			break;
 		default:
 			break; // Idle — реплика без повода
 	}
@@ -251,11 +237,26 @@ bool AVeraNPC::HandleTalkPrimary(APlayerCharacter* Player)
 	}
 	switch (Stage)
 	{
+		case EVeraTalkStage::ChapterEnd:
 		case EVeraTalkStage::After:
+			if (const FQuest* Quest = Quests->FindQuest(LastShift::QuestId);
+				Quest && Quest->State != EQuestState::NotStarted)
+			{
+				return true;
+			}
+			if (Chapter2) { Chapter2->StartChapterEnd(); }
+			Quests->OfferQuest(LastShift::MakeQuest());
+			Stage = EVeraTalkStage::MissingCargo;
+			return false;
+		case EVeraTalkStage::MissingCargo:
+			Stage = EVeraTalkStage::RadioLead;
+			return false;
+		case EVeraTalkStage::RadioLead:
 			if (Quests->AcceptQuest(LastShift::QuestId))
 			{
 				Quests->RemoveQuest(LastShift::Invitation);
 				Quests->SetTrackedQuest(LastShift::QuestId);
+				if (Chapter2) { Chapter2->SyncStoryState(); }
 				Player->RequestAutoSave(TEXT("Последняя смена: разговор с Верой"));
 			}
 			return true;

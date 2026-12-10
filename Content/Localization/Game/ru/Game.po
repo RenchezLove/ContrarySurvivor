@@ -1798,13 +1798,6 @@ msgctxt "Chapter2,DetectorLabel"
 msgid "Детектор"
 msgstr "Детектор"
 
-#. Key:	NextMorning
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(278)
-#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(278)
-msgctxt "LastShift,NextMorning"
-msgid "На следующее утро"
-msgstr "На следующее утро"
-
 #. Key:	TalkToVera
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(281)
 #: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(281)
@@ -1869,11 +1862,11 @@ msgid "Записка наёмника"
 msgstr "Записка наёмника"
 
 #. Key:	MercenaryNoteBody
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(313)
-#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(313)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(304)
+#: Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(304)
 msgctxt "Chapter2,MercenaryNoteBody"
-msgid "Сыч объявился у лагеря учёных. Брать только живым и целым: он мне нужен с головой, а не без неё.\nПамять ему отшибло, он не помнит, от кого бежал. Пусть так и остаётся: никаких разговоров с ним, про то, где он был раньше, — ни слова.\nУчёных пока не трогать. Они сами носят нам образцы, хоть и не знают об этом.\nФото прилагаю, чтобы не обознался.\n— К."
-msgstr "Сыч объявился у лагеря учёных. Брать только живым и целым: он мне нужен с головой, а не без неё.\nПамять ему отшибло, он не помнит, от кого бежал. Пусть так и остаётся: никаких разговоров с ним, про то, где он был раньше, — ни слова.\nУчёных пока не трогать. Они сами носят нам образцы, хоть и не знают об этом.\nФото прилагаю, чтобы не обознался.\n— К."
+msgid "Человек на фотографии объявился у лагеря учёных. Брать только живым и целым: он мне нужен с головой, а не без неё.\nПамять ему отшибло, он не помнит, от кого бежал. Пусть так и остаётся: никаких разговоров с ним, про то, где он был раньше, — ни слова.\nУчёных пока не трогать. Они сами носят нам образцы, хоть и не знают об этом.\nФото прилагаю, чтобы не обознался.\n— К."
+msgstr "Человек на фотографии объявился у лагеря учёных. Брать только живым и целым: он мне нужен с головой, а не без неё.\nПамять ему отшибло, он не помнит, от кого бежал. Пусть так и остаётся: никаких разговоров с ним, про то, где он был раньше, — ни слова.\nУчёных пока не трогать. Они сами носят нам образцы, хоть и не знают об этом.\nФото прилагаю, чтобы не обознался.\n— К."
 
 #. Key:	MercenaryNotePickup
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/Chapter2Settings.h(321)
@@ -1921,8 +1914,8 @@ msgstr "Последняя смена"
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(11)
 #: Source/ContrarySurvivor/Chapter2/LastShift.cpp(11)
 msgctxt "LastShift,Description"
-msgid "Со склада лаборатории Веры пропали три ящика с образцами. Сыч вернулся на насосную узнать, кто их забрал, и исчез. В дежурном радиоузле мог сохраниться его последний сеанс связи. Насосная стоит западнее базы бандитов, к северу от волчьего логова."
-msgstr "Со склада лаборатории Веры пропали три ящика с образцами. Сыч вернулся на насосную узнать, кто их забрал, и исчез. В дежурном радиоузле мог сохраниться его последний сеанс связи. Насосная стоит западнее базы бандитов, к северу от волчьего логова."
+msgid "Вера узнала на фотографии старую насосную. Со склада там пропали три ящика с образцами. Я вернулся узнать, кто их забрал. Нужно прослушать запись переговоров. Насосная западнее базы бандитов, к северу от волчьего логова."
+msgstr "Вера узнала на фотографии старую насосную. Со склада там пропали три ящика с образцами. Я вернулся узнать, кто их забрал. Нужно прослушать запись переговоров. Насосная западнее базы бандитов, к северу от волчьего логова."
 
 #. Key:	PowerObjective
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(20)
@@ -1963,8 +1956,8 @@ msgstr "Включить резервное питание"
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/LastShift.cpp(50)
 #: Source/ContrarySurvivor/Chapter2/LastShift.cpp(50)
 msgctxt "LastShift,Transmission"
-msgid "«Это Сыч. Вера вышла из низины. Третий ящик оставил под настилом у старой переправы. Если не вернусь, ищите там».\n\nЯ узнал свой голос."
-msgstr "«Это Сыч. Вера вышла из низины. Третий ящик оставил под настилом у старой переправы. Если не вернусь, ищите там».\n\nЯ узнал свой голос."
+msgid "«Вера вышла из низины. Третий ящик оставил под настилом у старой переправы. Если не вернусь, ищите там».\n\nЯ узнал свой голос."
+msgstr "«Вера вышла из низины. Третий ящик оставил под настилом у старой переправы. Если не вернусь, ищите там».\n\nЯ узнал свой голос."
 
 #. Key:	MercenaryCorpseName
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/MercenaryEncounter.cpp(239)
@@ -2012,8 +2005,8 @@ msgstr "Попробуй."
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/StoryNoteItem.cpp(18)
 #: Source/ContrarySurvivor/Chapter2/StoryNoteItem.cpp(18)
 msgctxt "LastShift,NoteTitle"
-msgid "Запись Сыча с насосной"
-msgstr "Запись Сыча с насосной"
+msgid "Запись с насосной"
+msgstr "Запись с насосной"
 
 #. Key:	VeraName
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(15)
@@ -2040,15 +2033,15 @@ msgstr "Поговорить с Верой"
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(20)
 #: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(20)
 msgctxt "Chapter2,VeraIdle"
-msgid "Простите, я занята: приборы с самого утра показывают что-то странное. Если у вас нет ко мне дела, не отвлекайте меня."
-msgstr "Простите, я занята: приборы с самого утра показывают что-то странное. Если у вас нет ко мне дела, не отвлекайте меня."
+msgid "Прости, я занята. Приборы с самого утра дают странные показания."
+msgstr "Прости, я занята. Приборы с самого утра дают странные показания."
 
 #. Key:	VeraOffer
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(226)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(226)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(222)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(222)
 msgctxt "LastShift,VeraOffer"
-msgid "На снимке мы у старой насосной. Там была наша лаборатория, а ты водил меня в низину. В тот день кто-то забрал со склада три ящика с образцами. У нас даже бланка на вывоз не было. Ты вывел меня из низины и вернулся узнать, кто их забрал. Больше я тебя не видела, Сыч.\n\nРадиоузел записывал весь эфир. Включи резервное питание и послушай последнюю запись."
-msgstr "На снимке мы у старой насосной. Там была наша лаборатория, а ты водил меня в низину. В тот день кто-то забрал со склада три ящика с образцами. У нас даже бланка на вывоз не было. Ты вывел меня из низины и вернулся узнать, кто их забрал. Больше я тебя не видела, Сыч.\n\nРадиоузел записывал весь эфир. Включи резервное питание и послушай последнюю запись."
+msgid "На насосной мы записывали переговоры. Если ты вышел на связь, твой голос остался на записи. Станция западнее базы бандитов. Включи питание на щите у радиоузла и послушай последнюю запись. Возьми баллон: дорога идёт через низину."
+msgstr "На насосной мы записывали переговоры. Если ты вышел на связь, твой голос остался на записи. Станция западнее базы бандитов. Включи питание на щите у радиоузла и послушай последнюю запись. Возьми баллон: дорога идёт через низину."
 
 #. Key:	VeraAccept
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(227)
@@ -2072,11 +2065,11 @@ msgid "Насосная стоит западнее базы бандитов. �
 msgstr "Насосная стоит западнее базы бандитов. Держись края низины. Щит резервного питания рядом с радиоузлом."
 
 #. Key:	VeraDeal
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(24)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(24)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(23)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(23)
 msgctxt "Chapter2,VeraDeal"
-msgid "Так это вы принесли ноутбук. Я Вера, руковожу этим лагерем. Защиту на нём ставили серьёзные люди, но мы её вскроем.\nТолько у меня к вам встречная просьба: людей мало, а работы много. Поможете нам — а мы за это расшифруем ноутбук. Договорились?"
-msgstr "Так это вы принесли ноутбук. Я Вера, руковожу этим лагерем. Защиту на нём ставили серьёзные люди, но мы её вскроем.\nТолько у меня к вам встречная просьба: людей мало, а работы много. Поможете нам — а мы за это расшифруем ноутбук. Договорились?"
+msgid "Ты принёс ноутбук? Я Вера, руковожу лагерем. Мы попробуем его расшифровать. Пока мы работаем, поможешь мне собрать образцы?"
+msgstr "Ты принёс ноутбук? Я Вера, руковожу лагерем. Мы попробуем его расшифровать. Пока мы работаем, поможешь мне собрать образцы?"
 
 #. Key:	VeraDealReply
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(27)
@@ -2086,32 +2079,32 @@ msgid "Договорились."
 msgstr "Договорились."
 
 #. Key:	VeraActive
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(30)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(30)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(27)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(27)
 msgctxt "Chapter2,VeraActive"
-msgid "Образцы в низине, к востоку от лагеря. Если воздух кончится — возвращайтесь в лагерь, мы заправим баллон."
-msgstr "Образцы в низине, к востоку от лагеря. Если воздух кончится — возвращайтесь в лагерь, мы заправим баллон."
+msgid "Низина к востоку от лагеря. Если воздух на исходе, возвращайся. Здесь заправят баллон."
+msgstr "Низина к востоку от лагеря. Если воздух на исходе, возвращайся. Здесь заправят баллон."
 
 #. Key:	VeraWaitMercenary
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(34)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(34)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(30)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(30)
 msgctxt "Chapter2,VeraWaitMercenary"
-msgid "Образцы у вас? Хорошо. Но мне передали, что на дороге из низины вас кто-то ждёт. Будьте осторожны."
-msgstr "Образцы у вас? Хорошо. Но мне передали, что на дороге из низины вас кто-то ждёт. Будьте осторожны."
+msgid "Образцы при тебе? Хорошо. Мне передали, что на дороге из низины тебя кто-то ждёт. Будь осторожен."
+msgstr "Образцы при тебе? Хорошо. Мне передали, что на дороге из низины тебя кто-то ждёт. Будь осторожен."
 
 #. Key:	VeraSamples
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(38)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(38)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(33)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(33)
 msgctxt "Chapter2,VeraSamples"
-msgid "Три образца… Отлично. А пока вы ходили, мы вскрыли ноутбук. Бандиты возили для Куратора ящики. В ящиках были такие же образцы, как эти.\nКому-то очень нужно то, что растёт в аномалиях. И, кажется, вы как-то с этим связаны."
-msgstr "Три образца… Отлично. А пока вы ходили, мы вскрыли ноутбук. Бандиты возили для Куратора ящики. В ящиках были такие же образцы, как эти.\nКому-то очень нужно то, что растёт в аномалиях. И, кажется, вы как-то с этим связаны."
+msgid "Спасибо за образцы. Мы расшифровали ноутбук. Судя по списку грузов, бандиты возили Куратору такие же образцы. Целыми ящиками."
+msgstr "Спасибо за образцы. Мы расшифровали ноутбук. Судя по списку грузов, бандиты возили Куратору такие же образцы. Целыми ящиками."
 
 #. Key:	VeraLastFile
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(41)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(41)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(34)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(34)
 msgctxt "Chapter2,VeraLastFile"
-msgid "Значит, они знают вас лучше, чем вы сами. Тогда вам нужно это увидеть: мы вскрыли последний файл ноутбука."
-msgstr "Значит, они знают вас лучше, чем вы сами. Тогда вам нужно это увидеть: мы вскрыли последний файл ноутбука."
+msgid "Тогда взгляни на последнюю фотографию из ноутбука. Узнаёшь кого-нибудь?"
+msgstr "Тогда взгляни на последнюю фотографию из ноутбука. Узнаёшь кого-нибудь?"
 
 #. Key:	VeraLastFileReply
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(43)
@@ -2121,18 +2114,11 @@ msgid "Это же я. А рядом… ты?"
 msgstr "Это же я. А рядом… ты?"
 
 #. Key:	VeraChapterEnd
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(46)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(46)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(36)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(36)
 msgctxt "Chapter2,VeraChapterEnd"
-msgid "Да, это я. Мы давно знакомы, только ты этого не помнишь. Прости, что молчала: боялась, что правда сделает только хуже.\nИди отдохни, а утром поговорим. Я расскажу всё, что знаю, обещаю."
-msgstr "Да, это я. Мы давно знакомы, только ты этого не помнишь. Прости, что молчала: боялась, что правда сделает только хуже.\nИди отдохни, а утром поговорим. Я расскажу всё, что знаю, обещаю."
-
-#. Key:	VeraAfter
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(51)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(51)
-msgctxt "Chapter2,VeraAfter"
-msgid "Иди отдохни, а утром поговорим. Я расскажу всё, что знаю, обещаю."
-msgstr "Иди отдохни, а утром поговорим. Я расскажу всё, что знаю, обещаю."
+msgid "Да. Это мы у старой насосной. Там была наша полевая лаборатория. Ты знал дорогу через низину и водил нас за образцами."
+msgstr "Да. Это мы у старой насосной. Там была наша полевая лаборатория. Ты знал дорогу через низину и водил нас за образцами."
 
 #. Key:	SamplesTitle
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(55)
@@ -2142,11 +2128,11 @@ msgid "Образцы из аномалий"
 msgstr "Образцы из аномалий"
 
 #. Key:	SamplesDescription
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(57)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(57)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(42)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(42)
 msgctxt "Quest,SamplesDescription"
-msgid "К востоку от лагеря есть отравленная низина: там когда-то разлилась какая-то химия, и с тех пор в ней растут аномальные образования. Нам нужны три образца.\nДышать там нельзя, поэтому возьмите дыхательный аппарат — воздуха в баллоне хватит ненадолго, следите за ним. И вот детектор: чем ближе образец, тем чаще он пищит."
-msgstr "К востоку от лагеря есть отравленная низина: там когда-то разлилась какая-то химия, и с тех пор в ней растут аномальные образования. Нам нужны три образца.\nДышать там нельзя, поэтому возьмите дыхательный аппарат — воздуха в баллоне хватит ненадолго, следите за ним. И вот детектор: чем ближе образец, тем чаще он пищит."
+msgid "К востоку от лагеря есть отравленная низина. Принеси оттуда три образца. Возьми дыхательный аппарат и следи за запасом воздуха. А это детектор: чем ближе образец, тем чаще он пищит."
+msgstr "К востоку от лагеря есть отравленная низина. Принеси оттуда три образца. Возьми дыхательный аппарат и следи за запасом воздуха. А это детектор: чем ближе образец, тем чаще он пищит."
 
 #. Key:	SamplesObjectiveLabel
 #. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(64)
@@ -2177,11 +2163,11 @@ msgid "Принесу."
 msgstr "Принесу."
 
 #. Key:	SamplesTurnIn
-#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(74)
-#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(74)
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(57)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(57)
 msgctxt "Quest,SamplesTurnIn"
-msgid "По дороге сюда меня ждал человек Куратора. Он знал меня."
-msgstr "По дороге сюда меня ждал человек Куратора. Он знал меня."
+msgid "Человек Куратора узнал меня."
+msgstr "Человек Куратора узнал меня."
 
 #. Key:	BanditCorpseName
 #. SourceLocation:	Source/ContrarySurvivor/Characters/EnemyCharacter.cpp(31)
@@ -4415,4 +4401,25 @@ msgstr "Армейский бронежилет"
 msgctxt "Items,MilitaryT4Trousers"
 msgid "Армейские брюки"
 msgstr "Армейские брюки"
+
+#. Key:	StationQuestion
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(215)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(215)
+msgctxt "LastShift,StationQuestion"
+msgid "Что там случилось?"
+msgstr "Что там случилось?"
+
+#. Key:	MissingCargo
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(218)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(218)
+msgctxt "LastShift,MissingCargo"
+msgid "Когда мы вернулись из низины, на складе не хватало трёх ящиков с образцами. Ты проводил меня в лагерь, а сам пошёл обратно — хотел узнать, кто их забрал. В ту ночь ты в лагерь не вернулся."
+msgstr "Когда мы вернулись из низины, на складе не хватало трёх ящиков с образцами. Ты проводил меня в лагерь, а сам пошёл обратно — хотел узнать, кто их забрал. В ту ночь ты в лагерь не вернулся."
+
+#. Key:	CargoQuestion
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(219)
+#: Source/ContrarySurvivor/Chapter2/VeraNPC.cpp(219)
+msgctxt "LastShift,CargoQuestion"
+msgid "Как узнать, что было дальше?"
+msgstr "Как узнать, что было дальше?"
 

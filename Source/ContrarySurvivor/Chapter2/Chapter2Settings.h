@@ -223,12 +223,6 @@ public:
 		DisplayName = "Шрифт записки (пусто — наклонный обычный)"))
 	TSoftObjectPtr<UObject> NoteFont;
 
-	// --- Экран конца главы ---
-
-	UPROPERTY(config, EditAnywhere, Category = "Конец главы", meta = (ClampMin = "1.0", DisplayPriority = "1",
-		DisplayName = "Сколько секунд виден экран конца главы"))
-	float ChapterEndCardSeconds = 7.0f;
-
 	// --- Шкалы на экране ---
 
 	// Верх-центр экрана. Смещение — в точках раскладки 1920x1080 (правка Рината 25.10 вечер:
@@ -274,9 +268,6 @@ public:
 	UPROPERTY(config, EditAnywhere, Category = "Надписи", meta = (DisplayName = "[225] Надпись на детекторе"))
 	FText DetectorLabelText = NSLOCTEXT("Chapter2", "DetectorLabel", "Детектор");
 
-	UPROPERTY(config, EditAnywhere, Category = "Надписи", meta = (DisplayName = "[253] Экран конца главы"))
-	FText ChapterEndText = NSLOCTEXT("LastShift", "NextMorning", "На следующее утро");
-
 	UPROPERTY(config, EditAnywhere, Category = "Надписи", meta = (DisplayName = "[230] Цель: учёный передал героя Вере"))
 	FText TalkToVeraText = NSLOCTEXT("Chapter2", "TalkToVera", "Поговорить с Верой");
 
@@ -311,7 +302,7 @@ public:
 
 	UPROPERTY(config, EditAnywhere, Category = "Надписи", meta = (MultiLine = "true", DisplayName = "[239] Текст записки наёмника"))
 	FText MercenaryNoteBodyText = NSLOCTEXT("Chapter2", "MercenaryNoteBody",
-		"Сыч объявился у лагеря учёных. Брать только живым и целым: он мне нужен с головой, а не без неё.\n"
+		"Человек на фотографии объявился у лагеря учёных. Брать только живым и целым: он мне нужен с головой, а не без неё.\n"
 		"Память ему отшибло, он не помнит, от кого бежал. Пусть так и остаётся: никаких разговоров с ним, про то, где он был раньше, — ни слова.\n"
 		"Учёных пока не трогать. Они сами носят нам образцы, хоть и не знают об этом.\n"
 		"Фото прилагаю, чтобы не обознался.\n"

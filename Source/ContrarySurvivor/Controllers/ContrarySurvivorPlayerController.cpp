@@ -3949,7 +3949,7 @@ void AContrarySurvivorPlayerController::UpdateNearbyInteractable()
 	{
 		UCorpseLootComponent* Corpse = Ptr.Get();
 		AActor* CorpseOwner = Corpse ? Corpse->GetOwner() : nullptr;
-		if (!Corpse || !IsValid(CorpseOwner) || Corpse->GetWorld() != World || !Corpse->HasLoot())
+		if (!Corpse || !IsValid(CorpseOwner) || Corpse->GetWorld() != World || !Corpse->CanOpenSearch())
 		{
 			continue;
 		}

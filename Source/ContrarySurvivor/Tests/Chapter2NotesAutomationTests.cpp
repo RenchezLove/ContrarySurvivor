@@ -486,7 +486,7 @@ bool FChapter2PdaNotesTabTest::RunTest(const FString& Parameters)
 	const UChapter2Settings* S = UChapter2Settings::Get();
 	TestEqual(TEXT("[237] вкладка"), S->NotesTabText.ToString(), FString(TEXT("Заметки")));
 	TestEqual(TEXT("[238] название записки"), S->MercenaryNoteTitleText.ToString(), FString(TEXT("Записка наёмника")));
-	TestTrue(TEXT("[239] начало"), S->MercenaryNoteBodyText.ToString().StartsWith(TEXT("Сыч объявился у лагеря учёных.")));
+	TestTrue(TEXT("[239] начало"), S->MercenaryNoteBodyText.ToString().StartsWith(TEXT("Человек на фотографии объявился у лагеря учёных.")));
 	TestTrue(TEXT("[239] конец"), S->MercenaryNoteBodyText.ToString().EndsWith(TEXT("Фото прилагаю, чтобы не обознался.\n— К.")));
 	// Свободная для текста область картинки записки note_mercenary_v3 (решение лида 26.10): 7 %, 31 %, 7 %, 6 %.
 	TestTrue(TEXT("Отступы текста записки по умолчанию — под свободную область картинки"),

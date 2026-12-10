@@ -603,7 +603,7 @@ FString GetChapter2DebugPointLabel(EChapter2DebugPoint Point)
 		case EChapter2DebugPoint::MercenaryDefeated: return TEXT("Глава 2: наёмник побеждён (сдать задание Вере)");
 		case EChapter2DebugPoint::PumpInvitation:      return TEXT("Расспросить Веру о фотографии");
 		case EChapter2DebugPoint::PumpPowerOff:        return TEXT("Включить питание на насосной");
-		case EChapter2DebugPoint::PumpPowerOn:         return TEXT("Прослушать запись Сыча");
+		case EChapter2DebugPoint::PumpPowerOn:         return TEXT("Прослушать запись с насосной");
 		case EChapter2DebugPoint::PumpRecordingHeard:  return TEXT("После прослушивания — запись в КПК");
 	}
 	return FString();

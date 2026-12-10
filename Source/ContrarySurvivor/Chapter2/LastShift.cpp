@@ -8,7 +8,7 @@ namespace LastShift
 		FQuest Quest;
 		Quest.QuestId = QuestId;
 		Quest.Title = NSLOCTEXT("LastShift", "Title", "Последняя смена");
-		Quest.Description = NSLOCTEXT("LastShift", "Description", "Со склада лаборатории Веры пропали три ящика с образцами. Сыч вернулся на насосную узнать, кто их забрал, и исчез. В дежурном радиоузле мог сохраниться его последний сеанс связи. Насосная стоит западнее базы бандитов, к северу от волчьего логова.");
+		Quest.Description = NSLOCTEXT("LastShift", "Description", "Вера узнала на фотографии старую насосную. Со склада там пропали три ящика с образцами. Я вернулся узнать, кто их забрал. Нужно прослушать запись переговоров. Насосная западнее базы бандитов, к северу от волчьего логова.");
 		Quest.Kind = EQuestKind::Main;
 		Quest.Type = EQuestType::Deliver;
 		Quest.KillTargetTag = Generator;
@@ -47,6 +47,6 @@ namespace LastShift
 
 	FText Transmission()
 	{
-		return NSLOCTEXT("LastShift", "Transmission", "«Это Сыч. Вера вышла из низины. Третий ящик оставил под настилом у старой переправы. Если не вернусь, ищите там».\n\nЯ узнал свой голос.");
+		return NSLOCTEXT("LastShift", "Transmission", "«Вера вышла из низины. Третий ящик оставил под настилом у старой переправы. Если не вернусь, ищите там».\n\nЯ узнал свой голос.");
 	}
 }

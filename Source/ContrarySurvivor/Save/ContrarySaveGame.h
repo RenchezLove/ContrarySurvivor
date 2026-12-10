@@ -64,6 +64,19 @@ struct FSavedInventoryEntry
 	int32 WeaponReserveAmmo = -1;
 };
 
+USTRUCT()
+struct FSavedLootCrate
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	bool bRemoved = false;
+	UPROPERTY()
+	float Money = 0.f;
+	UPROPERTY()
+	TArray<FSavedInventoryEntry> Items;
+};
+
 // Какое оружие было в руках на момент записи (10.10.2026, два слота огнестрела). Unknown —
 // сохранение записано до этого поля: при загрузке оружие в руках не трогается.
 UENUM()
@@ -175,6 +188,9 @@ public:
 	// удержание, а снимок состояния, как рюкзак.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Inventory")
 	TArray<FSavedInventoryEntry> StashEntries;
+
+	UPROPERTY()
+	TMap<FName, FSavedLootCrate> LootCrates;
 
 	// --- Журнал квестов (Б3) ---
 	// Полный снимок FQuest (не только id/состояние): OfferQuest добавляет квест в журнал, только

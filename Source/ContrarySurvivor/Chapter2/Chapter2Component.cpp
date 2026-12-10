@@ -235,16 +235,6 @@ void UChapter2Component::Step(float Dt, const FEnv& Env)
 		BeepTimer = 0.0f;
 	}
 
-	// Экран конца главы.
-	if (ChapterEndCardRemaining > 0.0f)
-	{
-		ChapterEndCardRemaining -= FMath::Max(0.0f, Dt);
-		if (ChapterEndCardRemaining <= 0.0f)
-		{
-			ChapterEndCardRemaining = 0.0f;
-			FinishChapterEndCard();
-		}
-	}
 }
 
 float UChapter2Component::GetAirFraction() const
@@ -497,15 +487,22 @@ void UChapter2Component::SyncStoryState()
 	// 2) Цель задания образцов — по числу образцов низин уровня.
 	SyncSamplesTarget();
 
-	// 3) Снаряжение учёных: в сумке, пока задание идёт; сдано — Вера забирает его обратно.
+	// Баллон снова нужен на дороге к насосной. Детектор выдаётся только для сбора образцов.
 	Samples = FindSamplesQuest(); // журнал мог поменяться выше
-	if (bApparatusGiven && Samples && Samples->State == EQuestState::TurnedIn)
+	const FQuest* PumpNow = Quests->FindQuest(LastShift::QuestId);
+	const bool bPumpTank = PumpNow && PumpNow->State != EQuestState::NotStarted;
+	if (bPumpTank)
+	{
+		GiveApparatus(); // также восстанавливает баллон старых сохранений и этапов отладки
+	}
+	else if (bApparatusGiven && Samples && Samples->State == EQuestState::TurnedIn)
 	{
 		bApparatusGiven = false;
 		bMaskOn = false;
 		UE_LOG(LogQA, Display, TEXT("QA: chapter2 задание сдано — Вера забрала баллон и детектор"));
 	}
-	SyncGearInBag(bApparatusGiven && Samples && UQuestComponent::IsInActivePhase(*Samples));
+	const bool bWantDetector = bApparatusGiven && Samples && UQuestComponent::IsInActivePhase(*Samples);
+	SyncGearInBag(bWantDetector || bPumpTank, bWantDetector);
 
 	// 4) Аномальные образования в сумке — столько, сколько собрано; сдано — Вера их забрала.
 	SyncFormationsInBag();
@@ -544,7 +541,7 @@ int32 UChapter2Component::CountGearInBag() const
 	return Count;
 }
 
-void UChapter2Component::SyncGearInBag(bool bWant)
+void UChapter2Component::SyncGearInBag(bool bWantTank, bool bWantDetector)
 {
 	APlayerCharacter* Player = GetPlayer();
 	UInventoryComponent* Inventory = Player ? Player->GetInventory() : nullptr;
@@ -562,18 +559,18 @@ void UChapter2Component::SyncGearInBag(bool bWant)
 		{
 			continue;
 		}
-		if (!bWant)
+		const bool bAir = Item->ItemName.Equals(Chapter2Ids::AirTankKey, ESearchCase::CaseSensitive);
+		if (!(bAir ? bWantTank : bWantDetector))
 		{
 			// Сюжет забирает своё — мимо запрета «выбросить нельзя».
 			Inventory->RemoveItem(Item);
 			Item->Destroy();
 			continue;
 		}
-		const bool bAir = Item->ItemName.Equals(Chapter2Ids::AirTankKey, ESearchCase::CaseSensitive);
 		bHasAir |= bAir;
 		bHasDetector |= !bAir;
 	}
-	if (!bWant)
+	if (!bWantTank && !bWantDetector)
 	{
 		return;
 	}
@@ -582,7 +579,7 @@ void UChapter2Component::SyncGearInBag(bool bWant)
 	for (const TCHAR* Key : { Chapter2Ids::AirTankKey, Chapter2Ids::DetectorKey })
 	{
 		const bool bAir = (Key == Chapter2Ids::AirTankKey);
-		if (bAir ? bHasAir : bHasDetector)
+		if (bAir ? (!bWantTank || bHasAir) : (!bWantDetector || bHasDetector))
 		{
 			continue;
 		}
@@ -752,17 +749,12 @@ void UChapter2Component::StartChapterEnd()
 	}
 	bChapterEndShown = true;
 	NotePhotoSeen(); // фото из ноутбука показано в разговоре — оно в «Заметках»
-	ChapterEndCardRemaining = FMath::Max(1.0f, UChapter2Settings::Get()->ChapterEndCardSeconds);
+	SyncStoryState();
 	UE_LOG(LogQA, Display, TEXT("QA: chapter2 конец главы"));
 	if (APlayerCharacter* Player = GetPlayer())
 	{
 		Player->RequestAutoSave(TEXT("конец главы"));
 	}
-}
-
-void UChapter2Component::FinishChapterEndCard()
-{
-	SyncStoryState();
 }
 
 AActor* UChapter2Component::GetPumpInteraction() const
@@ -874,6 +866,13 @@ void UChapter2Component::RestoreFromSave(const UContrarySaveGame* Save)
 	PickedSamples = Save->Chapter2PickedSamples;
 	bMercenaryDefeated = Save->bChapter2MercenaryDefeated;
 	bChapterEndShown = Save->bChapter2EndShown;
+	if (UQuestComponent* Quests = GetQuests())
+	{
+		if (Quests->FindQuest(LastShift::QuestId))
+		{
+			Quests->OfferQuest(LastShift::MakeQuest());
+		}
+	}
 	Notes = Save->StoryNotes;
 	// Сохранение записано до заметок (или наёмник побеждён, а тело с запиской уже исчезло —
 	// тела в сохранение не пишутся): записка всё равно у героя, фото — после конца главы.
@@ -890,7 +889,6 @@ void UChapter2Component::RestoreFromSave(const UContrarySaveGame* Save)
 	bWasInRefill = false;
 	DamageAccum = 0.0f;
 	bPhotoShown = false;
-	ChapterEndCardRemaining = 0.0f;
 	RefreshSampleActors();
 }
 
@@ -912,7 +910,6 @@ void UChapter2Component::ResetForNewGame()
 	bDetectorShown = false;
 	LocatorSecondsWithoutPickup = 0.0f;
 	bPhotoShown = false;
-	ChapterEndCardRemaining = 0.0f;
 	ResetMercenaryEncounters();
 	RefreshSampleActors();
 }
