@@ -4395,3 +4395,24 @@ msgctxt "LootCrate,SearchTitle"
 msgid "Обыск ящика"
 msgstr "Search crate"
 
+#. Key:	MilitaryT4Helmet
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t4_head.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t4_head.DisplayText
+msgctxt "Items,MilitaryT4Helmet"
+msgid "Армейский шлем"
+msgstr "Military helmet"
+
+#. Key:	MilitaryT4Vest
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t4_torso.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t4_torso.DisplayText
+msgctxt "Items,MilitaryT4Vest"
+msgid "Армейский бронежилет"
+msgstr "Military body armor"
+
+#. Key:	MilitaryT4Trousers
+#. SourceLocation:	/Game/Data/DT_Items.DT_Items.armor_t4_pants.DisplayText
+#: /Game/Data/DT_Items.DT_Items.armor_t4_pants.DisplayText
+msgctxt "Items,MilitaryT4Trousers"
+msgid "Армейские брюки"
+msgstr "Military trousers"
+
