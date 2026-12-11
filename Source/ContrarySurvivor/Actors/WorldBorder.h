@@ -90,6 +90,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WorldBorder", meta = (DisplayName = "Отступ стены от края", ClampMin = "0.0", UIMin = "0.0", DisplayPriority = "4"))
 	float WallOffset = 0.0f;
 
+	/** Сдвиг всего прямоугольника коллизии по локальным X и Y, в сантиметрах. Туман остаётся на месте. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WorldBorder", meta = (DisplayName = "Смещение центра стен", Units = "cm", DisplayAfter = "WallOffset"))
+	FVector2D WallCenterOffset = FVector2D::ZeroVector;
+
 	// Высота размещения горизонтальной полосы над землёй (уровнем актора), см. Дефолт ~120 —
 	// уровень пояса персонажа: игрок у края зоны «входит в туман», а не идёт под ним.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WorldBorder", meta = (ClampMin = "0.0", DisplayPriority = "5"))

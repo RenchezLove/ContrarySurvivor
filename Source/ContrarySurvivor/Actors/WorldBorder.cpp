@@ -200,7 +200,7 @@ void AWorldBorder::RebuildBorder()
 	{
 		if (Def.Wall)
 		{
-			Def.Wall->SetRelativeLocation(Def.Loc);
+			Def.Wall->SetRelativeLocation(Def.Loc + FVector(WallCenterOffset.X, WallCenterOffset.Y, 0.0));
 			Def.Wall->SetBoxExtent(Def.Extent, /*bUpdateOverlaps=*/false);
 		}
 	}
