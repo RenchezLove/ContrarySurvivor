@@ -34,9 +34,9 @@ struct FAnomalyFormationPointOverride
  *  - UHT складывает список в метаданные класса через пробел (EpicGames.UHT, UhtClass.cs:718,
  *    UhtMetaData.cs:463), движок читает его разбиением по пробелу (Class.cpp:6949-6955) —
  *    поэтому в именах разделов нет пробелов, вместо них «_»;
- *  - панель ставит эти разделы первыми среди обычных (ObjectPropertyNode.cpp:582-589), а
- *    «Transform» стоит выше всех обычных всегда (ECategoryPriority::Transform,
- *    ActorDetails.cpp:483, SceneComponentDetails.cpp:170) — значит, наши разделы сразу под ним;
+ *  - для компонентов метаданные задают порядок среди обычных разделов. Для самого актора
+ *    FToxicZoneDetails дополнительно поднимает настройки низины выше Transform и остальных
+ *    разделов движка в панели экземпляра, в том числе у наследников Blueprint;
  *  - чертёж наследует список от класса при сборке (BlueprintEditorUtils.cpp:1400-1402);
  *  - «_» в имени раздела панель показывает пробелом (FName::NameToDisplayString через
  *    FObjectEditorUtils::GetCategoryText, ObjectEditorUtils.cpp:33).

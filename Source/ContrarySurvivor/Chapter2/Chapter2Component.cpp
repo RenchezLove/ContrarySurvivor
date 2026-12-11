@@ -28,6 +28,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundBase.h"
+#include "Sound/SoundAttenuation.h"
 #include "TimerManager.h"
 #include "Components/AudioComponent.h"
 #include "UObject/ConstructorHelpers.h"
@@ -39,6 +40,12 @@ UChapter2Component::UChapter2Component()
 	PumpRecording = Recording.Object;
 	static ConstructorHelpers::FObjectFinder<USoundBase> Startup(TEXT("/Game/Audio/Story/PumpGeneratorStartup.PumpGeneratorStartup"));
 	PumpStartupSound = Startup.Object;
+	static ConstructorHelpers::FObjectFinder<USoundBase> Idle(TEXT("/Game/Audio/Story/PumpGeneratorIdle.PumpGeneratorIdle"));
+	PumpIdleSound = Idle.Object;
+	PumpIdleAttenuation = CreateDefaultSubobject<USoundAttenuation>(TEXT("PumpIdleDirection"));
+	// Use the emitter for stereo direction and the hero's position for distance in our top-down view.
+	PumpIdleAttenuation->Attenuation.bAttenuate = false;
+	PumpIdleAttenuation->Attenuation.bSpatialize = true;
 	PrimaryComponentTick.bCanEverTick = true;
 	PrimaryComponentTick.bStartWithTickEnabled = true;
 	// Правила считаются по секундам: десяти раз в секунду хватает и писку, и шкалам.
@@ -60,6 +67,7 @@ void UChapter2Component::BeginPlay()
 void UChapter2Component::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	StopPumpStartup();
+	StopPumpIdle();
 	Super::EndPlay(EndPlayReason);
 }
 
@@ -67,6 +75,10 @@ void UChapter2Component::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	Step(DeltaTime, GatherEnv());
+	if (UAudioComponent* Audio = PumpIdleAudio.Get())
+	{
+		Audio->SetVolumeMultiplier(GetPumpIdleVolume(GetPumpIdleRemaining()));
+	}
 
 	// Подбор касанием и расчётом: если герой уже стоял в образце, когда тот появился, событие
 	// входа в сферу не придёт — поэтому касание проверяется и здесь.
@@ -869,6 +881,42 @@ void UChapter2Component::StopPumpStartup()
 	PumpStartupAudio.Reset();
 }
 
+float UChapter2Component::GetPumpIdleRemaining() const
+{
+	const UWorld* World = GetWorld();
+	return World ? FMath::Max(0.f, World->GetTimerManager().GetTimerRemaining(PumpIdleTimer)) : 0.f;
+}
+
+float UChapter2Component::GetPumpIdleVolume(float Remaining) const
+{
+	const APlayerCharacter* Player = GetPlayer();
+	const AActor* Generator = PumpGenerator.Get();
+	if (!Player || !Generator) { return 0.f; }
+	const float Distance = FVector::Dist(Player->GetActorLocation(), Generator->GetActorLocation());
+	return UContrarySurvivorGameUserSettings::GetEffectsVolumeSafe() * LastShift::IdleGain(Distance, Remaining);
+}
+
+void UChapter2Component::StartPumpIdle(float Remaining)
+{
+	StopPumpIdle();
+	UWorld* World = GetWorld();
+	if (!World || !PumpGenerator.IsValid() || !FMath::IsFinite(Remaining) || Remaining <= 0.f) { return; }
+	Remaining = FMath::Min(Remaining, LastShift::IdleDuration);
+	World->GetTimerManager().SetTimer(PumpIdleTimer, this, &UChapter2Component::StopPumpIdle, Remaining, false);
+	if (PumpIdleSound)
+	{
+		PumpIdleAudio = UGameplayStatics::SpawnSoundAtLocation(this, PumpIdleSound, PumpGenerator->GetActorLocation(),
+			FRotator::ZeroRotator, FMath::Max(0.0001f, GetPumpIdleVolume(Remaining)), 1.f, 0.f, PumpIdleAttenuation);
+	}
+}
+
+void UChapter2Component::StopPumpIdle()
+{
+	if (UWorld* World = GetWorld()) { World->GetTimerManager().ClearTimer(PumpIdleTimer); }
+	if (UAudioComponent* Audio = PumpIdleAudio.Get()) { Audio->Stop(); }
+	PumpIdleAudio.Reset();
+}
+
 void UChapter2Component::FinishPumpStartup()
 {
 	UQuestComponent* Quests = GetQuests();
@@ -879,6 +927,7 @@ void UChapter2Component::FinishPumpStartup()
 		StopPumpStartup();
 		return;
 	}
+	StartPumpIdle(LastShift::IdleDuration);
 	Quests->NotifyObjectiveEvent(LastShift::Generator);
 	if (UAnalyticsSubsystem* Analytics = UAnalyticsSubsystem::Get(this))
 	{
@@ -927,6 +976,7 @@ void UChapter2Component::WriteToSave(UContrarySaveGame* Save) const
 	Save->bChapter2MaskOn = bMaskOn;
 	Save->Chapter2AirSeconds = AirSeconds;
 	Save->PumpStartupRemaining = GetPumpStartupRemaining();
+	Save->PumpIdleRemaining = GetPumpIdleRemaining();
 	Save->Chapter2PickedSamples = PickedSamples;
 	Save->Chapter2PickedRoadFormations = PickedRoadFormations;
 	Save->bChapter2MercenaryDefeated = bMercenaryDefeated;
@@ -950,6 +1000,7 @@ void UChapter2Component::RestoreFromSave(const UContrarySaveGame* Save)
 	bMercenaryDefeated = Save->bChapter2MercenaryDefeated;
 	bChapterEndShown = Save->bChapter2EndShown;
 	StopPumpStartup();
+	StopPumpIdle();
 	if (UQuestComponent* Quests = GetQuests())
 	{
 		if (const FQuest* Pump = Quests->FindQuest(LastShift::QuestId))
@@ -957,6 +1008,10 @@ void UChapter2Component::RestoreFromSave(const UContrarySaveGame* Save)
 			if (Pump->State == EQuestState::Active && FMath::IsFinite(Save->PumpStartupRemaining))
 			{
 				StartPumpStartup(Save->PumpStartupRemaining);
+			}
+			if (GetPumpStartupRemaining() == 0.f && Save->PumpIdleRemaining > 0.f)
+			{
+				StartPumpIdle(Save->PumpIdleRemaining);
 			}
 			Quests->OfferQuest(LastShift::MakeQuest());
 		}
@@ -983,6 +1038,7 @@ void UChapter2Component::RestoreFromSave(const UContrarySaveGame* Save)
 void UChapter2Component::ResetForNewGame()
 {
 	StopPumpStartup();
+	StopPumpIdle();
 	bApparatusGiven = false;
 	bMaskOn = false;
 	AirSeconds = UChapter2Settings::Get()->AirCapacitySeconds;

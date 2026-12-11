@@ -385,6 +385,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
 	float PumpStartupRemaining = 0.0f;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
+	float PumpIdleRemaining = 0.f;
+
 	// Имена подобранных образцов (AAnomalyFormation::GetFormationId).
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
 	TArray<FName> Chapter2PickedSamples;

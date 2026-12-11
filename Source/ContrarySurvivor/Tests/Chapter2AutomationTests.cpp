@@ -1285,8 +1285,23 @@ bool FLastShiftRouteTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Powered generator hands off to the radio"), Chapter->GetPumpInteraction() == Radio);
 	USoundWave* Startup = LoadObject<USoundWave>(nullptr, TEXT("/Game/Audio/Story/PumpGeneratorStartup.PumpGeneratorStartup"));
 	TestTrue(TEXT("Generator audio covers the countdown and ends with the radio power cue"), Startup && Startup->Duration >= LastShift::StartupDuration && Startup->Duration < LastShift::StartupDuration + 1.f);
+	USoundWave* Idle = LoadObject<USoundWave>(nullptr, TEXT("/Game/Audio/Story/PumpGeneratorIdle.PumpGeneratorIdle"));
+	TestTrue(TEXT("Local engine uses a short looping recording"), Idle && Idle->bLooping && Idle->Duration > 3.f && Idle->Duration < 10.f);
+	const auto IdleRemaining = [Chapter]()
+	{
+		UContrarySaveGame* Snapshot = NewObject<UContrarySaveGame>();
+		Chapter->WriteToSave(Snapshot);
+		return Snapshot->PumpIdleRemaining;
+	};
+	// A timer scheduled from another timer's callback is pending until the end of that frame.
+	TestTrue(TEXT("Engine starts a 90-second run"), FMath::IsNearlyEqual(IdleRemaining(), 90.f, 0.01f));
+	TestEqual(TEXT("Engine is silent outside the station"), LastShift::IdleGain(1850.f, 80.f), 0.f);
+	TestTrue(TEXT("Engine is audible near the generator and quieter at the end"), LastShift::IdleGain(0.f, 80.f) > LastShift::IdleGain(0.f, 2.f) && LastShift::IdleGain(0.f, 2.f) > 0.f);
+	AdvancePumpClock(25.f);
 	TestTrue(TEXT("Save mid-quest"), Hero->SaveGame());
 	TestTrue(TEXT("Continue mid-quest"), Hero->LoadGameForContinue());
+	TestTrue(TEXT("Continue resumes the engine for the remaining time only"), FMath::IsNearlyEqual(IdleRemaining(), 65.f, .01f));
+	TestEqual(TEXT("No countdown on HUD while the motor runs"), Chapter->GetPumpStartupSeconds(), 0);
 	const FQuest* Pump = Quests->FindQuest(LastShift::QuestId);
 	if (!TestNotNull(TEXT("Saved journal contains quest"), Pump)) { return false; }
 	TestTrue(TEXT("Map leads to the radio after load"), QuestTargets::FindTargetActor(World, *Pump) == Radio);
@@ -1299,6 +1314,9 @@ bool FLastShiftRouteTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Save finished quest"), Hero->SaveGame());
 	TestTrue(TEXT("Continue finished quest"), Hero->LoadGameForContinue());
 	TestTrue(TEXT("PDA clue survives reload"), Chapter->HasNote(LastShift::Recording));
+	TestTrue(TEXT("Engine keeps running while the recording is heard"), IdleRemaining() > 0.f);
+	AdvancePumpClock(65.01f);
+	TestEqual(TEXT("Engine stops after its 90 seconds"), IdleRemaining(), 0.f);
 	HUD->ResetEndOfStoryState();
 	UContrarySaveGame* Seen = Hero->LoadOrCreateSaveObject();
 	Seen->bLastShiftEpilogueShown = true;

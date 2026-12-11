@@ -12,6 +12,7 @@ class UContrarySaveGame;
 class UAudioComponent;
 class UQuestComponent;
 class USoundBase;
+class USoundAttenuation;
 struct FQuest;
 
 /**
@@ -191,6 +192,16 @@ private:
 	void FinishPumpStartup();
 	void StopPumpStartup();
 	float GetPumpStartupRemaining() const;
+	void StartPumpIdle(float Remaining);
+	void StopPumpIdle();
+	float GetPumpIdleRemaining() const;
+	float GetPumpIdleVolume(float Remaining) const;
+	FTimerHandle PumpIdleTimer;
+	TWeakObjectPtr<UAudioComponent> PumpIdleAudio;
+	UPROPERTY()
+	TObjectPtr<USoundBase> PumpIdleSound;
+	UPROPERTY()
+	TObjectPtr<USoundAttenuation> PumpIdleAttenuation;
 	FTimerHandle PumpStartupTimer;
 	TWeakObjectPtr<UAudioComponent> PumpStartupAudio;
 	UPROPERTY(EditDefaultsOnly, Category = "Последняя смена")
