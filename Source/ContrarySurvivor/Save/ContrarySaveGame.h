@@ -381,9 +381,17 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
 	float Chapter2AirSeconds = 0.0f;
 
+	// Ноль означает, что генератор ещё не запускали или он уже работает (стадия хранится в журнале).
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
+	float PumpStartupRemaining = 0.0f;
+
 	// Имена подобранных образцов (AAnomalyFormation::GetFormationId).
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
 	TArray<FName> Chapter2PickedSamples;
+
+	// Добыча у насосной хранится отдельно от образцов, которые игрок сдаёт Вере.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
+	TArray<FName> Chapter2PickedRoadFormations;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
 	bool bChapter2MercenaryDefeated = false;

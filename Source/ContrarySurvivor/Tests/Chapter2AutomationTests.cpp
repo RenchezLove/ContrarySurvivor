@@ -42,6 +42,8 @@
 #include "ContrarySurvivor/Chapter2/ToxicAnomalyZone.h"
 #include "ContrarySurvivor/Chapter2/VeraNPC.h"
 #include "ContrarySurvivor/Actors/ScientistNPCs.h"
+#include "ContrarySurvivor/Actors/StashChest.h"
+#include "ContrarySurvivor/UI/CorpseLootWidget.h"
 #include "ContrarySurvivor/Characters/EnemyCharacter.h"
 #include "ContrarySurvivor/Components/CorpseLootComponent.h"
 #include "ContrarySurvivor/Components/QuestComponent.h"
@@ -55,6 +57,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "UObject/Package.h"
 #include "Engine/Texture2D.h"
+#include "TimerManager.h"
 #include "Misc/PackageName.h"
 // Правки Рината 25.10.2026 вечер.
 #include "ContrarySurvivor/Chapter2/Chapter2ScreenWidget.h"
@@ -535,8 +538,7 @@ bool FChapter2QuestFlowTest::RunTest(const FString& Parameters)
 	TestFalse(TEXT("Новая игра: аппарата нет"), C->HasApparatus());
 	TestFalse(TEXT("Новая игра: наёмник не побеждён"), C->IsMercenaryDefeated());
 	C->RestoreFromSave(Save);
-	// Правка 25.10 вечер: при сдаче задания Вера забирает аппарат и снаряжение обратно.
-	TestFalse(TEXT("Аппарат возвращён Вере — и в сохранении тоже"), C->HasApparatus());
+	TestTrue(TEXT("Выданный аппарат сохраняется после сдачи"), C->HasApparatus());
 	TestEqual(TEXT("Воздух пережил сохранение"), C->GetAirSeconds(), Air);
 	TestEqual(TEXT("Подобранные образцы пережили сохранение"), C->GetPickedCount(), 3);
 	TestTrue(TEXT("Образец по имени помнится подобранным"), C->IsSamplePicked(Samples[1]->GetFormationId()));
@@ -843,16 +845,52 @@ bool FChapter2TalkAndGearTest::RunTest(const FString& Parameters)
 	C->Step(0.1f, Far);
 	TestTrue(TEXT("Ближе порога к низине — локатор"), C->IsDetectorShown());
 
-	// --- Сдача: Вера забирает снаряжение обратно ---
+	// Снаряжение на сдаче сохраняет те же экземпляры и запас воздуха.
 	TestTrue(TEXT("Второй образец"), C->CollectSample(TEXT("GearQA_B")));
 	TestTrue(TEXT("Третий образец"), C->CollectSample(TEXT("GearQA_C")));
 	C->Step(0.1f, Chapter2Test::Env(false));
 	TestFalse(TEXT("Все образцы собраны — обычный стик"), C->IsDetectorShown());
 	C->NotifyMercenaryDefeated();
+	Air = FindGear(Chapter2Ids::AirTankKey);
+	Detector = FindGear(Chapter2Ids::DetectorKey);
+	Inventory->SetItemEquipped(Detector, true);
+	const float AirBeforeTurnIn = C->GetAirSeconds();
 	TestTrue(TEXT("Задание сдаётся Вере"), Quests->TurnInQuest(QId, Chapter2Ids::VeraTag));
 	C->SyncStoryState();
-	TestEqual(TEXT("После сдачи снаряжения в сумке нет"), C->CountGearInBag(), 0);
-	TestFalse(TEXT("После сдачи аппарата нет"), C->HasApparatus());
+	TestEqual(TEXT("Оба предмета остаются после сдачи"), C->CountGearInBag(), 2);
+	TestTrue(TEXT("Исходный детектор остаётся выбранным"), Detector && FindGear(Chapter2Ids::DetectorKey) == Detector && Inventory->IsItemEquipped(Detector));
+	AMasterInventoryItem* Extra = Chapter2Test::Spawn<AScientistGearItem>(World, Player->GetActorLocation());
+	if (TestNotNull(TEXT("Экземпляр для проверки дубликата из старого слота"), Extra))
+	{
+		Extra->ItemName = Chapter2Ids::DetectorKey;
+		Inventory->AddItem(Extra);
+		C->SyncStoryState();
+		TestEqual(TEXT("Лишний детектор удалён"), C->CountGearInBag(), 2);
+		TestTrue(TEXT("Экипированный детектор пережил чистку"), FindGear(Chapter2Ids::DetectorKey) == Detector && Inventory->IsItemEquipped(Detector));
+	}
+	TestTrue(TEXT("Игрок сохраняет тот же баллон"), Air && FindGear(Chapter2Ids::AirTankKey) == Air && C->HasApparatus());
+	TestEqual(TEXT("Сдача не заправляет баллон"), C->GetAirSeconds(), AirBeforeTurnIn);
+	Inventory->SetItemEquipped(Detector, false);
+	APersonalStashStorage* Stash = APersonalStashStorage::Get(World, true);
+	if (TestNotNull(TEXT("Создан личный сундук"), Stash) && Detector)
+	{
+		UCorpseLootWidget* Window = NewObject<UCorpseLootWidget>();
+		Window->InitCorpseLoot(Stash->GetContainer(), Player);
+		TestFalse(TEXT("Сюжетный детектор нельзя убрать в личный сундук"), Window->TakeItemFromPlayer(Detector));
+		TestTrue(TEXT("После попытки переноса детектор остался в рюкзаке"), FindGear(Chapter2Ids::DetectorKey) == Detector);
+	}
+	// Старая версия сохраняла сдачу образцов с удалённым детектором.
+	if (Detector)
+	{
+		Inventory->RemoveItem(Detector);
+		Detector->Destroy();
+	}
+	TestTrue(TEXT("Записан старый слот без детектора"), Player->SaveGame());
+	TestTrue(TEXT("Загрузка старого слота"), Player->LoadGame());
+	C->SyncStoryState();
+	C->SyncStoryState();
+	TestNotNull(TEXT("После загрузки детектор восстановлен"), FindGear(Chapter2Ids::DetectorKey));
+	TestEqual(TEXT("Повторная сверка не создаёт дубликатов"), C->CountGearInBag(), 2);
 	TestNull(TEXT("После сдачи цели «Поговорить с Верой» нет"), Quests->FindQuest(Chapter2Ids::TalkToVeraQuest));
 
 	Chapter2Test::Destroy(World);
@@ -1052,13 +1090,14 @@ bool FChapter2DebugPointsTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("Фотография Веры в КПК"), C->HasNote(StoryNoteIds::VeraPhoto));
 		TestEqual(TEXT("Состояние задания насосной"), Chapter2Test::StateOf(Player, LastShift::QuestId), Expected);
 		TestEqual(TEXT("Доступное оборудование"), C->GetPumpInteraction(), Marker);
+		TestEqual(TEXT("Переход отладки сбрасывает промежуточный запуск"), C->GetPumpStartupSeconds(), 0);
+		TestEqual(TEXT("У каждой точки насосной есть баллон и детектор"), C->CountGearInBag(), 2);
 		if (Point != EChapter2DebugPoint::PumpInvitation)
 		{
 			UChapter2Component::FEnv Edge;
 			Edge.bNearZone = true;
 			C->Step(0.1f, Edge);
 			TestTrue(TEXT("На пути к насосной аппарат можно надеть"), C->CanToggleMask());
-			TestEqual(TEXT("После перехода в сумке только баллон"), C->CountGearInBag(), 1);
 		}
 	};
 	CheckPumpStage(EChapter2DebugPoint::PumpRecordingHeard, EQuestState::TurnedIn, nullptr);
@@ -1141,6 +1180,7 @@ bool FLastShiftRouteTest::RunTest(const FString& Parameters)
 	UContrarySaveGame* Legacy = NewObject<UContrarySaveGame>();
 	Legacy->bChapter2EndShown = true;
 	Legacy->bEndOfStoryShown = true;
+	Legacy->Chapter2PickedSamples = {TEXT("Sample1"), TEXT("Sample2"), TEXT("Sample3")};
 	TestTrue(TEXT("Old ending flag stored"), Hero->WriteSaveObject(Legacy));
 	Chapter->RestoreFromSave(Legacy);
 	HUD->NotifyStoryEpilogueFinished();
@@ -1157,27 +1197,96 @@ bool FLastShiftRouteTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Lead to the radio"), Vera->GetStage(), EVeraTalkStage::RadioLead);
 	TestTrue(TEXT("Accept the trip"), Vera->HandleTalkPrimary(Hero));
 	TestTrue(TEXT("Vera supplies a tank for the trip"), Chapter->HasApparatus());
-	TestEqual(TEXT("Only the tank is needed for the trip"), Chapter->CountGearInBag(), 1);
+	TestEqual(TEXT("Tank and detector stay for the trip"), Chapter->CountGearInBag(), 2);
 	AToxicAnomalyZone* SampleZone = Chapter2Test::Spawn<AToxicAnomalyZone>(World, Origin + FVector(10000, 0, 0));
-	AToxicAnomalyZone* PumpZone = Chapter2Test::Spawn<AToxicAnomalyZone>(World, Origin + FVector(25000, 0, 0));
+	const FTransform PumpZoneTransform(Origin + FVector(25000, 0, 0));
+	UClass* RoadClass = LoadClass<AToxicAnomalyZone>(nullptr, TEXT("/Game/Environment/Chapter2/BP_ToxicAnomalyZone.BP_ToxicAnomalyZone_C"));
+	if (!TestNotNull(TEXT("Road lowland blueprint from L_World_C"), RoadClass)) { return false; }
+	AToxicAnomalyZone* PumpZone = World->SpawnActorDeferred<AToxicAnomalyZone>(
+		RoadClass, PumpZoneTransform, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
 	if (!SampleZone || !PumpZone) { AddError(TEXT("Missing two toxic zones")); return false; }
+	PumpZone->Tags.Add(LastShift::RoadHazard);
+	PumpZone->FinishSpawning(PumpZoneTransform);
+	Chapter->RefreshSampleActors();
+	const auto& RoadFormations = PumpZone->GetSpawnedFormations();
+	TestEqual(TEXT("Road respects its own formation count"), RoadFormations.Num(), PumpZone->GetFormationCount());
+	if (RoadFormations.IsEmpty() || !RoadFormations[0].IsValid()) { return false; }
+	TestEqual(TEXT("Rebuilding the road does not duplicate formations"), PumpZone->SpawnFormationsAtSpots(), 0);
 	const float EdgeOffset = PumpZone->GetVolume()->GetScaledBoxExtent().X + UChapter2Settings::Get()->MaskButtonEdgeDistance * 0.5f;
 	Hero->SetActorLocation(PumpZone->GetActorLocation() + FVector(EdgeOffset, 0, 0));
 	const UChapter2Component::FEnv RoadEdge = Chapter->GatherEnv();
 	TestFalse(TEXT("Outside the second toxic volume"), RoadEdge.bInZone);
 	TestTrue(TEXT("Approaching the second toxic volume"), RoadEdge.bNearZone);
+	const int32 BeepsBeforeApproach = Chapter->GetBeepCount();
 	Chapter->Step(0.1f, RoadEdge);
-	Hero->SetActorLocation(Origin);
 	TestTrue(TEXT("Offer to put on the mask at the edge"), Chapter->CanToggleMask());
+	TestTrue(TEXT("Detector wakes at the road lowland after talking to Vera"), Chapter->IsDetectorShown());
+	const float EdgeSignal = Chapter->GetSignalStrength();
+	TestTrue(TEXT("Approach produces a proximity signal and a beep"), EdgeSignal > 0.0f && Chapter->GetBeepCount() > BeepsBeforeApproach);
+	TestEqual(TEXT("Only actual road formations are radar targets"), RoadEdge.SampleLocations.Num(), RoadFormations.Num());
+	FVector Nearest;
+	if (!TestTrue(TEXT("Road detector offers a real target"), Chapter->GetNearestSampleLocation(Nearest))) { return false; }
+	TestTrue(TEXT("Target belongs to the road lowland"), RoadFormations.ContainsByPredicate([&](const TWeakObjectPtr<AAnomalyFormation>& F)
+		{ return F.IsValid() && F->GetActorLocation().Equals(Nearest, 1.0); }));
+	Hero->SetActorLocation(Nearest + FVector(250,0,0));
+	Chapter->Step(0.1f, Chapter->GatherEnv());
+	TestTrue(TEXT("Signal strengthens near the formation"), Chapter->GetSignalStrength() > EdgeSignal);
+	Hero->SetActorLocation(PumpZone->GetActorLocation() + FVector(PumpZone->GetVolume()->GetScaledBoxExtent().X + UChapter2Settings::Get()->LocatorShowDistance + 100, 0, 0));
+	Chapter->Step(0.1f, Chapter->GatherEnv());
+	TestFalse(TEXT("Road detector closes on leaving its radius"), Chapter->IsDetectorShown());
+	TestEqual(TEXT("Road detector falls silent outside its radius"), Chapter->GetSignalStrength(), 0.0f);
+	const int32 OriginalProgress = Chapter->GetSamplesDone();
+	for (const TWeakObjectPtr<AAnomalyFormation>& Formation : RoadFormations)
+	{
+		if (!TestTrue(TEXT("Road formation exists in the world"), Formation.IsValid())) { return false; }
+		TestTrue(TEXT("Road formation is collectible after the first quest"), Formation->TryCollect(Hero));
+		TestFalse(TEXT("Road formation cannot be collected twice"), Formation->TryCollect(Hero));
+	}
+	TestEqual(TEXT("Road loot remains in inventory"), Chapter->CountFormationsInBag(), RoadFormations.Num());
+	TestEqual(TEXT("Road loot does not change Vera's quest"), Chapter->GetSamplesDone(), OriginalProgress);
+	TestTrue(TEXT("Save collected road loot"), Hero->SaveGame());
+	TestTrue(TEXT("Continue after collecting road loot"), Hero->LoadGameForContinue());
+	Hero->SetActorLocation(PumpZone->GetActorLocation());
+	Chapter->Step(0.1f, Chapter->GatherEnv());
+	TestEqual(TEXT("Collected road loot survives Continue"), Chapter->CountFormationsInBag(), RoadFormations.Num());
+	TestTrue(TEXT("No phantom road signals after Continue"), Chapter->GetLastEnv().SampleLocations.IsEmpty());
+	TestFalse(TEXT("Empty road has no detector target"), Chapter->IsDetectorShown());
+	Hero->SetActorLocation(Origin);
 	TestNull(TEXT("Invitation consumed"), Quests->FindQuest(LastShift::Invitation));
 	TestTrue(TEXT("Power first"), Chapter->GetPumpInteraction() == Generator);
 	Chapter->UsePumpInteraction(Generator, 300);
 	TestTrue(TEXT("Out-of-range interaction ignored"), Chapter->GetPumpInteraction() == Generator);
 	Generator->SetActorLocation(Origin);
+	Radio->SetActorLocation(Origin);
+	const auto AdvancePumpClock = [World](float Seconds)
+	{
+		++GFrameCounter;
+		World->GetTimerManager().Tick(Seconds);
+	};
+	AdvancePumpClock(0.f);
 	Chapter->UsePumpInteraction(Generator, 300);
+	TestEqual(TEXT("Seven seconds on the quest tracker"), Chapter->GetPumpStartupSeconds(), 7);
+	TestEqual(TEXT("Tracker countdown text"), LastShift::StartupObjective(7).ToString(), FString(TEXT("Запуск генератора — 7 с")));
+	TestNull(TEXT("Both switches are locked while starting"), Chapter->GetPumpInteraction());
+	AdvancePumpClock(2.f);
+	Chapter->UsePumpInteraction(Generator, 300);
+	Chapter->UsePumpInteraction(Radio, 300);
+	TestEqual(TEXT("Repeated presses do not restart the engine"), Chapter->GetPumpStartupSeconds(), 5);
+	TestFalse(TEXT("Radio cannot play early"), Chapter->HasNote(LastShift::Recording));
+	TestTrue(TEXT("Save in the middle of startup"), Hero->SaveGame());
+	AdvancePumpClock(1.f);
+	TestTrue(TEXT("Continue in the middle of startup"), Hero->LoadGameForContinue());
+	TestEqual(TEXT("Reload restores remaining time"), Chapter->GetPumpStartupSeconds(), 5);
+	AdvancePumpClock(4.99f);
+	TestEqual(TEXT("Last second still displayed"), Chapter->GetPumpStartupSeconds(), 1);
+	TestNull(TEXT("Radio remains locked until the end"), Chapter->GetPumpInteraction());
+	AdvancePumpClock(0.011f);
+	TestEqual(TEXT("At seven seconds the countdown disappears"), Chapter->GetPumpStartupSeconds(), 0);
 	TestTrue(TEXT("Powered generator hands off to the radio"), Chapter->GetPumpInteraction() == Radio);
+	USoundWave* Startup = LoadObject<USoundWave>(nullptr, TEXT("/Game/Audio/Story/PumpGeneratorStartup.PumpGeneratorStartup"));
+	TestTrue(TEXT("Generator audio covers the countdown and ends with the radio power cue"), Startup && Startup->Duration >= LastShift::StartupDuration && Startup->Duration < LastShift::StartupDuration + 1.f);
 	TestTrue(TEXT("Save mid-quest"), Hero->SaveGame());
-	TestTrue(TEXT("Reload mid-quest"), Hero->LoadGame());
+	TestTrue(TEXT("Continue mid-quest"), Hero->LoadGameForContinue());
 	const FQuest* Pump = Quests->FindQuest(LastShift::QuestId);
 	if (!TestNotNull(TEXT("Saved journal contains quest"), Pump)) { return false; }
 	TestTrue(TEXT("Map leads to the radio after load"), QuestTargets::FindTargetActor(World, *Pump) == Radio);
@@ -1188,7 +1297,7 @@ bool FLastShiftRouteTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Clue is in PDA"), Chapter->HasNote(LastShift::Recording));
 	TestNull(TEXT("Repeated press cannot repeat quest"), Chapter->GetPumpInteraction());
 	TestTrue(TEXT("Save finished quest"), Hero->SaveGame());
-	TestTrue(TEXT("Reload finished quest"), Hero->LoadGame());
+	TestTrue(TEXT("Continue finished quest"), Hero->LoadGameForContinue());
 	TestTrue(TEXT("PDA clue survives reload"), Chapter->HasNote(LastShift::Recording));
 	HUD->ResetEndOfStoryState();
 	UContrarySaveGame* Seen = Hero->LoadOrCreateSaveObject();

@@ -19,7 +19,7 @@ class UTexture2D;
  * данные строки главнее.
  *
  * Сюжетный предмет (bStoryItem): продать, выбросить и переложить в чужое хранилище нельзя,
- * при смерти не теряется (категория задания). Выдаёт и забирает его UChapter2Component.
+ * при смерти не теряется (категория задания). После выдачи остаётся у игрока.
  */
 UCLASS()
 class CONTRARYSURVIVOR_API AScientistGearItem : public AQuestItem

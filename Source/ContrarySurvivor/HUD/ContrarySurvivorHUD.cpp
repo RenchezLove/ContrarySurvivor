@@ -2127,7 +2127,13 @@ void AContrarySurvivorHUD::DrawQuestTracker(UQuestComponent* QuestComp)
 
 	const bool bDone = (Tracked->State == EQuestState::Completed);
 	FString Text;
-	if (bDone)
+	const APlayerCharacter* Hero = Cast<APlayerCharacter>(QuestComp->GetOwner());
+	const int32 StartupSeconds = Hero && Hero->GetChapter2() ? Hero->GetChapter2()->GetPumpStartupSeconds() : 0;
+	if (StartupSeconds > 0)
+	{
+		Text = LastShift::StartupObjective(StartupSeconds).ToString();
+	}
+	else if (bDone)
 	{
 		// Литералы: тексты переехали в UQuestTrackerWidget (ADR-048).
 		Text = FString::Printf(TEXT("Квест выполнен: %s (%s) - вернись к старосте"),

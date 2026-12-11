@@ -35,6 +35,7 @@ public:
 
 	// Под каким именем подбор пишется в сохранение. Пусто — имя актора на уровне.
 	FName GetFormationId() const;
+	bool IsRoadFormation() const;
 
 	// Показать/спрятать образование (вместе со светом и касанием).
 	void SetFormationVisible(bool bVisible);

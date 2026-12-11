@@ -3,6 +3,7 @@
 #include "ContrarySurvivor/Chapter2/AnomalyFormation.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Component.h"
 #include "ContrarySurvivor/Chapter2/Chapter2Settings.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
 #include "ContrarySurvivor/Characters/PlayerCharacter.h"
 #include "ContrarySurvivor/Retention/OnboardingComponent.h"
 #include "Components/SphereComponent.h"
@@ -83,6 +84,11 @@ FName AAnomalyFormation::GetFormationId() const
 	return FormationId.IsNone() ? GetFName() : FormationId;
 }
 
+bool AAnomalyFormation::IsRoadFormation() const
+{
+	return GetOwner() && GetOwner()->ActorHasTag(LastShift::RoadHazard);
+}
+
 void AAnomalyFormation::SetFormationVisible(bool bVisible)
 {
 	if (bFormationVisible == bVisible)
@@ -101,7 +107,7 @@ bool AAnomalyFormation::TryCollect(APlayerCharacter* Player)
 {
 	UChapter2Component* Chapter2 = Player ? Player->GetChapter2() : nullptr;
 	// CollectSample сам кладёт предмет «Аномальное образование» в сумку.
-	if (!Chapter2 || !bFormationVisible || !Chapter2->CollectSample(GetFormationId()))
+	if (!Chapter2 || !bFormationVisible || !Chapter2->CollectSample(GetFormationId(), IsRoadFormation()))
 	{
 		return false;
 	}

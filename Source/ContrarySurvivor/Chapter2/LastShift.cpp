@@ -39,6 +39,11 @@ namespace LastShift
 		return Quest;
 	}
 
+	FText StartupObjective(int32 Seconds)
+	{
+		return FText::Format(NSLOCTEXT("LastShift", "StartingGenerator", "Запуск генератора — {0} с"), FText::AsNumber(Seconds));
+	}
+
 	FText ActionText(bool bRadio)
 	{
 		return bRadio ? NSLOCTEXT("LastShift", "RadioAction", "Прослушать запись")

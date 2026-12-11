@@ -269,6 +269,50 @@ AToxicAnomalyZone::AToxicAnomalyZone()
 #endif
 }
 
+void AToxicAnomalyZone::OnConstruction(const FTransform& Transform)
+{
+	Super::OnConstruction(Transform);
+#if WITH_EDITOR
+	UpdateFormationSprites();
+#endif
+}
+
+#if WITH_EDITOR
+void AToxicAnomalyZone::UpdateFormationSprites()
+{
+	for (int32 Index = 0; Index < SpotSprites.Num(); ++Index)
+	{
+		UBillboardComponent* Sprite = SpotSprites[Index];
+		const auto* Spot = Sprite ? Cast<UAnomalyFormationSpotComponent>(Sprite->GetAttachParent()) : nullptr;
+		if (!Spot) { continue; }
+		const FName Id = ResolveSpotFormationId(Spot, Index);
+		const auto* Point = FormationPointOverrides.FindByPredicate([Id](const FAnomalyFormationPointOverride& P) { return P.FormationId == Id; });
+		const FVector Offset = Point ? Spot->GetComponentTransform().InverseTransformPosition(
+			GetActorTransform().TransformPosition(Point->LocalPosition)) : FVector::ZeroVector;
+		Sprite->SetRelativeLocation(Offset + FVector(0, 0, 60));
+	}
+}
+#endif
+
+void AToxicAnomalyZone::EditFormationPoints()
+{
+#if WITH_EDITOR
+	if (IsTemplate()) { return; }
+	TArray<FVector> Locations;
+	TArray<FName> Ids;
+	ComputeFormationPlaces(Locations, Ids);
+	Modify();
+	FormationPointOverrides.Reset(Ids.Num());
+	for (int32 Index = 0; Index < Ids.Num(); ++Index)
+	{
+		auto& Point = FormationPointOverrides.AddDefaulted_GetRef();
+		Point.FormationId = Ids[Index];
+		Point.LocalPosition = GetActorTransform().InverseTransformPosition(Locations[Index]);
+	}
+	UpdateFormationSprites();
+#endif
+}
+
 void AToxicAnomalyZone::PostInitializeComponents()
 {
 	Super::PostInitializeComponents();
@@ -366,6 +410,19 @@ FName AToxicAnomalyZone::ResolveSpotFormationId(const UAnomalyFormationSpotCompo
 
 void AToxicAnomalyZone::ComputeFormationPlaces(TArray<FVector>& OutLocations, TArray<FName>& OutIds) const
 {
+	ComputeDefaultFormationPlaces(OutLocations, OutIds);
+	for (const FAnomalyFormationPointOverride& Point : FormationPointOverrides)
+	{
+		const int32 Index = OutIds.IndexOfByKey(Point.FormationId);
+		if (Index != INDEX_NONE)
+		{
+			OutLocations[Index] = GetActorTransform().TransformPosition(Point.LocalPosition);
+		}
+	}
+}
+
+void AToxicAnomalyZone::ComputeDefaultFormationPlaces(TArray<FVector>& OutLocations, TArray<FName>& OutIds) const
+{
 	OutLocations.Reset();
 	OutIds.Reset();
 	const int32 Count = GetFormationCount();
@@ -431,7 +488,7 @@ void AToxicAnomalyZone::ComputeFormationPlaces(TArray<FVector>& OutLocations, TA
 int32 AToxicAnomalyZone::SpawnFormationsAtSpots()
 {
 	UWorld* World = GetWorld();
-	if (!World || ActorHasTag(LastShift::RoadHazard))
+	if (!World)
 	{
 		return 0;
 	}
@@ -442,17 +499,31 @@ int32 AToxicAnomalyZone::SpawnFormationsAtSpots()
 
 	// Образцы, которые уже стоят на уровне (старая расстановка или повторный вызов): второй
 	// образец с тем же именем считал бы подбор дважды.
+	const bool bRoad = ActorHasTag(LastShift::RoadHazard);
+	const auto SaveId = [bRoad](FName LocalId)
+	{
+		return bRoad ? FName(*FString::Printf(TEXT("PumpRoad.%s"), *LocalId.ToString())) : LocalId;
+	};
 	TSet<FName> Existing;
 	for (TActorIterator<AAnomalyFormation> It(World); It; ++It)
 	{
-		Existing.Add(It->GetFormationId());
+		// Ранее расставленные вручную образования остаются на своих местах.
+		if (!It->GetOwner() && (It->GetAttachParentActor() == this || IsInside(It->GetActorLocation())))
+		{
+			It->SetOwner(this);
+			It->InitFormation(SaveId(It->GetFormationId()), nullptr);
+		}
+		if (It->GetOwner() == this)
+		{
+			Existing.Add(It->GetFormationId());
+		}
 	}
 
 	UClass* Class = FormationClass ? FormationClass.Get() : AAnomalyFormation::StaticClass();
 	int32 Spawned = 0;
 	for (int32 Index = 0; Index < Places.Num(); ++Index)
 	{
-		const FName Id = Ids[Index];
+		const FName Id = SaveId(Ids[Index]);
 		if (Existing.Contains(Id))
 		{
 			continue;

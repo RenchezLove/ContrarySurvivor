@@ -219,7 +219,7 @@ void AVeraNPC::BuildTalkView(APlayerCharacter* Player, FNpcTalkView& OutView) co
 			OutView.PrimaryLabel = NSLOCTEXT("LastShift", "CargoQuestion", "Как узнать, что было дальше?");
 			break;
 		case EVeraTalkStage::RadioLead:
-			OutView.Replica = NSLOCTEXT("LastShift", "VeraOffer", "На насосной мы записывали переговоры. Если ты вышел на связь, твой голос остался на записи. Станция западнее базы бандитов. Включи питание на щите у радиоузла и послушай последнюю запись. Возьми баллон: дорога идёт через низину.");
+			OutView.Replica = NSLOCTEXT("LastShift", "VeraOffer", "На насосной мы записывали переговоры. Если ты вышел на связь, твой голос остался на записи. Станция западнее базы бандитов. Включи питание на щите у радиоузла и послушай последнюю запись. У низины надень маску.");
 			OutView.PrimaryLabel = NSLOCTEXT("LastShift", "VeraAccept", "Проверю запись на насосной.");
 			break;
 		default:
@@ -284,7 +284,7 @@ bool AVeraNPC::HandleTalkPrimary(APlayerCharacter* Player)
 				Stage = EVeraTalkStage::LastFile;
 				if (Chapter2)
 				{
-					Chapter2->SyncStoryState(); // Вера забирает баллон и детектор обратно
+					Chapter2->SyncStoryState(); // Вера забирает собранные образцы
 					Chapter2->SetPhotoShown(true); // фотография из ноутбука на экране
 				}
 			}

@@ -15,4 +15,6 @@ namespace LastShift
 	FQuest MakeInvitation();
 	FText Transmission();
 	FText ActionText(bool bRadio);
+	inline constexpr float StartupDuration = 7.f;
+	FText StartupObjective(int32 Seconds);
 }

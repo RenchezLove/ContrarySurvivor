@@ -14,6 +14,18 @@ class UStaticMesh;
 class UStaticMeshComponent;
 class AAnomalyFormation;
 
+USTRUCT()
+struct FAnomalyFormationPointOverride
+{
+	GENERATED_BODY()
+
+	UPROPERTY(VisibleAnywhere, Category = "Место", meta = (DisplayName = "Имя для сохранения"))
+	FName FormationId;
+
+	UPROPERTY(EditAnywhere, Category = "Место", meta = (DisplayName = "Положение", MakeEditWidget = "true"))
+	FVector LocalPosition = FVector::ZeroVector;
+};
+
 /*
  * Порядок разделов в панели настроек (правка Рината 27.10.2026: «настройки отравленной низины
  * (плотность тумана, цвет, количество образцов и т д) … в панели details они должны идти первыми
@@ -185,6 +197,14 @@ public:
 	// штук. Публичная — её зовёт автопроверка.
 	void ComputeFormationPlaces(TArray<FVector>& OutLocations, TArray<FName>& OutIds) const;
 
+	// Включает стандартные 3D-ручки Unreal именно на выбранном экземпляре.
+	UFUNCTION(CallInEditor, Category = "Аномальные_образования", meta = (DisplayName = "Редактировать точки образований"))
+	void EditFormationPoints();
+
+	UPROPERTY(EditInstanceOnly, EditFixedSize, Category = "Аномальные_образования",
+		meta = (DisplayName = "Точки на этом экземпляре", TitleProperty = "FormationId"))
+	TArray<FAnomalyFormationPointOverride> FormationPointOverrides;
+
 	const TArray<TWeakObjectPtr<AAnomalyFormation>>& GetSpawnedFormations() const { return SpawnedFormations; }
 
 	int32 GetFormationCount() const { return FMath::Max(1, FormationCount); }
@@ -210,6 +230,7 @@ public:
 	UStaticMesh* GetFogLayerMesh() const { return FogLayerMesh; }
 
 protected:
+	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void PostInitializeComponents() override;
 	virtual void BeginPlay() override;
 
@@ -304,6 +325,10 @@ protected:
 	TObjectPtr<UPoisonFogAreaComponent> FogArea1;
 
 private:
+	void ComputeDefaultFormationPlaces(TArray<FVector>& OutLocations, TArray<FName>& OutIds) const;
+#if WITH_EDITOR
+	void UpdateFormationSprites();
+#endif
 	TArray<TWeakObjectPtr<AAnomalyFormation>> SpawnedFormations;
 
 #if WITH_EDITORONLY_DATA

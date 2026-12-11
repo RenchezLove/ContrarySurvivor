@@ -28,6 +28,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundBase.h"
+#include "TimerManager.h"
+#include "Components/AudioComponent.h"
 #include "UObject/ConstructorHelpers.h"
 #include "ContrarySurvivor/Settings/ContrarySurvivorGameUserSettings.h"
 
@@ -35,6 +37,8 @@ UChapter2Component::UChapter2Component()
 {
 	static ConstructorHelpers::FObjectFinder<USoundBase> Recording(TEXT("/Game/Audio/Story/SychRadio.SychRadio"));
 	PumpRecording = Recording.Object;
+	static ConstructorHelpers::FObjectFinder<USoundBase> Startup(TEXT("/Game/Audio/Story/PumpGeneratorStartup.PumpGeneratorStartup"));
+	PumpStartupSound = Startup.Object;
 	PrimaryComponentTick.bCanEverTick = true;
 	PrimaryComponentTick.bStartWithTickEnabled = true;
 	// Правила считаются по секундам: десяти раз в секунду хватает и писку, и шкалам.
@@ -53,6 +57,12 @@ void UChapter2Component::BeginPlay()
 	RefreshSampleActors();
 }
 
+void UChapter2Component::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	StopPumpStartup();
+	Super::EndPlay(EndPlayReason);
+}
+
 void UChapter2Component::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
@@ -60,7 +70,7 @@ void UChapter2Component::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 
 	// Подбор касанием и расчётом: если герой уже стоял в образце, когда тот появился, событие
 	// входа в сферу не придёт — поэтому касание проверяется и здесь.
-	if (IsSamplesQuestActive())
+	if (IsSamplesQuestActive() || CanCollectRoadFormations())
 	{
 		if (APlayerCharacter* Player = GetPlayer())
 		{
@@ -119,6 +129,7 @@ UChapter2Component::FEnv UChapter2Component::GatherEnv() const
 		Env.DamageNoMaskPerSecond = NearestZone->GetDamageNoMaskOverride();
 		Env.DamageNoAirPerSecond = NearestZone->GetDamageNoAirOverride();
 		Env.DetectorRange = NearestZone->GetDetectorRangeOverride();
+		Env.bNearestZoneIsRoadHazard = NearestZone->ActorHasTag(LastShift::RoadHazard);
 	}
 	for (TActorIterator<AAirRefillZone> It(World); It; ++It)
 	{
@@ -126,7 +137,9 @@ UChapter2Component::FEnv UChapter2Component::GatherEnv() const
 	}
 	for (TActorIterator<AAnomalyFormation> It(World); It; ++It)
 	{
-		if (!It->IsFormationVisible() || IsSamplePicked(It->GetFormationId()))
+		const AToxicAnomalyZone* HomeZone = Cast<AToxicAnomalyZone>(It->GetOwner());
+		if ((HomeZone && HomeZone != NearestZone) || (!HomeZone && Env.bNearestZoneIsRoadHazard)
+			|| !It->IsFormationVisible() || IsSamplePicked(It->GetFormationId()))
 		{
 			continue;
 		}
@@ -204,18 +217,15 @@ void UChapter2Component::Step(float Dt, const FEnv& Env)
 		DamageAccum = 0.0f;
 	}
 
-	// Детектор-локатор (правка Рината 25.10 вечер): на месте левого стика, пока задание идёт,
-	// образцы собраны не все и герой в низине или рядом с ней. Писк — как раньше: чем ближе
-	// образец, тем чаще.
-	const bool bQuestActive = IsSamplesQuestActive();
 	const float DetectorRange = Env.DetectorRange > 0.0f ? Env.DetectorRange : S->DetectorRange;
-	SignalStrength = bQuestActive ? Chapter2Rules::SignalStrength(Env.NearestSampleDistance, DetectorRange) : 0.0f;
-	const int32 SamplesLeft = bQuestActive ? FMath::Max(0, GetSamplesTotal() - GetSamplesDone()) : 0;
-	bDetectorShown = bApparatusGiven && Chapter2Rules::ShouldShowLocator(bQuestActive, SamplesLeft,
+	const bool bSearching = Env.bNearestZoneIsRoadHazard ? CanCollectRoadFormations() : IsSamplesQuestActive();
+	const int32 SamplesLeft = Env.bNearestZoneIsRoadHazard ? Env.SampleLocations.Num() : GetSamplesTotal() - GetSamplesDone();
+	bDetectorShown = bApparatusGiven && Chapter2Rules::ShouldShowLocator(bSearching, SamplesLeft,
 		Env.bInZone, Env.bNearZone ? 0.0f : Env.ZoneDistance, S->LocatorShowDistance);
+	SignalStrength = bSearching && (!Env.bNearestZoneIsRoadHazard || bDetectorShown)
+		? Chapter2Rules::SignalStrength(Env.NearestSampleDistance, DetectorRange) : 0.0f;
 	if (bDetectorShown)
 	{
-		// Отсчёт до стрелки-подсказки идёт, пока локатор на экране; находка начинает его заново.
 		LocatorSecondsWithoutPickup += FMath::Max(0.0f, Dt);
 	}
 	const float Interval = Chapter2Rules::BeepInterval(SignalStrength, S->BeepIntervalNear, S->BeepIntervalFar);
@@ -339,14 +349,34 @@ int32 UChapter2Component::GetSamplesTotal() const
 	return Q ? Q->TargetCount : 0;
 }
 
-bool UChapter2Component::CollectSample(FName SampleId)
+bool UChapter2Component::CanCollectRoadFormations() const
 {
-	if (SampleId.IsNone() || IsSamplePicked(SampleId) || !IsSamplesQuestActive())
+	const UQuestComponent* Quests = GetQuests();
+	const FQuest* Pump = Quests ? Quests->FindQuest(LastShift::QuestId) : nullptr;
+	return bChapterEndShown || (Pump && Pump->State != EQuestState::NotStarted)
+		|| (Quests && Quests->IsQuestTurnedIn(Chapter2Ids::SamplesQuest));
+}
+
+bool UChapter2Component::CollectSample(FName SampleId, bool bRoadFormation)
+{
+	if (SampleId.IsNone() || IsSamplePicked(SampleId)
+		|| !(bRoadFormation ? CanCollectRoadFormations() : IsSamplesQuestActive()))
 	{
 		return false;
 	}
-	PickedSamples.Add(SampleId);
 	LocatorSecondsWithoutPickup = 0.0f; // нашёл — стрелка-подсказка снова ждёт своё время
+	if (bRoadFormation)
+	{
+		PickedRoadFormations.Add(SampleId);
+		SyncFormationsInBag();
+		RefreshSampleActors();
+		if (APlayerCharacter* Player = GetPlayer())
+		{
+			Player->RequestAutoSave(TEXT("образование на дороге к насосной"));
+		}
+		return true;
+	}
+	PickedSamples.Add(SampleId);
 	if (UQuestComponent* Quests = GetQuests())
 	{
 		Quests->NotifyObjectiveEvent(Chapter2Ids::SampleObjectiveTag); // ход задания пишет сохранение сам
@@ -367,9 +397,10 @@ void UChapter2Component::RefreshSampleActors()
 		return;
 	}
 	const bool bQuestActive = IsSamplesQuestActive();
+	const bool bRoadUnlocked = CanCollectRoadFormations();
 	for (TActorIterator<AAnomalyFormation> It(World); It; ++It)
 	{
-		It->SetFormationVisible(bQuestActive && !IsSamplePicked(It->GetFormationId()));
+		It->SetFormationVisible((It->IsRoadFormation() ? bRoadUnlocked : bQuestActive) && !IsSamplePicked(It->GetFormationId()));
 	}
 }
 
@@ -487,22 +518,17 @@ void UChapter2Component::SyncStoryState()
 	// 2) Цель задания образцов — по числу образцов низин уровня.
 	SyncSamplesTarget();
 
-	// Баллон снова нужен на дороге к насосной. Детектор выдаётся только для сбора образцов.
-	Samples = FindSamplesQuest(); // журнал мог поменяться выше
+	// После первой выдачи оба предмета принадлежат игроку. Журнал восстанавливает их
+	// и для старых сохранений, где Вера забирала комплект после сдачи образцов.
+	Samples = FindSamplesQuest();
 	const FQuest* PumpNow = Quests->FindQuest(LastShift::QuestId);
-	const bool bPumpTank = PumpNow && PumpNow->State != EQuestState::NotStarted;
-	if (bPumpTank)
+	const bool bOwnsGear = (Samples && Samples->State != EQuestState::NotStarted)
+		|| bChapterEndShown || (PumpNow && PumpNow->State != EQuestState::NotStarted);
+	if (bOwnsGear)
 	{
-		GiveApparatus(); // также восстанавливает баллон старых сохранений и этапов отладки
+		GiveApparatus(); // текущий запас воздуха сохраняется, если баллон уже выдан
 	}
-	else if (bApparatusGiven && Samples && Samples->State == EQuestState::TurnedIn)
-	{
-		bApparatusGiven = false;
-		bMaskOn = false;
-		UE_LOG(LogQA, Display, TEXT("QA: chapter2 задание сдано — Вера забрала баллон и детектор"));
-	}
-	const bool bWantDetector = bApparatusGiven && Samples && UQuestComponent::IsInActivePhase(*Samples);
-	SyncGearInBag(bWantDetector || bPumpTank, bWantDetector);
+	SyncGearInBag(bOwnsGear);
 
 	// 4) Аномальные образования в сумке — столько, сколько собрано; сдано — Вера их забрала.
 	SyncFormationsInBag();
@@ -541,7 +567,7 @@ int32 UChapter2Component::CountGearInBag() const
 	return Count;
 }
 
-void UChapter2Component::SyncGearInBag(bool bWantTank, bool bWantDetector)
+void UChapter2Component::SyncGearInBag(bool bOwnsGear)
 {
 	APlayerCharacter* Player = GetPlayer();
 	UInventoryComponent* Inventory = Player ? Player->GetInventory() : nullptr;
@@ -551,26 +577,32 @@ void UChapter2Component::SyncGearInBag(bool bWantTank, bool bWantDetector)
 		return;
 	}
 
-	bool bHasAir = false;
-	bool bHasDetector = false;
-	for (AMasterInventoryItem* Item : Inventory->GetInventoryItems()) // копия списка
+	AMasterInventoryItem* AirTank = nullptr;
+	AMasterInventoryItem* Detector = nullptr;
+	for (AMasterInventoryItem* Item : Inventory->GetInventoryItems())
 	{
 		if (!IsValid(Item) || !AScientistGearItem::IsGearKey(Item->ItemName))
 		{
 			continue;
 		}
-		const bool bAir = Item->ItemName.Equals(Chapter2Ids::AirTankKey, ESearchCase::CaseSensitive);
-		if (!(bAir ? bWantTank : bWantDetector))
+		AMasterInventoryItem*& Kept = Item->ItemName == Chapter2Ids::AirTankKey ? AirTank : Detector;
+		if (bOwnsGear)
 		{
-			// Сюжет забирает своё — мимо запрета «выбросить нельзя».
-			Inventory->RemoveItem(Item);
-			Item->Destroy();
-			continue;
+			if (!Kept)
+			{
+				Kept = Item;
+				continue;
+			}
+			// Если старый сейв содержит второй экземпляр, сохраняем экипированный.
+			if (!Inventory->IsItemEquipped(Kept) && Inventory->IsItemEquipped(Item))
+			{
+				Swap(Kept, Item);
+			}
 		}
-		bHasAir |= bAir;
-		bHasDetector |= !bAir;
+		Inventory->RemoveItem(Item);
+		Item->Destroy();
 	}
-	if (!bWantTank && !bWantDetector)
+	if (!bOwnsGear || (AirTank && Detector))
 	{
 		return;
 	}
@@ -579,7 +611,7 @@ void UChapter2Component::SyncGearInBag(bool bWantTank, bool bWantDetector)
 	for (const TCHAR* Key : { Chapter2Ids::AirTankKey, Chapter2Ids::DetectorKey })
 	{
 		const bool bAir = (Key == Chapter2Ids::AirTankKey);
-		if (bAir ? (!bWantTank || bHasAir) : (!bWantDetector || bHasDetector))
+		if (bAir ? AirTank : Detector)
 		{
 			continue;
 		}
@@ -603,9 +635,9 @@ int32 UChapter2Component::GetWantedFormationsInBag() const
 	const FQuest* Samples = FindSamplesQuest();
 	if (!Samples || !UQuestComponent::IsInActivePhase(*Samples))
 	{
-		return 0; // не взято или уже сдано Вере
+		return PickedRoadFormations.Num();
 	}
-	return FMath::Max(0, GetSamplesDone());
+	return PickedRoadFormations.Num() + FMath::Max(0, GetSamplesDone());
 }
 
 int32 UChapter2Component::CountFormationsInBag() const
@@ -762,7 +794,7 @@ AActor* UChapter2Component::GetPumpInteraction() const
 	const UQuestComponent* Quests = GetQuests();
 	const FQuest* Quest = Quests ? Quests->FindQuest(LastShift::QuestId) : nullptr;
 	if (!Quest) { return nullptr; }
-	if (Quest->State == EQuestState::Active) { return PumpGenerator.Get(); }
+	if (Quest->State == EQuestState::Active && !GetWorld()->GetTimerManager().TimerExists(PumpStartupTimer)) { return PumpGenerator.Get(); }
 	if (Quest->State == EQuestState::Completed) { return PumpRadio.Get(); }
 	return nullptr;
 }
@@ -778,13 +810,9 @@ void UChapter2Component::UsePumpInteraction(AActor* Target, float Range)
 	UQuestComponent* Quests = GetQuests();
 	if (Target == PumpGenerator.Get())
 	{
-		Quests->NotifyObjectiveEvent(LastShift::Generator);
-		if (UAnalyticsSubsystem* Analytics = UAnalyticsSubsystem::Get(this))
-		{
-			Analytics->RecordQuestStep(LastShift::QuestId, TEXT("generator_powered"));
-		}
-		ShowMessage(NSLOCTEXT("LastShift", "PowerOn", "Питание есть. В радиоузле загорелся индикатор записи."));
-		Player->RequestAutoSave(TEXT("Последняя смена: питание включено"));
+		Quests->SetTrackedQuest(LastShift::QuestId);
+		StartPumpStartup(LastShift::StartupDuration);
+		Player->RequestAutoSave(TEXT("Последняя смена: запуск генератора"));
 	}
 	else if (Quests->TurnInQuest(LastShift::QuestId, LastShift::Radio))
 	{
@@ -806,6 +834,58 @@ void UChapter2Component::UsePumpInteraction(AActor* Target, float Range)
 			}
 		}
 	}
+}
+
+float UChapter2Component::GetPumpStartupRemaining() const
+{
+	const UWorld* World = GetWorld();
+	return World ? FMath::Max(0.f, World->GetTimerManager().GetTimerRemaining(PumpStartupTimer)) : 0.f;
+}
+
+int32 UChapter2Component::GetPumpStartupSeconds() const
+{
+	return FMath::CeilToInt(GetPumpStartupRemaining());
+}
+
+void UChapter2Component::StartPumpStartup(float Remaining)
+{
+	UWorld* World = GetWorld();
+	if (!World || !FMath::IsFinite(Remaining) || Remaining <= 0.f) { return; }
+	Remaining = FMath::Min(Remaining, LastShift::StartupDuration);
+	World->GetTimerManager().SetTimer(PumpStartupTimer, this, &UChapter2Component::FinishPumpStartup, Remaining, false);
+	// The player is already at the switch. Keep the starter audible at any top-down camera height.
+	if (PumpStartupSound)
+	{
+		PumpStartupAudio = UGameplayStatics::SpawnSound2D(this, PumpStartupSound,
+			UContrarySurvivorGameUserSettings::GetEffectsVolumeSafe(), 1.f, LastShift::StartupDuration - Remaining);
+	}
+	UE_LOG(LogQA, Display, TEXT("Pump generator starting: %.2f game seconds, sound=%s"), Remaining, *GetNameSafe(PumpStartupSound));
+}
+
+void UChapter2Component::StopPumpStartup()
+{
+	if (UWorld* World = GetWorld()) { World->GetTimerManager().ClearTimer(PumpStartupTimer); }
+	if (UAudioComponent* Audio = PumpStartupAudio.Get()) { Audio->Stop(); }
+	PumpStartupAudio.Reset();
+}
+
+void UChapter2Component::FinishPumpStartup()
+{
+	UQuestComponent* Quests = GetQuests();
+	const FQuest* Quest = Quests ? Quests->FindQuest(LastShift::QuestId) : nullptr;
+	APlayerCharacter* Player = GetPlayer();
+	if (!Player || !Quest || Quest->State != EQuestState::Active || !PumpGenerator.IsValid())
+	{
+		StopPumpStartup();
+		return;
+	}
+	Quests->NotifyObjectiveEvent(LastShift::Generator);
+	if (UAnalyticsSubsystem* Analytics = UAnalyticsSubsystem::Get(this))
+	{
+		Analytics->RecordQuestStep(LastShift::QuestId, TEXT("generator_powered"));
+	}
+	ShowMessage(NSLOCTEXT("LastShift", "PowerOn", "Питание есть. В радиоузле загорелся индикатор записи."));
+	Player->RequestAutoSave(TEXT("Последняя смена: питание включено"));
 }
 
 void UChapter2Component::ShowMessage(const FText& Text) const
@@ -846,7 +926,9 @@ void UChapter2Component::WriteToSave(UContrarySaveGame* Save) const
 	Save->bChapter2ApparatusGiven = bApparatusGiven;
 	Save->bChapter2MaskOn = bMaskOn;
 	Save->Chapter2AirSeconds = AirSeconds;
+	Save->PumpStartupRemaining = GetPumpStartupRemaining();
 	Save->Chapter2PickedSamples = PickedSamples;
+	Save->Chapter2PickedRoadFormations = PickedRoadFormations;
 	Save->bChapter2MercenaryDefeated = bMercenaryDefeated;
 	Save->bChapter2EndShown = bChapterEndShown;
 	Save->StoryNotes = Notes;
@@ -864,12 +946,18 @@ void UChapter2Component::RestoreFromSave(const UContrarySaveGame* Save)
 	bMaskOn = bApparatusGiven && Save->bChapter2MaskOn;
 	AirSeconds = bApparatusGiven ? FMath::Clamp(Save->Chapter2AirSeconds, 0.0f, Cap) : Cap;
 	PickedSamples = Save->Chapter2PickedSamples;
+	PickedRoadFormations = Save->Chapter2PickedRoadFormations;
 	bMercenaryDefeated = Save->bChapter2MercenaryDefeated;
 	bChapterEndShown = Save->bChapter2EndShown;
+	StopPumpStartup();
 	if (UQuestComponent* Quests = GetQuests())
 	{
-		if (Quests->FindQuest(LastShift::QuestId))
+		if (const FQuest* Pump = Quests->FindQuest(LastShift::QuestId))
 		{
+			if (Pump->State == EQuestState::Active && FMath::IsFinite(Save->PumpStartupRemaining))
+			{
+				StartPumpStartup(Save->PumpStartupRemaining);
+			}
 			Quests->OfferQuest(LastShift::MakeQuest());
 		}
 	}
@@ -894,10 +982,12 @@ void UChapter2Component::RestoreFromSave(const UContrarySaveGame* Save)
 
 void UChapter2Component::ResetForNewGame()
 {
+	StopPumpStartup();
 	bApparatusGiven = false;
 	bMaskOn = false;
 	AirSeconds = UChapter2Settings::Get()->AirCapacitySeconds;
 	PickedSamples.Reset();
+	PickedRoadFormations.Reset();
 	bMercenaryDefeated = false;
 	bChapterEndShown = false;
 	Notes.Reset();

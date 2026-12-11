@@ -45,6 +45,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/PackageName.h"
+#include "Misc/ScopeExit.h"
 #include "UObject/Package.h"
 #include "UObject/UObjectGlobals.h"
 #include "UObject/UnrealType.h"
@@ -576,7 +577,10 @@ bool FChapter2ZoneRedirectsTest::RunTest(const FString& Parameters)
 			{
 				++RoadHazards;
 				TestTrue(TEXT("Низина на дороге использует тот же чертёж"), BpClass && Zone->GetClass() == BpClass);
-				TestEqual(TEXT("Дорожная низина не создаёт образцы задания Веры"), Zone->SpawnFormationsAtSpots(), 0);
+				TArray<FVector> RoadPlaces;
+				TArray<FName> RoadIds;
+				Zone->ComputeFormationPlaces(RoadPlaces, RoadIds);
+				TestTrue(TEXT("На уровне настроены места для образований у насосной"), RoadPlaces.Num() == Zone->GetFormationCount() && !RoadPlaces.IsEmpty());
 			}
 			else
 			{
@@ -610,5 +614,49 @@ bool FChapter2ZoneRedirectsTest::RunTest(const FString& Parameters)
 #endif
 	return true;
 }
+
+#if WITH_EDITOR
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEditableFormationPointsTest, "ContrarySurvivor.Chapter2.Formation2710.EditableRoadPoints", Chapter2FormationTestFlags)
+bool FEditableFormationPointsTest::RunTest(const FString& Parameters)
+{
+	using namespace Chapter2FormationTest;
+	UWorld* World = Create();
+	if (!TestNotNull(TEXT("Test world"), World)) { return false; }
+	ON_SCOPE_EXIT { Destroy(World); };
+	UClass* RoadClass = LoadClass<AToxicAnomalyZone>(nullptr, TEXT("/Game/Environment/Chapter2/BP_ToxicAnomalyZone.BP_ToxicAnomalyZone_C"));
+	if (!TestNotNull(TEXT("Gameplay lowland Blueprint"), RoadClass)) { return false; }
+	auto* Preview = World->SpawnActor<AToxicAnomalyZone>(RoadClass);
+	if (!TestNotNull(TEXT("Preview instance"), Preview)) { return false; }
+	TArray<FVector> Defaults;
+	TArray<FName> Ids;
+	Preview->ComputeFormationPlaces(Defaults, Ids);
+	Preview->EditFormationPoints();
+	if (!TestEqual(TEXT("One editor handle per authored spot"), Preview->FormationPointOverrides.Num(), Defaults.Num())
+		|| Defaults.Num() < 2) { return false; }
+	const FProperty* Position = FindFProperty<FProperty>(FAnomalyFormationPointOverride::StaticStruct(), GET_MEMBER_NAME_CHECKED(FAnomalyFormationPointOverride, LocalPosition));
+	TestTrue(TEXT("Unreal draws a draggable 3D handle for the editable position"), Position && Position->HasMetaData(TEXT("MakeEditWidget")));
+	const FVector Delta(241, -117, 0);
+	Preview->FormationPointOverrides[0].LocalPosition += Delta;
+	Preview->EditFormationPoints();
+
+	const FTransform Transform(FRotator(0, 37, 0), FVector(18000, 7000, 200), FVector(0.9, 1.1, 1));
+	auto* Road = World->SpawnActorDeferred<AToxicAnomalyZone>(RoadClass, Transform, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+	if (!TestNotNull(TEXT("Road game instance"), Road)) { return false; }
+	Road->Tags.Add(LastShift::RoadHazard);
+	Road->FormationPointOverrides = Preview->FormationPointOverrides;
+	Road->FinishSpawning(Transform);
+	TestEqual(TEXT("Expected road formations spawned"), Road->GetSpawnedFormations().Num(), Ids.Num());
+	for (int32 Index = 0; Index < Ids.Num(); ++Index)
+	{
+		const FName SaveId(*FString::Printf(TEXT("PumpRoad.%s"), *Ids[Index].ToString()));
+		const auto* Formation = Road->GetSpawnedFormations().FindByPredicate([SaveId](const TWeakObjectPtr<AAnomalyFormation>& F)
+			{ return F.IsValid() && F->GetFormationId() == SaveId; });
+		const FVector Expected = Transform.TransformPosition(Preview->GetActorTransform().InverseTransformPosition(Defaults[Index]) + (Index == 0 ? Delta : FVector::ZeroVector));
+		TestTrue(FString::Printf(TEXT("Spawn XY and saved ID match handle %d"), Index + 1),
+			Formation && FVector::Dist2D(Formation->Get()->GetActorLocation(), Expected) < 1.0);
+	}
+	return true;
+}
+#endif
 
 #endif // WITH_DEV_AUTOMATION_TESTS

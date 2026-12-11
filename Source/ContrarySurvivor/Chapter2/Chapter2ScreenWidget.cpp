@@ -308,7 +308,7 @@ void UChapter2ScreenWidget::TickLocator(const FGeometry& MyGeometry, float InDel
 	const UChapter2Component::FEnv& Env = Chapter2->GetLastEnv();
 	const float DetectorRange = Env.DetectorRange > 0.0f ? Env.DetectorRange : S->DetectorRange; // своя дальность низины
 	LocatorSignals.Reset();
-	NearestStrength = 0.0f;
+	NearestStrength = Env.bNearestZoneIsRoadHazard ? Chapter2->GetSignalStrength() : 0.0f;
 	for (const FVector& SampleLocation : Env.SampleLocations)
 	{
 		const FVector2D Delta(SampleLocation.X - Env.HeroLocation.X, SampleLocation.Y - Env.HeroLocation.Y);

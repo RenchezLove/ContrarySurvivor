@@ -5,6 +5,8 @@
 #include "ContrarySurvivor/Components/QuestComponent.h"
 #include "ContrarySurvivor/Controllers/ContrarySurvivorPlayerController.h"
 #include "ContrarySurvivor/UI/QuestObjectiveText.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
+#include "ContrarySurvivor/Chapter2/Chapter2Component.h"
 #include "ContrarySurvivor/Actors/ElderNPC.h"  // ожидание старосты после сценки про ноутбук
 #include "ContrarySurvivor/Actors/TalkerNPC.h" // «взято ли задание, которым кончается сюжет»
 #include "ContrarySurvivor/Data/ContraryPdaSettings.h" // цвета основных и побочных заданий
@@ -45,6 +47,8 @@ void UQuestTrackerWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaT
 	APlayerCharacter* Player = PC ? Cast<APlayerCharacter>(PC->GetPawn()) : nullptr;
 	UQuestComponent* Quests = Player ? Player->GetQuests() : nullptr;
 	const FQuest* Tracked = Quests ? Quests->GetTrackedQuest() : nullptr;
+	const UChapter2Component* Chapter = Player ? Player->GetChapter2() : nullptr;
+	const int32 StartupSeconds = Chapter ? Chapter->GetPumpStartupSeconds() : 0;
 
 	// Строка ожидания старосты (10.10.2026): живёт в этом же блоке — отдельно, когда активного
 	// задания нет, и второй строкой под ним, когда есть.
@@ -61,7 +65,7 @@ void UQuestTrackerWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaT
 	// Прячемся без квеста и на модальных экранах (там квест виден в самом диалоге) —
 	// перенос поведения Canvas DrawHUD. Именно содержимое, не сам виджет: Collapsed
 	// на себе убил бы собственный тик (виджет не смог бы развернуться обратно).
-	if ((!Tracked && WaitLine.IsEmpty()) || (PC && PC->IsAnyModalUIOpen()))
+	if ((!Tracked && WaitLine.IsEmpty() && StartupSeconds == 0) || (PC && PC->IsAnyModalUIOpen()))
 	{
 		SetContentVisible(false);
 		return;
@@ -71,6 +75,13 @@ void UQuestTrackerWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaT
 	// Синяя метка побочного задания: на экране вместе со строкой, прячется вместе с ней.
 	RefreshSideQuestMarker(Player);
 	PlaceSideQuestMarker(MyGeometry);
+
+	if (StartupSeconds > 0)
+	{
+		TrackerText->SetText(LastShift::StartupObjective(StartupSeconds));
+		TrackerText->SetColorAndOpacity(FSlateColor(UContraryPdaSettings::Get()->GetQuestKindColor(EQuestKind::Main)));
+		return;
+	}
 
 	if (!Tracked)
 	{
@@ -83,8 +94,7 @@ void UQuestTrackerWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaT
 	// целей вместо служебных тегов, единый формат в одном месте (ADR-050, порция 2).
 	FFormatNamedArguments Args;
 	Args.Add(TEXT("Title"), Tracked->Title);
-	Args.Add(TEXT("Objectives"),
-		QuestObjectiveText::BuildObjectives(*Tracked, ObjectiveFormat, ObjectiveSeparator));
+	Args.Add(TEXT("Objectives"), QuestObjectiveText::BuildObjectives(*Tracked, ObjectiveFormat, ObjectiveSeparator));
 
 	const bool bDone = (Tracked->State == EQuestState::Completed);
 	// У задания своя подсказка, куда нести готовое, — общая строка «вернись к старосте» соврала бы.

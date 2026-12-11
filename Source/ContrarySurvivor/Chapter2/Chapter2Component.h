@@ -4,10 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Engine/TimerHandle.h"
 #include "Chapter2Component.generated.h"
 
 class APlayerCharacter;
 class UContrarySaveGame;
+class UAudioComponent;
 class UQuestComponent;
 class USoundBase;
 struct FQuest;
@@ -27,9 +29,8 @@ struct FQuest;
  * Сюжет вокруг задания (правки Рината 25.10 вечер) держит SyncStoryState, раз в тик:
  *  - ноутбук сдан учёному, а задание Веры не взято — цель «Поговорить с Верой» [230] в журнале
  *    (с меткой на Вере на экране и на карте смартфона); взято — цель уходит;
- *  - пока задание идёт, в сумке лежат «Баллон с воздухом» и «Детектор» (сюжетные предметы);
- *    их нет в сохранении, записанном раньше, — они появляются сами; задание сдано — Вера
- *    забирает снаряжение обратно (выбросить его нельзя, иначе оно лежало бы в сумке вечно).
+ *  - после первого принятия задания в сумке остаются баллон и детектор. Пропущенные
+ *    предметы из старых сохранений восстанавливаются по журналу.
  *
  * Все правила — в Step(Dt, Env): автопроверка подаёт своё окружение и тикает без живого мира.
  * Числа и надписи — UChapter2Settings.
@@ -50,6 +51,7 @@ public:
 		bool bInRefill = false;        // на базе учёных (заправка баллона)
 		float NearestSampleDistance = -1.0f; // до ближайшего не подобранного образца; < 0 — нет
 		float ZoneDistance = -1.0f;    // до края ближайшей низины (0 — внутри); < 0 — низины нет
+		bool bNearestZoneIsRoadHazard = false; // у насосной детектор реагирует на саму низину
 		FVector HeroLocation = FVector::ZeroVector;
 		TArray<FVector> SampleLocations; // не подобранные образцы, которые сейчас видны
 		// Свои числа низины, в которой (или у которой) стоит герой (настройки экземпляра на уровне);
@@ -60,6 +62,7 @@ public:
 	};
 
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	FEnv GatherEnv() const;
@@ -105,8 +108,9 @@ public:
 
 	// --- Образцы ---
 
-	bool CollectSample(FName SampleId);
-	bool IsSamplePicked(FName SampleId) const { return PickedSamples.Contains(SampleId); }
+	bool CollectSample(FName SampleId, bool bRoadFormation = false);
+	bool IsSamplePicked(FName SampleId) const { return PickedSamples.Contains(SampleId) || PickedRoadFormations.Contains(SampleId); }
+	bool CanCollectRoadFormations() const;
 	int32 GetPickedCount() const { return PickedSamples.Num(); }
 
 	// Ход задания по журналу героя.
@@ -167,6 +171,7 @@ public:
 	void StartChapterEnd();
 	AActor* GetPumpInteraction() const;
 	void UsePumpInteraction(AActor* Target, float Range);
+	int32 GetPumpStartupSeconds() const;
 	bool IsChapterEndShown() const { return bChapterEndShown; }
 
 	const FEnv& GetLastEnv() const { return LastEnv; }
@@ -182,13 +187,21 @@ private:
 	UQuestComponent* GetQuests() const;
 	void ShowMessage(const FText& Text) const;
 	void PlayBeep() const;
+	void StartPumpStartup(float Remaining);
+	void FinishPumpStartup();
+	void StopPumpStartup();
+	float GetPumpStartupRemaining() const;
+	FTimerHandle PumpStartupTimer;
+	TWeakObjectPtr<UAudioComponent> PumpStartupAudio;
+	UPROPERTY(EditDefaultsOnly, Category = "Последняя смена")
+	TObjectPtr<USoundBase> PumpStartupSound;
 	TWeakObjectPtr<AActor> PumpGenerator;
 	TWeakObjectPtr<AActor> PumpRadio;
 	UPROPERTY(EditDefaultsOnly, Category = "Последняя смена")
 	TObjectPtr<USoundBase> PumpRecording;
 
 	// Положить в сумку недостающее снаряжение (bWant) либо забрать его оттуда.
-	void SyncGearInBag(bool bWantTank, bool bWantDetector);
+	void SyncGearInBag(bool bOwnsGear);
 
 	// Встречи с наёмником на уровне — к исходному состоянию (новая игра, точки сюжета).
 	void ResetMercenaryEncounters();
@@ -198,6 +211,7 @@ private:
 	bool bMaskOn = false;
 	float AirSeconds = 0.0f;
 	TArray<FName> PickedSamples;
+	TArray<FName> PickedRoadFormations;
 	bool bMercenaryDefeated = false;
 	bool bChapterEndShown = false;
 	TArray<FName> Notes;

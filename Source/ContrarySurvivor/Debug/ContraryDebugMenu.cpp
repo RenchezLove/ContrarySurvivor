@@ -773,7 +773,10 @@ bool SetStoryChapter2(APlayerCharacter* Player, EChapter2DebugPoint Point)
 		TArray<FName> Ids;
 		for (TActorIterator<AAnomalyFormation> It(World); It; ++It)
 		{
-			Ids.AddUnique(It->GetFormationId());
+			if (!It->IsRoadFormation())
+			{
+				Ids.AddUnique(It->GetFormationId());
+			}
 		}
 		Ids.Sort(FNameLexicalLess());
 		for (int32 Index = 1; Index <= Chapter2->GetSamplesTotal(); ++Index)
