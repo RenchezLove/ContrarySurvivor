@@ -4423,3 +4423,16 @@ msgctxt "LastShift,CargoQuestion"
 msgid "Как узнать, что было дальше?"
 msgstr "Как узнать, что было дальше?"
 
+#. Key:	TradeFormationDescription
+#. SourceLocation:	Source/ContrarySurvivor/Chapter2/AnomalyFormationItem.cpp(44)
+#: Source/ContrarySurvivor/Chapter2/AnomalyFormationItem.cpp(44)
+msgctxt "Chapter2,TradeFormationDescription"
+msgid "Светящийся нарост из отравленной низины. Его можно продать торговцу."
+msgstr "Светящийся нарост из отравленной низины. Его можно продать торговцу."
+
+#. Key:	PlacePumpStation
+#. SourceLocation:	Source/ContrarySurvivor/UI/PdaScreenWidget.cpp(1812)
+#: Source/ContrarySurvivor/UI/PdaScreenWidget.cpp(1812)
+msgctxt "Pda,PlacePumpStation"
+msgid "Насосная станция"
+msgstr "Насосная станция"

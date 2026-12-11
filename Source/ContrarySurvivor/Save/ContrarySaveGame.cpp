@@ -1,6 +1,47 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySaveGame.h"
+#include "ContrarySurvivor/Chapter2/AnomalyFormationItem.h"
+#include "ContrarySurvivor/Chapter2/Chapter2Rules.h"
+
+void UContrarySaveGame::MigrateRoadFormationInventory()
+{
+	if (bIndependentRoadFormationInventory)
+	{
+		return;
+	}
+	bIndependentRoadFormationInventory = true;
+	const int32 RoadCount = Chapter2PickedRoadFormations.Num();
+	if (RoadCount == 0)
+	{
+		return;
+	}
+	int32 RemainingToConvert = RoadCount;
+	for (int32 Index = InventoryEntries.Num() - 1; Index >= 0 && RemainingToConvert > 0; --Index)
+	{
+		FSavedInventoryEntry& Entry = InventoryEntries[Index];
+		if (!AAnomalyFormationItem::IsFormationKey(Entry.ItemName))
+		{
+			continue;
+		}
+		const int32 Converted = FMath::Clamp(Entry.StackCount, 0, RemainingToConvert);
+		Entry.StackCount -= Converted;
+		RemainingToConvert -= Converted;
+		if (Entry.StackCount <= 0)
+		{
+			InventoryEntries.RemoveAt(Index);
+		}
+	}
+	// In the old format even an absent stack was reconstructed from these persisted pickup IDs.
+	const int32 StackLimit = FMath::Max(1, GetDefault<AAnomalyFormationItem>()->MaxStackCount);
+	for (int32 Remaining = RoadCount; Remaining > 0; Remaining -= StackLimit)
+	{
+		FSavedInventoryEntry& Resource = InventoryEntries.AddDefaulted_GetRef();
+		Resource.ClassPath = AAnomalyFormationItem::StaticClass()->GetPathName();
+		Resource.ItemName = Chapter2Ids::TradeFormationItemKey;
+		Resource.StackCount = FMath::Min(Remaining, StackLimit);
+	}
+}
 
 void UContrarySaveGame::CopyRetentionData(const UContrarySaveGame* From, UContrarySaveGame* To)
 {

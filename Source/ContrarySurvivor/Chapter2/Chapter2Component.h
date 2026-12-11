@@ -86,6 +86,7 @@ public:
 	// недостающие, убирает лишние) — так и старое сохранение получает предметы само.
 	int32 GetWantedFormationsInBag() const;
 	int32 CountFormationsInBag() const;
+	int32 CountFormationsInBag(const TCHAR* ItemKey) const;
 	void SyncFormationsInBag();
 
 	// --- Аппарат и воздух ---
@@ -216,6 +217,7 @@ private:
 
 	// Встречи с наёмником на уровне — к исходному состоянию (новая игра, точки сюжета).
 	void ResetMercenaryEncounters();
+	bool AddFormationsToBag(const TCHAR* ItemKey, int32 Count);
 
 	// Сохраняемое.
 	bool bApparatusGiven = false;

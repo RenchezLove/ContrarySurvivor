@@ -8,7 +8,7 @@
 
 AAnomalyFormationItem::AAnomalyFormationItem()
 {
-	// Все образования — одна плитка с числом; больше, чем бывает в зоне (до 20), не соберётся.
+	// Экземпляр с дорожным ключом получает категорию ресурса в ApplyFormationDefaults.
 	ItemName = Chapter2Ids::FormationItemKey;
 	StackCount = 1;
 	MaxStackCount = 99;
@@ -29,14 +29,21 @@ void AAnomalyFormationItem::PostInitializeComponents()
 
 void AAnomalyFormationItem::ApplyFormationDefaults()
 {
-	if (!IsFormationKey(ItemName))
+	const bool bResource = ItemName == Chapter2Ids::TradeFormationItemKey;
+	if (!IsFormationKey(ItemName) && !bResource)
 	{
 		return;
 	}
 	const UChapter2Settings* S = UChapter2Settings::Get();
+	bStoryItem = !bResource;
+	ItemCategory = bResource ? EItemCategory::Resource : EItemCategory::Quest;
 	// Название — всегда из настроек: правка текста доходит и до предмета из сохранения.
 	ItemDisplayText = S->FormationNameText;
-	if (ItemDescription.IsEmpty())
+	if (bResource)
+	{
+		ItemDescription = NSLOCTEXT("Chapter2", "TradeFormationDescription", "Светящийся нарост из отравленной низины. Его можно продать торговцу.").ToString();
+	}
+	else if (ItemDescription.IsEmpty())
 	{
 		ItemDescription = S->FormationDescriptionText.ToString();
 	}

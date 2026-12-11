@@ -18,6 +18,10 @@
 // Слоты сохранения ИЗОЛИРОВАННЫЕ (ASaveTestPlayerCharacter), в конце удаляются.
 
 #include "Misc/AutomationTest.h"
+#include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
+#include "Misc/ScopeExit.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -31,6 +35,9 @@
 #include "ContrarySurvivor/Chapter2/LastShift.h"
 #include "ContrarySurvivor/Chapter2/VeraNPC.h"
 #include "ContrarySurvivor/Actors/ScientistNPCs.h"
+#include "ContrarySurvivor/Actors/StashChest.h"
+#include "ContrarySurvivor/Components/CorpseLootComponent.h"
+#include "ContrarySurvivor/UI/CorpseLootWidget.h"
 #include "ContrarySurvivor/Characters/MasterTrader.h"
 #include "ContrarySurvivor/Components/QuestComponent.h"
 #include "ContrarySurvivor/Components/StatsComponent.h"
@@ -152,6 +159,131 @@ namespace Chapter2FormationTest
 // ===========================================================================
 // 1. Подобранное образование — предмет в сумке; продать и выбросить нельзя; Вера забирает.
 // ===========================================================================
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRoadLootTradeTest, "ContrarySurvivor.Chapter2.Formation2710.RoadLootTrade", Chapter2FormationTestFlags)
+bool FRoadLootTradeTest::RunTest(const FString& Parameters)
+{
+	using namespace Chapter2FormationTest;
+	const FString Slot = TEXT("QAFormationTrade_") + FGuid::NewGuid().ToString();
+	UWorld* World = nullptr;
+	ON_SCOPE_EXIT { Destroy(World); DeleteSlot(Slot); };
+	ASaveTestPlayerCharacter* Player = nullptr;
+	UChapter2Component* Chapter = nullptr;
+	// Continue travels from the boot level into a fresh gameplay world, then restores its pawn once.
+	auto ContinueInFreshWorld = [&]()
+	{
+		Destroy(World);
+		World = Create();
+		if (!World) { return false; }
+		const FTransform Transform(FVector(0, 0, 100));
+		Player = World->SpawnActorDeferred<ASaveTestPlayerCharacter>(ASaveTestPlayerCharacter::StaticClass(), Transform,
+			nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+		if (!Player) { return false; }
+		Player->UseTestSaveSlot(Slot);
+		Player->FinishSpawning(Transform);
+		Chapter = Player->GetChapter2();
+		return Chapter && Player->LoadGameForContinue();
+	};
+
+	UContrarySaveGame* OldSave = nullptr;
+	FString Path;
+	if (FParse::Value(FCommandLine::Get(), TEXT("FormationMigrationFixture="), Path))
+	{
+		TArray<uint8> Bytes;
+		if (!TestTrue(TEXT("Read fixture"), FFileHelper::LoadFileToArray(Bytes, *Path))) { return false; }
+		OldSave = Cast<UContrarySaveGame>(UGameplayStatics::LoadGameFromMemory(Bytes));
+	}
+	else
+	{
+		OldSave = NewObject<UContrarySaveGame>();
+		OldSave->bHasData = true;
+		OldSave->bChapter2EndShown = true;
+		OldSave->Chapter2PickedRoadFormations = { FName("PumpRoad_Sample1"), FName("PumpRoad_Sample2"), FName("PumpRoad_Sample3") };
+		FSavedInventoryEntry& Legacy = OldSave->InventoryEntries.AddDefaulted_GetRef();
+		Legacy.ItemName = Chapter2Ids::FormationItemKey;
+		Legacy.ClassPath = AAnomalyFormationItem::StaticClass()->GetPathName();
+		Legacy.StackCount = OldSave->Chapter2PickedRoadFormations.Num();
+	}
+	if (!TestNotNull(TEXT("Legacy save"), OldSave)) { return false; }
+	const TArray<FName> Picked = OldSave->Chapter2PickedRoadFormations;
+	if (!TestTrue(TEXT("Old save contains road pickups"), !Picked.IsEmpty() && !OldSave->bIndependentRoadFormationInventory)) { return false; }
+	if (!TestTrue(TEXT("Write independent test slot"), UGameplayStatics::SaveGameToSlot(OldSave, Slot, 0))) { return false; }
+	if (!TestTrue(TEXT("Continue the legacy save"), ContinueInFreshWorld())) { return false; }
+	TestEqual(TEXT("One saleable resource per old road pickup"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), Picked.Num());
+	AMasterInventoryItem* Resource = nullptr;
+	for (AMasterInventoryItem* Item : Player->GetInventory()->GetInventoryItems())
+	{
+		if (IsValid(Item) && Item->ItemName == Chapter2Ids::TradeFormationItemKey) { Resource = Item; break; }
+	}
+	if (!TestNotNull(TEXT("Converted inventory stack"), Resource)) { return false; }
+	TestTrue(TEXT("Stack is a transferable non-story resource"), Resource->GetItemCategory() == EItemCategory::Resource && !Player->RefuseStoryItem(Resource));
+	auto OpenStash = [&]()
+	{
+		UCorpseLootWidget* Window = NewObject<UCorpseLootWidget>();
+		Window->InitCorpseLoot(APersonalStashStorage::Get(World, true)->GetContainer(), Player);
+		return Window;
+	};
+	if (!TestTrue(TEXT("Move resource through the actual search screen"), OpenStash()->TakeItemFromPlayer(Resource))) { return false; }
+	Chapter->SyncStoryState();
+	TestEqual(TEXT("Chapter sync leaves transferred stack out of backpack"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), Picked.Num() - Resource->StackCount);
+	if (!TestTrue(TEXT("Save with resource in storage"), Player->SaveGame()) || !TestTrue(TEXT("Reload stored resource"), ContinueInFreshWorld())) { return false; }
+	Resource = nullptr;
+	for (AMasterInventoryItem* Stored : APersonalStashStorage::Get(World, true)->GetContainer()->GetLootItems())
+	{
+		if (IsValid(Stored) && Stored->ItemName == Chapter2Ids::TradeFormationItemKey) { Resource = Stored; break; }
+	}
+	if (!TestNotNull(TEXT("Stored resource restored"), Resource)
+		|| !TestTrue(TEXT("Recover resource through the search screen"), OpenStash()->TakeItemToBackpack(Resource))) { return false; }
+	TestEqual(TEXT("No duplicate after returning from storage"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), Picked.Num());
+
+	float Price = 0.f;
+	for (const TCHAR* TraderPath : { TEXT("/Game/Characters/Trader/BP_Trader.BP_Trader_C"),
+		TEXT("/Game/Characters/Scientist/BP_ScientistTrader.BP_ScientistTrader_C") })
+	{
+		UClass* Class = LoadClass<AMasterTrader>(nullptr, TraderPath);
+		if (!TestNotNull(TEXT("Shipping trader class"), Class)) { return false; }
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		AMasterTrader* Trader = World->SpawnActor<AMasterTrader>(Class, FVector(500,500,100), FRotator::ZeroRotator, SpawnParams);
+		if (!TestNotNull(TEXT("Merchant instance"), Trader)) { return false; }
+		FText Reason;
+		TestTrue(TEXT("Merchant agrees to purchase"), Trader->CanBuyFromPlayer(Resource, Player, Reason));
+		Price = Trader->GetSellValue(Resource);
+		TestTrue(TEXT("Merchant offers a positive price"), Price > 0.f);
+		AddInfo(FString::Printf(TEXT("%s: %.2f per formation"), TraderPath, Price));
+	}
+	const float Balance = Player->GetStats()->GetMoney();
+	Player->Shop_SellItemQty(Resource, Price, 1);
+	TestEqual(TEXT("One resource sold"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), Picked.Num() - 1);
+	TestEqual(TEXT("Correct quantity payment"), Player->GetStats()->GetMoney(), Balance + Price);
+	Chapter->SyncStoryState();
+	TestTrue(TEXT("Sold pickup cannot be collected again"), !Chapter->CollectSample(Picked[0], true));
+	if (!TestTrue(TEXT("Save after sale"), Player->SaveGame())) { return false; }
+	const UContrarySaveGame* Saved = Cast<UContrarySaveGame>(UGameplayStatics::LoadGameFromSlot(Slot, 0));
+	if (!TestNotNull(TEXT("Read saved sale"), Saved)) { return false; }
+	int32 SavedTradeCount = 0;
+	for (const FSavedInventoryEntry& Entry : Saved->InventoryEntries)
+	{
+		if (Entry.ItemName == Chapter2Ids::TradeFormationItemKey) { SavedTradeCount += Entry.StackCount; }
+	}
+	TestTrue(TEXT("Save is migrated"), Saved->bIndependentRoadFormationInventory);
+	TestEqual(TEXT("Saved backpack has exactly the unsold units"), SavedTradeCount, Picked.Num() - 1);
+	if (!TestTrue(TEXT("Continue after sale"), ContinueInFreshWorld())) { return false; }
+	TestEqual(TEXT("Sold unit is not restored"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), Picked.Num() - 1);
+	for (AMasterInventoryItem* Stack : Player->GetInventory()->GetInventoryItems())
+	{
+		if (IsValid(Stack) && Stack->ItemName == Chapter2Ids::TradeFormationItemKey)
+		{
+			Player->Shop_SellItemQty(Stack, Price, Stack->StackCount);
+		}
+	}
+	if (!TestTrue(TEXT("Save empty backpack stack"), Player->SaveGame()) || !TestTrue(TEXT("Continue after selling final unit"), ContinueInFreshWorld())) { return false; }
+	Chapter->SyncStoryState();
+	TestEqual(TEXT("Final unit stays sold after reload"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), 0);
+	TestEqual(TEXT("Payment for every unit persists"), Player->GetStats()->GetMoney(), Balance + Price * Picked.Num());
+	for (FName Id : Picked) { TestTrue(TEXT("World pickup stays collected"), Chapter->IsSamplePicked(Id)); }
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FChapter2FormationItemTest, "ContrarySurvivor.Chapter2.Formation2710.ItemInBag", Chapter2FormationTestFlags)
 
 bool FChapter2FormationItemTest::RunTest(const FString& Parameters)

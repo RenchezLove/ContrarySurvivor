@@ -379,8 +379,11 @@ bool UChapter2Component::CollectSample(FName SampleId, bool bRoadFormation)
 	LocatorSecondsWithoutPickup = 0.0f; // нашёл — стрелка-подсказка снова ждёт своё время
 	if (bRoadFormation)
 	{
+		if (!AddFormationsToBag(Chapter2Ids::TradeFormationItemKey, 1))
+		{
+			return false;
+		}
 		PickedRoadFormations.Add(SampleId);
-		SyncFormationsInBag();
 		RefreshSampleActors();
 		if (APlayerCharacter* Player = GetPlayer())
 		{
@@ -647,12 +650,17 @@ int32 UChapter2Component::GetWantedFormationsInBag() const
 	const FQuest* Samples = FindSamplesQuest();
 	if (!Samples || !UQuestComponent::IsInActivePhase(*Samples))
 	{
-		return PickedRoadFormations.Num();
+		return 0;
 	}
-	return PickedRoadFormations.Num() + FMath::Max(0, GetSamplesDone());
+	return FMath::Max(0, GetSamplesDone());
 }
 
 int32 UChapter2Component::CountFormationsInBag() const
+{
+	return CountFormationsInBag(Chapter2Ids::FormationItemKey) + CountFormationsInBag(Chapter2Ids::TradeFormationItemKey);
+}
+
+int32 UChapter2Component::CountFormationsInBag(const TCHAR* ItemKey) const
 {
 	const APlayerCharacter* Player = GetPlayer();
 	const UInventoryComponent* Inventory = Player ? Player->GetInventory() : nullptr;
@@ -661,7 +669,7 @@ int32 UChapter2Component::CountFormationsInBag() const
 	{
 		for (const AMasterInventoryItem* Item : Inventory->GetInventoryItems())
 		{
-			if (IsValid(Item) && AAnomalyFormationItem::IsFormationKey(Item->ItemName))
+			if (IsValid(Item) && Item->ItemName == ItemKey)
 			{
 				Count += FMath::Max(0, Item->StackCount);
 			}
@@ -680,7 +688,7 @@ void UChapter2Component::SyncFormationsInBag()
 		return;
 	}
 	const int32 Want = GetWantedFormationsInBag();
-	int32 Have = CountFormationsInBag();
+	const int32 Have = CountFormationsInBag(Chapter2Ids::FormationItemKey);
 	if (Have == Want)
 	{
 		return;
@@ -716,19 +724,34 @@ void UChapter2Component::SyncFormationsInBag()
 
 	// Недостающие — одной стопкой (AddItem сам сольёт её с уже лежащей). В сумке нет предела
 	// по числу вещей, поэтому сюжетный предмет помещается всегда.
-	const int32 Missing = Want - Have;
+	AddFormationsToBag(Chapter2Ids::FormationItemKey, Want - Have);
+}
+
+bool UChapter2Component::AddFormationsToBag(const TCHAR* ItemKey, int32 Count)
+{
+	APlayerCharacter* Player = GetPlayer();
+	UInventoryComponent* Inventory = Player ? Player->GetInventory() : nullptr;
+	UWorld* World = GetWorld();
+	if (!World || !Inventory || Count <= 0)
+	{
+		return false;
+	}
 	const FTransform SpawnTM(Player->GetActorRotation(), Player->GetActorLocation());
 	AMasterInventoryItem* Item = ContraryItems::SpawnItem(World, AAnomalyFormationItem::StaticClass(), SpawnTM, Player,
-		[Missing](AMasterInventoryItem& It) { It.ItemName = Chapter2Ids::FormationItemKey; It.StackCount = Missing; });
+		[ItemKey, Count](AMasterInventoryItem& It) { It.ItemName = ItemKey; It.StackCount = Count; });
 	if (!Item)
 	{
-		return;
+		return false;
 	}
 	// Предмет сумки — данные, а не объект сцены.
 	Item->SetActorHiddenInGame(true);
 	Item->SetActorEnableCollision(false);
-	Inventory->AddItem(Item);
-	UE_LOG(LogQA, Display, TEXT("QA: chapter2 в сумку положено аномальных образований: %d (всего %d)"), Missing, CountFormationsInBag());
+	if (!Inventory->AddItem(Item))
+	{
+		Item->Destroy();
+		return false;
+	}
+	return true;
 }
 
 void UChapter2Component::ResetMercenaryEncounters()

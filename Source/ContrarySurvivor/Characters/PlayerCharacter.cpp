@@ -2524,6 +2524,7 @@ bool APlayerCharacter::SaveGame()
     // «предмет может лежать в InventoryItems и быть экипированным одновременно») — отдельно
     // спрашивать GetEquippedArmor по слотам не нужно, IsItemEquipped на том же предмете хватает.
     Save->InventoryEntries.Reset();
+    Save->bIndependentRoadFormationInventory = true;
     if (Inventory)
     {
         for (const AMasterInventoryItem* Item : Inventory->GetInventoryItems())
@@ -2801,6 +2802,7 @@ UContrarySaveGame* APlayerCharacter::LoadOrCreateSaveObject() const
         if (UContrarySaveGame* Loaded = Cast<UContrarySaveGame>(
             UGameplayStatics::LoadGameFromSlot(SaveSlotName, SaveUserIndex)))
         {
+            Loaded->MigrateRoadFormationInventory();
             return Loaded;
         }
     }
@@ -2864,6 +2866,7 @@ bool APlayerCharacter::LoadGameForContinue()
     //     новый путь запишет слот в этот момент, туда уедет уже полное состояние.
     bRestoringSaveState = true;
 
+    Save->MigrateRoadFormationInventory();
     RestoreInventoryAndArmor(Save);
 
     // Личный сундук: содержимое общего хранилища — из того же сохранения, что рюкзак

@@ -36,6 +36,7 @@ namespace Chapter2Ids
 	// Служебный ключ предмета «Аномальное образование» (правка Рината 27.10.2026): подобранное
 	// образование лежит в сумке, пока задание не сдано Вере.
 	inline const TCHAR* const FormationItemKey = TEXT("AnomalyFormation");
+	inline const TCHAR* const TradeFormationItemKey = TEXT("AnomalyFormationResource");
 }
 
 namespace Chapter2Rules

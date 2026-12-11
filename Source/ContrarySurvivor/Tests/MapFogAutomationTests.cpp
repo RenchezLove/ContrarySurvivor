@@ -22,6 +22,8 @@
 #include "ContrarySurvivor/Data/ContraryPdaSettings.h"
 #include "ContrarySurvivor/Debug/ContraryDebugMenu.h"
 #include "ContrarySurvivor/Save/ContrarySaveGame.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
+#include "Engine/TargetPoint.h"
 #include "ContrarySurvivor/UI/PdaMapFog.h"
 #include "ContrarySurvivor/UI/PdaScreenWidget.h"
 #include "Blueprint/UserWidget.h"
@@ -551,6 +553,50 @@ bool FMapFogWindowTest::RunTest(const FString& Parameters)
 
 	MapFogTest::Destroy(World);
 	MapFogTest::DeleteSlot(TEXT("ContraryMapFogWindowQA"));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPumpStationDiscoveryTest,
+	"ContrarySurvivor.Pda.MapFog.PumpStationUsesExistingExploration", MapFogTestFlags)
+
+bool FPumpStationDiscoveryTest::RunTest(const FString&)
+{
+	MapFogTest::FScopedMapSettings Scoped;
+	UWorld* World = MapFogTest::Create();
+	if (!TestNotNull(TEXT("World"), World)) { return false; }
+	auto* Player = MapFogTest::Spawn<ASaveTestPlayerCharacter>(World, FVector(-3950., -4650., 100.));
+	auto* Generator = MapFogTest::Spawn<ATargetPoint>(World, FVector(12140., 3730., 85.));
+	auto* Radio = MapFogTest::Spawn<ATargetPoint>(World, FVector(10620., 3844., 105.));
+	auto* Window = CreateWidget<UPdaScreenWidget>(World, UPdaScreenWidget::StaticClass());
+	if (!Player || !Generator || !Radio || !Window)
+	{
+		AddError(TEXT("Missing phone fixture"));
+		MapFogTest::Destroy(World);
+		return false;
+	}
+	Player->UseTestSaveSlot(TEXT("ContraryPumpStationMapQA"));
+	const FVector Center = (Generator->GetActorLocation() + Radio->GetActorLocation()) * 0.5;
+	auto* Exploration = Player->GetMapExploration();
+	Exploration->ResetToVillage();
+	// A save that predates the map landmark contains only the original fog grid.
+	Exploration->RevealAroundWorld(FVector2D(Center), 1200.f);
+	auto* OldSave = NewObject<UContrarySaveGame>();
+	Exploration->WriteToSave(OldSave);
+	Exploration->ResetToVillage();
+	Generator->Tags.Add(LastShift::Generator);
+	Radio->Tags.Add(LastShift::Radio);
+	Window->InitPda(Player);
+	const FString Name = NSLOCTEXT("Pda", "PlacePumpStation", "Насосная станция").ToString();
+	TestEqual(TEXT("New game hides the station"), MapFogTest::CountLabel(Window, *Name), 0);
+	Exploration->RestoreFromSave(OldSave);
+	Window->RefreshNow();
+	TestEqual(TEXT("An older explored grid reveals exactly one station"), MapFogTest::CountLabel(Window, *Name), 1);
+	Exploration->ResetToVillage();
+	MapFogTest::MoveTo(Player, FVector2D(Center));
+	Exploration->RevealAroundOwner();
+	Window->RefreshNow();
+	TestEqual(TEXT("Approaching the real anchors reveals the station"), MapFogTest::CountLabel(Window, *Name), 1);
+	MapFogTest::Destroy(World);
 	return true;
 }
 

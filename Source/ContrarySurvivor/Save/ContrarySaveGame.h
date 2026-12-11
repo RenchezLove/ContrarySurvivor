@@ -396,6 +396,12 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
 	TArray<FName> Chapter2PickedRoadFormations;
 
+	// Older saves counted road loot in the same protected stack as Vera's quest samples.
+	UPROPERTY()
+	bool bIndependentRoadFormationInventory = false;
+
+	void MigrateRoadFormationInventory();
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Save|Chapter2")
 	bool bChapter2MercenaryDefeated = false;
 

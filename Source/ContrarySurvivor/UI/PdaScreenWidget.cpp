@@ -6,6 +6,7 @@
 #include "ContrarySurvivor/Actors/TalkerNPC.h"
 #include "ContrarySurvivor/Actors/VillageZone.h"
 #include "ContrarySurvivor/Characters/PlayerCharacter.h"
+#include "ContrarySurvivor/Chapter2/LastShift.h"
 #include "ContrarySurvivor/Components/MapExplorationComponent.h"
 #include "ContrarySurvivor/Components/QuestComponent.h"
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA
@@ -42,6 +43,7 @@
 #include "Components/ScrollBoxSlot.h"
 #include "Components/TextBlock.h"
 #include "Engine/Texture2D.h"
+#include "Engine/TargetPoint.h"
 #include "Engine/World.h"
 #include "EngineUtils.h" // TActorIterator
 #include "Misc/App.h" // CanEverRender: в служебных запусках без отрисовки картинку черноты не заводим
@@ -1788,6 +1790,22 @@ void UPdaScreenWidget::RebuildMap()
 		if (IsPlaceRevealed(Place.Location))
 		{
 			AddMapDot(Place.Location, 12.0f, Place.Color, Place.Name);
+		}
+	}
+	const ATargetPoint* PumpGenerator = nullptr;
+	const ATargetPoint* PumpRadio = nullptr;
+	for (TActorIterator<ATargetPoint> It(World); It; ++It)
+	{
+		if (It->ActorHasTag(LastShift::Generator)) { PumpGenerator = *It; }
+		if (It->ActorHasTag(LastShift::Radio)) { PumpRadio = *It; }
+		if (PumpGenerator && PumpRadio) { break; }
+	}
+	if (PumpGenerator && PumpRadio)
+	{
+		const FVector StationCenter = (PumpGenerator->GetActorLocation() + PumpRadio->GetActorLocation()) * 0.5;
+		if (IsPlaceRevealed(StationCenter))
+		{
+			AddMapDot(StationCenter, 12.0f, NeutralPlaceColor, NSLOCTEXT("Pda", "PlacePumpStation", "Насосная станция"));
 		}
 	}
 
