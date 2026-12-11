@@ -70,8 +70,12 @@ public:
 	// Для Auto отдаёт средний уровень: живое значение считает GetEffectivePreset().
 	static int32 ScalabilityLevelFor(EContraryGraphicsPreset Preset);
 
-	// Предел кадров: спека — «30» либо «без ограничения» (0 = предела нет).
-	static float FrameRateLimitFor(bool bLimitTo30);
+	// Порядок переключения кнопки: без ограничения → 30 → 60 → без ограничения.
+	static float NextFrameRateLimit(float CurrentLimit);
+
+	// Для заданного лимита выбираем наименьшую кратную частоту экрана. Без лимита
+	// или без кратной частоты выбираем самую высокую доступную.
+	static int32 ChooseDisplayRefreshRate(int32 FrameLimit, const TArray<int32>& DisplayRates);
 
 	// Подпись под ползунком масштаба: «70% — это 504 на 1120» (спека, дословный пример).
 	static FText MakeResolutionScaleLabel(int32 Percent, const FIntPoint& ScreenSize);
@@ -96,7 +100,6 @@ public:
 	EContraryGraphicsPreset GetEffectivePreset() const;
 
 	int32 GetResolutionScalePercent() const { return ResolutionScalePercent; }
-	bool IsFrameRateLimitedTo30() const { return bLimitFrameRateTo30; }
 	bool IsFpsCounterShown() const { return bShowFpsCounter; }
 	float GetMusicVolume() const { return MusicVolume; }
 	float GetEffectsVolume() const { return EffectsVolume; }
@@ -111,7 +114,7 @@ public:
 
 	void SetQualityPreset(EContraryGraphicsPreset NewPreset);
 	void SetResolutionScalePercent(int32 NewPercent);
-	void SetFrameRateLimitedTo30(bool bLimit);
+	void CycleFrameRateLimit();
 	void SetFpsCounterShown(bool bShow);
 	void SetMusicVolume(float NewVolume);
 	void SetEffectsVolume(float NewVolume);
@@ -147,7 +150,7 @@ public:
 	static constexpr float MinTouchButtonsOpacity = 0.2f;
 	static constexpr float MaxTouchButtonsOpacity = 1.0f;
 
-	// Значения по умолчанию (ADR-062: масштаб 100%, предел кадров 30; счётчик кадров выключен).
+	// По умолчанию масштаб 100%, частота кадров без ограничения, счётчик выключен.
 	static constexpr int32 DefaultResolutionScalePercent = 100;
 	static constexpr float DefaultControlSensitivity = 1.0f;
 	static constexpr float DefaultTouchButtonsOpacity = 0.5f; // прежняя TouchIdleOpacity контроллера
@@ -155,6 +158,8 @@ public:
 
 	// Сброс к заводским значениям (движок зовёт при порче/устаревании файла настроек).
 	virtual void SetToDefaults() override;
+	virtual void LoadSettings(bool bForceReload = false) override;
+	virtual void ApplyNonResolutionSettings() override;
 
 protected:
 	// --- Графика ---
@@ -164,9 +169,6 @@ protected:
 
 	UPROPERTY(Config)
 	int32 ResolutionScalePercent = DefaultResolutionScalePercent;
-
-	UPROPERTY(Config)
-	bool bLimitFrameRateTo30 = true;
 
 	UPROPERTY(Config)
 	bool bShowFpsCounter = false;

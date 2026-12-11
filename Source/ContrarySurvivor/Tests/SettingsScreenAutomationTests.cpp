@@ -7,7 +7,7 @@
 //
 // Что здесь доказывается:
 //   * масштаб разрешения живёт в границах 50–100 с шагом 10 (спека), любое число прижимается;
-//   * значения по умолчанию — те, что записаны в ADR-062 (масштаб 100%, предел кадров 30,
+//   * значения по умолчанию (масштаб 100%, частота кадров без ограничения,
 //     счётчик кадров ВЫКЛЮЧЕН, пресет «Авто»);
 //   * настройки переживают перезапуск игры: записанное в файл настроек читается обратно
 //     (файл временный, боевой GameUserSettings.ini разработчика тесты не трогают);
@@ -33,6 +33,7 @@
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Templates/UnrealTemplate.h"
 
 static constexpr EAutomationTestFlags SettingsTestFlags =
 	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter;
@@ -89,7 +90,7 @@ bool FSettingsDefaultsTest::RunTest(const FString& Parameters)
 
 	TestEqual(TEXT("Пресет по умолчанию — «Авто»"), Settings->GetQualityPreset(), EContraryGraphicsPreset::Auto);
 	TestEqual(TEXT("Масштаб разрешения по умолчанию 100%"), Settings->GetResolutionScalePercent(), 100);
-	TestTrue(TEXT("Ограничение кадров по умолчанию включено (30)"), Settings->IsFrameRateLimitedTo30());
+	TestEqual(TEXT("После сброса частота кадров без ограничения"), Settings->GetFrameRateLimit(), 0.0f);
 	TestFalse(TEXT("Счётчик кадров по умолчанию ВЫКЛЮЧЕН (спека)"), Settings->IsFpsCounterShown());
 	TestEqual(TEXT("Громкость музыки по умолчанию полная"), Settings->GetMusicVolume(), 1.0f);
 	TestEqual(TEXT("Громкость эффектов по умолчанию полная"), Settings->GetEffectsVolume(), 1.0f);
@@ -140,7 +141,7 @@ bool FSettingsPersistTest::RunTest(const FString& Parameters)
 
 	TestEqual(TEXT("Пресет прочитан из файла"), Loaded->GetQualityPreset(), EContraryGraphicsPreset::High);
 	TestEqual(TEXT("Масштаб разрешения прочитан из файла"), Loaded->GetResolutionScalePercent(), 70);
-	TestFalse(TEXT("Снятое ограничение кадров прочитано"), Loaded->IsFrameRateLimitedTo30());
+	TestEqual(TEXT("Снятое ограничение кадров прочитано"), Loaded->GetFrameRateLimit(), 0.0f);
 	TestTrue(TEXT("Включённый счётчик кадров прочитан"), Loaded->IsFpsCounterShown());
 	TestEqual(TEXT("Громкость музыки прочитана"), Loaded->GetMusicVolume(), 0.3f, 0.001f);
 	TestEqual(TEXT("Громкость эффектов прочитана"), Loaded->GetEffectsVolume(), 0.4f, 0.001f);
@@ -156,7 +157,7 @@ bool FSettingsPersistTest::RunTest(const FString& Parameters)
 	// (Боевой файл настроек разработчика тесты при этом не трогают вовсе.)
 	static const TCHAR* SavedFieldNames[] =
 	{
-		TEXT("QualityPreset"), TEXT("ResolutionScalePercent"), TEXT("bLimitFrameRateTo30"),
+		TEXT("QualityPreset"), TEXT("ResolutionScalePercent"), TEXT("FrameRateLimit"),
 		TEXT("bShowFpsCounter"), TEXT("MusicVolume"), TEXT("EffectsVolume"),
 		TEXT("ControlSensitivity"), TEXT("TouchButtonsOpacity"), TEXT("bVibrationEnabled"),
 	};
@@ -246,9 +247,15 @@ bool FSettingsFrameLimitTest::RunTest(const FString& Parameters)
 {
 	using USettings = UContrarySurvivorGameUserSettings;
 
-	// Спека: «Ограничение кадров: 30 или без ограничения» (0 у движка = предела нет).
-	TestEqual(TEXT("Включено — предел 30 кадров"), USettings::FrameRateLimitFor(true), 30.0f);
-	TestEqual(TEXT("Выключено — предела нет"), USettings::FrameRateLimitFor(false), 0.0f);
+	TestEqual(TEXT("Без ограничения → 30"), USettings::NextFrameRateLimit(0), 30.0f);
+	TestEqual(TEXT("30 → 60"), USettings::NextFrameRateLimit(30), 60.0f);
+	TestEqual(TEXT("60 → без ограничения"), USettings::NextFrameRateLimit(60), 0.0f);
+	TestEqual(TEXT("Без лимита на дисплее 90 Гц"), USettings::ChooseDisplayRefreshRate(0, {90, 60}), 90);
+	TestEqual(TEXT("Без лимита на дисплее 120 Гц"), USettings::ChooseDisplayRefreshRate(0, {60, 120, 90}), 120);
+	TestEqual(TEXT("30 кадров на дисплее 60/90/120 Гц"), USettings::ChooseDisplayRefreshRate(30, {120, 90, 60}), 60);
+	TestEqual(TEXT("60 кадров на дисплее 90/120 Гц"), USettings::ChooseDisplayRefreshRate(60, {90, 120}), 120);
+	TestEqual(TEXT("60 кадров на дисплее с единственным режимом 90 Гц"), USettings::ChooseDisplayRefreshRate(60, {90}), 90);
+	TestEqual(TEXT("Без сведений о дисплее режим не запрашиваем"), USettings::ChooseDisplayRefreshRate(0, {}), 0);
 
 	TestEqual(TEXT("Низкое — нулевой уровень качества движка"),
 		USettings::ScalabilityLevelFor(EContraryGraphicsPreset::Low), 0);
@@ -256,6 +263,59 @@ bool FSettingsFrameLimitTest::RunTest(const FString& Parameters)
 		USettings::ScalabilityLevelFor(EContraryGraphicsPreset::Medium), 1);
 	TestEqual(TEXT("Высокое — второй уровень"),
 		USettings::ScalabilityLevelFor(EContraryGraphicsPreset::High), 2);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSettingsFrameLimitPersistTest,
+	"ContrarySurvivor.Settings.FrameLimitMigrationAndRestart", SettingsTestFlags)
+
+bool FSettingsFrameLimitPersistTest::RunTest(const FString& Parameters)
+{
+	using USettings = UContrarySurvivorGameUserSettings;
+	const FString File = FPaths::ConvertRelativePathToFull(FPaths::CreateTempFilename(
+		*FPaths::ProjectSavedDir(), TEXT("FrameLimit"), TEXT(".ini")));
+	const TGuardValue<FString> TemporaryUserSettingsFile(GGameUserSettingsIni, File);
+	const FString Section = USettings::StaticClass()->GetPathName();
+	auto CheckFile = [&](const TCHAR* Fields, float Expected, const TCHAR* Description)
+	{
+		GConfig->UnloadFile(File);
+		if (!TestTrue(TEXT("Временный ini записан"), FFileHelper::SaveStringToFile(
+			FString::Printf(TEXT("[%s]\n%s\n"), *Section, Fields), *File)))
+		{
+			return;
+		}
+		USettings* Settings = NewObject<USettings>();
+		Settings->SetToDefaults();
+		Settings->LoadSettings();
+		TestEqual(Description, Settings->GetFrameRateLimit(), Expected);
+	};
+	CheckFile(TEXT(""), 0.0f, TEXT("Новая установка без лимита"));
+	CheckFile(TEXT("bLimitFrameRateTo30=True"), 30.0f, TEXT("Прежний флаг 30 кадров"));
+	CheckFile(TEXT("bLimitFrameRateTo30=False"), 0.0f, TEXT("Прежний флаг без лимита"));
+	CheckFile(TEXT("bLimitFrameRateTo30=True\nFrameRateLimit=60"), 60.0f,
+		TEXT("Новый выбор имеет приоритет над прежним флагом"));
+
+	USettings* Settings = NewObject<USettings>();
+	for (float Limit : {30.0f, 60.0f, 0.0f})
+	{
+		// UE 5.5 помечает произвольный ini, открытый по пути, как NoSave.
+		// Разрешаем запись только этому временному файлу, включая повторные открытия.
+		FConfigFile* TestConfig = GConfig->FindConfigFile(File);
+		if (!TestNotNull(TEXT("Временная конфигурация загружена"), TestConfig))
+		{
+			break;
+		}
+		TestConfig->NoSave = false;
+		Settings->SetFrameRateLimit(Limit);
+		Settings->SaveConfig(CPF_Config, *File, GConfig, /*bAllowCopyToDefaultObject=*/false);
+		GConfig->UnloadFile(File);
+		USettings* Reloaded = NewObject<USettings>();
+		Reloaded->SetToDefaults();
+		Reloaded->LoadSettings();
+		TestEqual(FString::Printf(TEXT("Выбор %.0f пережил перезапуск"), Limit), Reloaded->GetFrameRateLimit(), Limit);
+	}
+	GConfig->UnloadFile(File);
+	IFileManager::Get().Delete(*File);
 	return true;
 }
 

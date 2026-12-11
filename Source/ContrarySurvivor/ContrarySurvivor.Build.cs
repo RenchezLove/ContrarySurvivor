@@ -56,6 +56,7 @@ public class ContrarySurvivor : ModuleRules
 		// (Plugins/YandexAds/Source/YandexAds/YandexAds.Build.cs:22-23).
 		if (Target.Platform == UnrealTargetPlatform.Android)
 		{
+			PrivateDependencyModuleNames.Add("ApplicationCore"); // FPlatformRHIFramePacer
 			string ModuleRelativePath = Utils.MakePathRelativeTo(ModuleDirectory, Target.RelativeEnginePath);
 			AdditionalPropertiesForReceipt.Add("AndroidPlugin",
 				Path.Combine(ModuleRelativePath, "ContrarySurvivorAndroid_UPL.xml"));

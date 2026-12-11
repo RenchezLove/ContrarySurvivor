@@ -5,6 +5,11 @@
 #include "Engine/Engine.h"
 #include "HAL/PlatformMemory.h"
 #include "HAL/PlatformMisc.h"
+#include "Misc/ConfigCacheIni.h"
+
+#if PLATFORM_ANDROID
+#include "HAL/PlatformFramePacer.h"
+#endif
 
 #define LOCTEXT_NAMESPACE "ContrarySettings"
 
@@ -66,9 +71,28 @@ int32 UContrarySurvivorGameUserSettings::ScalabilityLevelFor(EContraryGraphicsPr
 	}
 }
 
-float UContrarySurvivorGameUserSettings::FrameRateLimitFor(bool bLimitTo30)
+float UContrarySurvivorGameUserSettings::NextFrameRateLimit(float CurrentLimit)
 {
-	return bLimitTo30 ? 30.0f : 0.0f;
+	if (CurrentLimit == 30.0f)
+	{
+		return 60.0f;
+	}
+	return CurrentLimit == 60.0f ? 0.0f : 30.0f;
+}
+
+int32 UContrarySurvivorGameUserSettings::ChooseDisplayRefreshRate(int32 FrameLimit, const TArray<int32>& DisplayRates)
+{
+	int32 Highest = 0;
+	int32 LowestMultiple = 0;
+	for (int32 Rate : DisplayRates)
+	{
+		Highest = FMath::Max(Highest, Rate);
+		if (Rate > 0 && FrameLimit > 0 && Rate % FrameLimit == 0 && (LowestMultiple == 0 || Rate < LowestMultiple))
+		{
+			LowestMultiple = Rate;
+		}
+	}
+	return LowestMultiple > 0 ? LowestMultiple : Highest;
 }
 
 FText UContrarySurvivorGameUserSettings::MakeResolutionScaleLabel(int32 Percent, const FIntPoint& ScreenSize)
@@ -155,13 +179,60 @@ void UContrarySurvivorGameUserSettings::SetToDefaults()
 
 	QualityPreset = EContraryGraphicsPreset::Auto;
 	ResolutionScalePercent = DefaultResolutionScalePercent;
-	bLimitFrameRateTo30 = true;
+	SetFrameRateLimit(0.0f);
 	bShowFpsCounter = false;
 	MusicVolume = DefaultVolume;
 	EffectsVolume = DefaultVolume;
 	ControlSensitivity = DefaultControlSensitivity;
 	TouchButtonsOpacity = DefaultTouchButtonsOpacity;
 	bVibrationEnabled = true;
+}
+
+void UContrarySurvivorGameUserSettings::LoadSettings(bool bForceReload)
+{
+	Super::LoadSettings(bForceReload);
+
+	// Старые версии сохраняли одновременно флаг и вычисленный FrameRateLimit. Если в
+	// старом ini остался только флаг, восстанавливаем из него выбор при первом запуске.
+	const FString Section = GetClass()->GetPathName();
+	float SavedLimit;
+	bool bOldLimitTo30;
+	if (!GConfig->GetFloat(*Section, TEXT("FrameRateLimit"), SavedLimit, GGameUserSettingsIni)
+		&& GConfig->GetBool(*Section, TEXT("bLimitFrameRateTo30"), bOldLimitTo30, GGameUserSettingsIni))
+	{
+		SetFrameRateLimit(bOldLimitTo30 ? 30.0f : 0.0f);
+	}
+	if (GetFrameRateLimit() != 30.0f && GetFrameRateLimit() != 60.0f)
+	{
+		SetFrameRateLimit(0.0f);
+	}
+}
+
+void UContrarySurvivorGameUserSettings::ApplyNonResolutionSettings()
+{
+	Super::ApplyNonResolutionSettings();
+
+#if PLATFORM_ANDROID
+	if (FPlatformRHIFramePacer::IsEnabled())
+	{
+		const int32 Limit = static_cast<int32>(GetFrameRateLimit());
+		const int32 RefreshRate = ChooseDisplayRefreshRate(Limit, FPlatformMisc::GetSupportedNativeDisplayRefreshRates());
+		if (RefreshRate > 0)
+		{
+			FPlatformMisc::SetNativeDisplayRefreshRate(RefreshRate);
+			// В UE 5.5 Android-проверка поддержки делит частоту дисплея на запрошенный
+			// FPS. Для режима без лимита передаём частоту панели, а игровое t.MaxFPS равно 0.
+			const int32 Pace = Limit > 0 && RefreshRate % Limit == 0 ? Limit : RefreshRate;
+			if (FPlatformRHIFramePacer::SetFramePace(Pace) == 0)
+			{
+				// На старом OpenGL без Swappy снимаем прежний интервал обмена буферов.
+				FGenericPlatformRHIFramePacer::SetFramePace(0);
+			}
+			UE_LOG(LogQA, Display, TEXT("QA: Android FPS limit %d, display request %d Hz, frame pacer %d"),
+				Limit, RefreshRate, FPlatformRHIFramePacer::GetFramePace());
+		}
+	}
+#endif
 }
 
 void UContrarySurvivorGameUserSettings::ApplyContrarySettings()
@@ -173,19 +244,16 @@ void UContrarySurvivorGameUserSettings::ApplyContrarySettings()
 	// 2. Масштаб разрешения — независимый рычаг игрока (спека).
 	SetResolutionScaleValueEx(static_cast<float>(SnapResolutionScalePercent(ResolutionScalePercent)));
 
-	// 3. Предел кадров.
-	SetFrameRateLimit(FrameRateLimitFor(bLimitFrameRateTo30));
-
 	// ApplySettings применяет разрешение и масштабируемость и САМ пишет файл настроек
 	// (GameUserSettings.cpp: ApplyResolutionSettings + ApplyNonResolutionSettings + SaveSettings) —
 	// отдельный SaveSettings не нужен, это и есть «сохраняется между запусками».
 	ApplySettings(/*bCheckForCommandLineOverrides=*/false);
 
 	UE_LOG(LogQA, Display,
-		TEXT("QA: settings applied (preset %s, scale %d%%, fps limit %s, fps counter %s)"),
+		TEXT("QA: settings applied (preset %s, scale %d%%, fps limit %.0f, fps counter %s)"),
 		*MakePresetLabel(QualityPreset, GetEffectivePreset()).ToString(),
 		SnapResolutionScalePercent(ResolutionScalePercent),
-		bLimitFrameRateTo30 ? TEXT("30") : TEXT("off"),
+		GetFrameRateLimit(),
 		bShowFpsCounter ? TEXT("on") : TEXT("off"));
 }
 
@@ -205,9 +273,9 @@ void UContrarySurvivorGameUserSettings::SetResolutionScalePercent(int32 NewPerce
 	ApplyContrarySettings();
 }
 
-void UContrarySurvivorGameUserSettings::SetFrameRateLimitedTo30(bool bLimit)
+void UContrarySurvivorGameUserSettings::CycleFrameRateLimit()
 {
-	bLimitFrameRateTo30 = bLimit;
+	SetFrameRateLimit(NextFrameRateLimit(GetFrameRateLimit()));
 	ApplyContrarySettings();
 }
 

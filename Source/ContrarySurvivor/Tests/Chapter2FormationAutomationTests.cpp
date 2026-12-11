@@ -41,6 +41,7 @@
 #include "ContrarySurvivor/Characters/MasterTrader.h"
 #include "ContrarySurvivor/Components/QuestComponent.h"
 #include "ContrarySurvivor/Components/StatsComponent.h"
+#include "ContrarySurvivor/Data/ContraryItemLibrary.h"
 #include "ContrarySurvivor/Save/ContrarySaveGame.h"
 #include "ContrarySurvivor/UI/QuestObjectiveText.h"
 #include "AMasterInventoryItem.h"
@@ -204,16 +205,29 @@ bool FRoadLootTradeTest::RunTest(const FString& Parameters)
 		Legacy.StackCount = OldSave->Chapter2PickedRoadFormations.Num();
 	}
 	if (!TestNotNull(TEXT("Legacy save"), OldSave)) { return false; }
+	// Both buyers accept pelts once the first hunt has been turned in.
+	const FName HuntId(TEXT("KillWolves"));
+	FQuest* Hunt = OldSave->Quests.FindByPredicate([HuntId](const FQuest& Q) { return Q.QuestId == HuntId; });
+	if (!Hunt)
+	{
+		Hunt = &OldSave->Quests.AddDefaulted_GetRef();
+		Hunt->QuestId = HuntId;
+	}
+	Hunt->State = EQuestState::TurnedIn;
 	const TArray<FName> Picked = OldSave->Chapter2PickedRoadFormations;
 	if (!TestTrue(TEXT("Old save contains road pickups"), !Picked.IsEmpty() && !OldSave->bIndependentRoadFormationInventory)) { return false; }
 	if (!TestTrue(TEXT("Write independent test slot"), UGameplayStatics::SaveGameToSlot(OldSave, Slot, 0))) { return false; }
 	if (!TestTrue(TEXT("Continue the legacy save"), ContinueInFreshWorld())) { return false; }
 	TestEqual(TEXT("One saleable resource per old road pickup"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), Picked.Num());
-	AMasterInventoryItem* Resource = nullptr;
-	for (AMasterInventoryItem* Item : Player->GetInventory()->GetInventoryItems())
+	auto FindInBag = [&](const FString& Key) -> AMasterInventoryItem*
 	{
-		if (IsValid(Item) && Item->ItemName == Chapter2Ids::TradeFormationItemKey) { Resource = Item; break; }
-	}
+		for (AMasterInventoryItem* Item : Player->GetInventory()->GetInventoryItems())
+		{
+			if (IsValid(Item) && Item->ItemName == Key) { return Item; }
+		}
+		return nullptr;
+	};
+	AMasterInventoryItem* Resource = FindInBag(Chapter2Ids::TradeFormationItemKey);
 	if (!TestNotNull(TEXT("Converted inventory stack"), Resource)) { return false; }
 	TestTrue(TEXT("Stack is a transferable non-story resource"), Resource->GetItemCategory() == EItemCategory::Resource && !Player->RefuseStoryItem(Resource));
 	auto OpenStash = [&]()
@@ -235,26 +249,51 @@ bool FRoadLootTradeTest::RunTest(const FString& Parameters)
 		|| !TestTrue(TEXT("Recover resource through the search screen"), OpenStash()->TakeItemToBackpack(Resource))) { return false; }
 	TestEqual(TEXT("No duplicate after returning from storage"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), Picked.Num());
 
+	const FName FreshPickup(TEXT("RoadLootTrade_ExtraPickup"));
+	if (!TestTrue(TEXT("Collect another road formation for the second buyer"), Chapter->CollectSample(FreshPickup, true))) { return false; }
+	AMasterInventoryItem* Pelts = ContraryItems::SpawnItemFromRow(World, TEXT("wolf_pelt"), 2, FTransform::Identity, Player);
+	if (!TestNotNull(TEXT("Pelts from the shipping item table"), Pelts)) { return false; }
+	const FString PeltKey = Pelts->ItemName;
+	if (!TestTrue(TEXT("Put both pelts in the backpack"), Player->GetInventory()->AddItem(Pelts))) { return false; }
+	AAnomalyFormationItem* QuestSample = Spawn<AAnomalyFormationItem>(World, FVector(100, 100, 100));
+	if (!TestNotNull(TEXT("Protected quest formation"), QuestSample)) { return false; }
+
+	struct FBuyerCase { const TCHAR* Path; float FormationPrice; float PeltPrice; };
+	const FBuyerCase Buyers[] = {
+		{TEXT("/Game/Characters/Trader/BP_Trader.BP_Trader_C"), 25.f, 32.f},
+		{TEXT("/Game/Characters/Scientist/BP_ScientistTrader.BP_ScientistTrader_C"), 45.f, 23.f}
+	};
+	float ExpectedBalance = Player->GetStats()->GetMoney();
 	float Price = 0.f;
-	for (const TCHAR* TraderPath : { TEXT("/Game/Characters/Trader/BP_Trader.BP_Trader_C"),
-		TEXT("/Game/Characters/Scientist/BP_ScientistTrader.BP_ScientistTrader_C") })
+	for (const FBuyerCase& Buyer : Buyers)
 	{
-		UClass* Class = LoadClass<AMasterTrader>(nullptr, TraderPath);
+		UClass* Class = LoadClass<AMasterTrader>(nullptr, Buyer.Path);
 		if (!TestNotNull(TEXT("Shipping trader class"), Class)) { return false; }
 		FActorSpawnParameters SpawnParams;
 		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 		AMasterTrader* Trader = World->SpawnActor<AMasterTrader>(Class, FVector(500,500,100), FRotator::ZeroRotator, SpawnParams);
 		if (!TestNotNull(TEXT("Merchant instance"), Trader)) { return false; }
 		FText Reason;
-		TestTrue(TEXT("Merchant agrees to purchase"), Trader->CanBuyFromPlayer(Resource, Player, Reason));
+		TestFalse(TEXT("Merchant refuses the quest formation"), Trader->CanBuyFromPlayer(QuestSample, Player, Reason));
+		Resource = FindInBag(Chapter2Ids::TradeFormationItemKey);
+		Pelts = FindInBag(PeltKey);
+		if (!TestNotNull(TEXT("Road formation available for sale"), Resource)
+			|| !TestNotNull(TEXT("Wolf pelt available for sale"), Pelts)) { return false; }
+		if (!TestTrue(TEXT("Merchant accepts road formation"), Trader->CanBuyFromPlayer(Resource, Player, Reason))
+			|| !TestTrue(TEXT("Merchant accepts wolf pelt after hunt"), Trader->CanBuyFromPlayer(Pelts, Player, Reason))) { return false; }
+
 		Price = Trader->GetSellValue(Resource);
-		TestTrue(TEXT("Merchant offers a positive price"), Price > 0.f);
-		AddInfo(FString::Printf(TEXT("%s: %.2f per formation"), TraderPath, Price));
+		const float PeltPrice = Trader->GetSellValue(Pelts);
+		TestEqual(FString::Printf(TEXT("%s road formation quote"), Buyer.Path), Price, Buyer.FormationPrice);
+		TestEqual(FString::Printf(TEXT("%s wolf pelt quote"), Buyer.Path), PeltPrice, Buyer.PeltPrice);
+		Player->Shop_SellItemQty(Resource, Price, 1);
+		ExpectedBalance += Buyer.FormationPrice;
+		TestEqual(TEXT("Wallet after formation sale"), Player->GetStats()->GetMoney(), ExpectedBalance);
+		Player->Shop_SellItemQty(Pelts, PeltPrice, 1);
+		ExpectedBalance += Buyer.PeltPrice;
+		TestEqual(TEXT("Wallet after wolf pelt sale"), Player->GetStats()->GetMoney(), ExpectedBalance);
 	}
-	const float Balance = Player->GetStats()->GetMoney();
-	Player->Shop_SellItemQty(Resource, Price, 1);
-	TestEqual(TEXT("One resource sold"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), Picked.Num() - 1);
-	TestEqual(TEXT("Correct quantity payment"), Player->GetStats()->GetMoney(), Balance + Price);
+	TestEqual(TEXT("Two units sold including the fresh pickup"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), Picked.Num() - 1);
 	Chapter->SyncStoryState();
 	TestTrue(TEXT("Sold pickup cannot be collected again"), !Chapter->CollectSample(Picked[0], true));
 	if (!TestTrue(TEXT("Save after sale"), Player->SaveGame())) { return false; }
@@ -279,7 +318,8 @@ bool FRoadLootTradeTest::RunTest(const FString& Parameters)
 	if (!TestTrue(TEXT("Save empty backpack stack"), Player->SaveGame()) || !TestTrue(TEXT("Continue after selling final unit"), ContinueInFreshWorld())) { return false; }
 	Chapter->SyncStoryState();
 	TestEqual(TEXT("Final unit stays sold after reload"), Chapter->CountFormationsInBag(Chapter2Ids::TradeFormationItemKey), 0);
-	TestEqual(TEXT("Payment for every unit persists"), Player->GetStats()->GetMoney(), Balance + Price * Picked.Num());
+	TestEqual(TEXT("Payment for every unit persists"), Player->GetStats()->GetMoney(), ExpectedBalance + 45.f * (Picked.Num() - 1));
+	TestTrue(TEXT("Fresh world pickup stays collected"), Chapter->IsSamplePicked(FreshPickup));
 	for (FName Id : Picked) { TestTrue(TEXT("World pickup stays collected"), Chapter->IsSamplePicked(Id)); }
 	return true;
 }

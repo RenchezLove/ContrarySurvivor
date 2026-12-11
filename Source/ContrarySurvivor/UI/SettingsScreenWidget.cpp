@@ -277,11 +277,18 @@ void USettingsScreenWidget::RefreshLabels()
 
 	if (FrameLimitText)
 	{
-		const bool bLimited = Settings ? Settings->IsFrameRateLimitedTo30() : true;
+		const float Limit = Settings ? Settings->GetFrameRateLimit() : 0.0f;
+		FText Value = LOCTEXT("FrameLimitOff", "без ограничений");
+		if (Limit == 30.0f)
+		{
+			Value = LOCTEXT("FrameLimit30", "30 кадров");
+		}
+		else if (Limit == 60.0f)
+		{
+			Value = LOCTEXT("FrameLimit60", "60 кадров");
+		}
 		FFormatNamedArguments Args;
-		Args.Add(TEXT("Value"), bLimited
-			? LOCTEXT("FrameLimit30", "30 кадров")
-			: LOCTEXT("FrameLimitOff", "без ограничения"));
+		Args.Add(TEXT("Value"), Value);
 		FrameLimitText->SetText(FText::Format(
 			ContraryOwnerText::FormatOwned(OwnerFrameLimitRowFormat,
 				LOCTEXT("FrameLimitRow", "Ограничение кадров: {Value}"), bCodeTreeBuilt), Args));
@@ -503,7 +510,7 @@ void USettingsScreenWidget::HandleFrameLimitClicked()
 {
 	if (UContrarySurvivorGameUserSettings* Settings = UContrarySurvivorGameUserSettings::Get())
 	{
-		Settings->SetFrameRateLimitedTo30(!Settings->IsFrameRateLimitedTo30());
+		Settings->CycleFrameRateLimit();
 	}
 	NotifyChanged();
 }

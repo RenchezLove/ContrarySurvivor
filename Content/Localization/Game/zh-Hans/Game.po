@@ -3737,11 +3737,18 @@ msgctxt "SettingsScreenWidget,FrameLimit30"
 msgid "30 кадров"
 msgstr "30帧"
 
+#. Key:	FrameLimit60
+#. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(288)
+#: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(288)
+msgctxt "SettingsScreenWidget,FrameLimit60"
+msgid "60 кадров"
+msgstr "60帧"
+
 #. Key:	FrameLimitOff
 #. SourceLocation:	Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(284)
 #: Source/ContrarySurvivor/UI/SettingsScreenWidget.cpp(284)
 msgctxt "SettingsScreenWidget,FrameLimitOff"
-msgid "без ограничения"
+msgid "без ограничений"
 msgstr "不限"
 
 #. Key:	FrameLimitRow
