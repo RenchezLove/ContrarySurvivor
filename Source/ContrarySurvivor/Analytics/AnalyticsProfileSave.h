@@ -43,6 +43,11 @@ class CONTRARYSURVIVOR_API UAnalyticsProfileSave : public USaveGame
 	GENERATED_BODY()
 
 public:
+	// Ноль — приложение корректно закрылось, свернулось или ещё не запускалось.
+	// Только код экрана на переднем плане. Не хранит данные персонажа и игрока.
+	UPROPERTY()
+	uint8 ForegroundStage = 0;
+
 	// Событие первого запуска уже отправлено.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Analytics")
 	bool bFirstLaunchReported = false;

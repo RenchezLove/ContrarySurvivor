@@ -136,6 +136,7 @@ AContrarySurvivorPlayerController::AContrarySurvivorPlayerController()
 void AContrarySurvivorPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
+	SessionAnalytics = UAnalyticsSubsystem::Get(this);
 
 	// Уход приложения в фон и закрытие: записать ход игры (на Android эти события приходят
 	// в игровом потоке — LaunchAndroid.cpp, APP_EVENT_RUN_CALLBACK).
@@ -1071,6 +1072,7 @@ void AContrarySurvivorPlayerController::HandlePauseMainMenu()
 
 void AContrarySurvivorPlayerController::HandlePauseQuit()
 {
+	if (SessionAnalytics) SessionAnalytics->RecordQuitRequest();
 	UE_LOG(LogQA, Display, TEXT("QA: pause menu QUIT pressed — quitting game"));
 	UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, /*bIgnorePlatformRestrictions=*/false);
 }
@@ -1177,6 +1179,11 @@ void AContrarySurvivorPlayerController::TravelToGameWorld(EContraryWorldEntryInt
 
 	UE_LOG(LogQA, Display, TEXT("QA: едем в игровой мир '%s' (%s)"),
 		*GameWorldLevelPath.ToString(), *UGameFlowSubsystem::IntentToString(Intent));
+	if (SessionAnalytics)
+	{
+		SessionAnalytics->RecordJourney(Intent == EContraryWorldEntryIntent::Continue
+			? UAnalyticsSubsystem::EJourney::LoadContinue : UAnalyticsSubsystem::EJourney::LoadNew);
+	}
 	UGameplayStatics::OpenLevel(this, GameWorldLevelPath);
 }
 
@@ -1285,6 +1292,7 @@ void AContrarySurvivorPlayerController::OpenStartScreen()
 	ContraryUI::AddToGameScreen(StartScreenWidget, /*ZOrder=*/70);
 
 	bStartScreenOpen = true;
+	if (SessionAnalytics) SessionAnalytics->RecordJourney(UAnalyticsSubsystem::EJourney::Menu);
 	bUIClickConsumed = false;
 
 	// Игровой интерфейс убираем с экрана сразу, не дожидаясь следующего кадра HUD.
@@ -1474,6 +1482,11 @@ void AContrarySurvivorPlayerController::HandleStartScreenContinue()
 
 	APlayerCharacter* PlayerChar = Cast<APlayerCharacter>(GetPawn());
 	const bool bLoaded = PlayerChar && PlayerChar->LoadGameForContinue();
+	if (SessionAnalytics)
+	{
+		SessionAnalytics->RecordJourney(UAnalyticsSubsystem::EJourney::World);
+		SessionAnalytics->RecordSaveLoad(bLoaded);
+	}
 	UE_LOG(LogQA, Display, TEXT("QA: start screen -> CONTINUE (%s)"),
 		bLoaded ? TEXT("save loaded") : TEXT("load FAILED — stayed at spawn defaults"));
 
@@ -1489,6 +1502,10 @@ void AContrarySurvivorPlayerController::HandleStartScreenContinue()
 void AContrarySurvivorPlayerController::HandleStartScreenNewGame()
 {
 	CloseStartScreen();
+	if (SessionAnalytics)
+	{
+		SessionAnalytics->RecordJourney(UAnalyticsSubsystem::EJourney::World);
+	}
 
 	if (APlayerCharacter* PlayerChar = Cast<APlayerCharacter>(GetPawn()))
 	{
@@ -1500,6 +1517,7 @@ void AContrarySurvivorPlayerController::HandleStartScreenNewGame()
 
 void AContrarySurvivorPlayerController::HandleStartScreenExit()
 {
+	if (SessionAnalytics) SessionAnalytics->RecordQuitRequest();
 	// «Выход» главного меню закрывает игру — тот же путь, что «Выход» меню паузы.
 	UE_LOG(LogQA, Display, TEXT("QA: start screen EXIT pressed — quitting game"));
 	UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, /*bIgnorePlatformRestrictions=*/false);
@@ -3363,6 +3381,10 @@ void AContrarySurvivorPlayerController::Tick(float DeltaTime)
 	{
 		UpdateIntro(DeltaTime);
 	}
+	else if (SessionAnalytics && !bStartScreenOpen && !IsPaused())
+	{
+		SessionAnalytics->AdvanceOpening(DeltaTime);
+	}
 
 	// Поддерживаем авто-лок на ближайшей живой цели (по умолчанию и после смерти текущей).
 	UpdateAutoTarget();
@@ -3428,6 +3450,7 @@ void AContrarySurvivorPlayerController::MaybeStartIntro()
 		return; // попробуем в следующем кадре
 	}
 	bIntroChecked = true; // решение принимаем ровно один раз
+	if (SessionAnalytics) SessionAnalytics->RecordJourney(UAnalyticsSubsystem::EJourney::World);
 
 	// Переезд запуска (ADR-067 п.5): если игрок приехал сюда с загрузочного уровня, решение
 	// уже принято ТАМ, и здесь мы ему просто подчиняемся. Заново спрашивать «был ли уже
@@ -3443,6 +3466,7 @@ void AContrarySurvivorPlayerController::MaybeStartIntro()
 	{
 		// «Продолжить»: грузим сохранение целиком, вступление не играет (Б3, замечание 9).
 		const bool bLoaded = PlayerChar->LoadGameForContinue();
+		if (SessionAnalytics) SessionAnalytics->RecordSaveLoad(bLoaded);
 		UE_LOG(LogQA, Display, TEXT("QA: приехали в мир по намерению «продолжить» (%s)"),
 			bLoaded ? TEXT("сохранение загружено") : TEXT("загрузить не вышло — стартуем как есть"));
 		if (bLoaded)
@@ -4042,6 +4066,7 @@ void AContrarySurvivorPlayerController::UpdateLeaveVillageHint()
 	const bool bInsideNow = AVillageZone::IsPointInVillage(World, ControlledPawn->GetActorLocation());
 	if (bInsideNow)
 	{
+		if (!bWasInsideVillage && SessionAnalytics) SessionAnalytics->RecordVillageCrossing(true);
 		bWasInsideVillage = true;
 		return;
 	}
@@ -4053,6 +4078,7 @@ void AContrarySurvivorPlayerController::UpdateLeaveVillageHint()
 	// Переход «внутри → снаружи». Признак сбрасываем, но подсказка всё равно одна на профиль:
 	// одноразовость держит флаг в сейве (UOnboardingComponent::TryShowHint).
 	bWasInsideVillage = false;
+	if (SessionAnalytics) SessionAnalytics->RecordVillageCrossing(false);
 	if (UOnboardingComponent* OnboardingComp = GetOnboarding())
 	{
 		OnboardingComp->TryShowHint(EOnboardingHint::LeaveVillage);
@@ -4338,6 +4364,7 @@ void AContrarySurvivorPlayerController::Move(const FInputActionValue& Value)
 	}
 
 	ControlledPawn->AddMovementInput(MoveDir, 1.0f);
+	if (SessionAnalytics && !MoveDir.IsNearlyZero()) SessionAnalytics->RecordFirstMoveInput();
 }
 
 void AContrarySurvivorPlayerController::Sprint(const FInputActionValue& Value)

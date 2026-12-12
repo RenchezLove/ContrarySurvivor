@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "ContrarySurvivor/UI/StartScreenWidget.h"
+#include "ContrarySurvivor/Analytics/AnalyticsSubsystem.h"
 #include "ContrarySurvivor/UI/GameLanguage.h"
 #include "ContrarySurvivor/ContrarySurvivor.h" // LogQA: предупреждения о недостающих кубиках
 #include "ContrarySurvivor/UI/OwnerTextGuard.h" // подписи владельца код не перезаписывает
@@ -871,6 +872,10 @@ void UStartScreenWidget::HandleContinueClicked()
 		ApplyChoiceLabels(CachedStyle);
 		return;
 	}
+	if (UAnalyticsSubsystem* Analytics = UAnalyticsSubsystem::Get(this))
+	{
+		Analytics->RecordMenuAction(false);
+	}
 	OnContinueRequested.Broadcast();
 }
 
@@ -878,6 +883,10 @@ void UStartScreenWidget::HandleNewGameClicked()
 {
 	if (!bConfirmingNewGame)
 	{
+		if (UAnalyticsSubsystem* Analytics = UAnalyticsSubsystem::Get(this))
+		{
+			Analytics->RecordMenuAction(true);
+		}
 		if (!ShouldConfirmNewGame(bHasSave))
 		{
 			// Сейва нет — стирать нечего, новая игра стартует без переспроса (спека:

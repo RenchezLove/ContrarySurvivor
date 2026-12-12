@@ -1352,6 +1352,10 @@ private:
 	// Интро уже пытались запустить (решение принимается один раз, когда появилась пешка).
 	bool bIntroChecked = false;
 
+	// Не ищем подсистему каждый кадр и при каждом движении стика.
+	UPROPERTY(Transient)
+	TObjectPtr<class UAnalyticsSubsystem> SessionAnalytics;
+
 	// Текущая фаза интро (None — не идёт).
 	EIntroPhase IntroPhase = EIntroPhase::None;
 

@@ -21,6 +21,7 @@
 #include "ContrarySurvivor/Analytics/AnalyticsProfileSave.h"
 #include "ContrarySurvivor/Analytics/AnalyticsSubsystem.h"
 #include "ContrarySurvivor/Retention/OnboardingComponent.h"
+#include "Engine/GameInstance.h"
 
 static constexpr EAutomationTestFlags AnalyticsTestFlags =
 	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter;
@@ -101,7 +102,11 @@ bool FAnalyticsTutorialStepNamesTest::RunTest(const FString& Parameters)
 	const int32 StepCount = static_cast<int32>(EOnboardingHint::Count);
 	// ADR-074 (16.08): шестая подсказка — выход из деревни (leave_village). 07.10.2026: ещё три
 	// в конец перечисления — удар (attack), смена оружия (weapon_switch), броня (armor).
-	TestEqual(TEXT("Шагов обучения в игре ровно девять (подсказки UOnboardingComponent)"), StepCount, 9);
+	// После подсказки про броню добавлено лечение. Условие завершения обучения прежнее.
+	TestEqual(TEXT("Подсказок UOnboardingComponent вместе с лечением"), StepCount, 10);
+	TestEqual(TEXT("Номер подсказки лечения"), static_cast<int32>(EOnboardingHint::Heal), 9);
+	TestEqual(TEXT("Имя события лечения"),
+		FString(UOnboardingComponent::GetHintAnalyticsId(EOnboardingHint::Heal)), FString(TEXT("heal")));
 
 	// Номера прежних шагов едут числом в событие — добавление новых в конец их не сдвигает.
 	TestEqual(TEXT("Номер шага movement прежний"), static_cast<int32>(EOnboardingHint::Movement), 0);
@@ -216,6 +221,91 @@ bool FAnalyticsProfileSaveDedupeTest::RunTest(const FString& Parameters)
 
 	TestTrue(TEXT("Завершение обучения отмечается один раз"), Save->MarkTutorialCompletedReported());
 	TestFalse(TEXT("Повторное завершение обучения не отправляется"), Save->MarkTutorialCompletedReported());
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FContraryJourneyTest,
+	"ContrarySurvivor.Analytics.OpeningJourney", AnalyticsTestFlags)
+
+bool FContraryJourneyTest::RunTest(const FString& Parameters)
+{
+	// Два запуска с общим профилем только в памяти. Без SDK и файлов игрока.
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UAnalyticsProfileSave* Profile = NewObject<UAnalyticsProfileSave>();
+	TArray<FString> Events;
+	const auto MakeSession = [&]()
+	{
+		UAnalyticsSubsystem* Session = NewObject<UAnalyticsSubsystem>(Instance);
+		Session->ProfileSave = Profile;
+		Session->TestEventSink = [&Events](const FString& Event) { Events.Add(Event); };
+		return Session;
+	};
+	using EJourney = UAnalyticsSubsystem::EJourney;
+	UAnalyticsSubsystem* First = MakeSession();
+	First->BeginJourney();
+	First->RecordMenuAction(true);
+	First->RecordJourney(EJourney::LoadNew);
+	First->RecordWolfSkinCount(1);
+	TestEqual(TEXT("Без согласия нет событий"), Events.Num(), 0);
+	TestEqual(TEXT("Без согласия нет метки"), int32(Profile->ForegroundStage), 0);
+	First->bEnabled = true;
+	First->BeginJourney();
+	First->RecordJourney(EJourney::LoadNew);
+	TestEqual(TEXT("Автоматический старт без нажатия кнопки"), Events.Num(), 2);
+	TestTrue(TEXT("Началась загрузка"), Events.Contains(TEXT("boot:load_new")));
+
+	// Имитируем исчезновение процесса в момент загрузки без уведомления ОС.
+	Events.Reset();
+	UAnalyticsSubsystem* Next = MakeSession();
+	Next->bEnabled = true;
+	Next->BeginJourney();
+	Next->BeginJourney();
+	TestTrue(TEXT("Видно, на каком этапе исчез процесс"),
+		Events.Contains(TEXT("app:previous_interrupted:load_new")));
+	TestEqual(TEXT("Повторное включение без дублей"), Events.Num(), 2);
+	Next->RecordJourney(EJourney::Menu);
+	Next->RecordMenuAction(true);
+	Next->RecordJourney(EJourney::LoadNew);
+	Next->RecordJourney(EJourney::World);
+	TestTrue(TEXT("Учтена кнопка меню"), Events.Contains(TEXT("menu:new_game_pressed")));
+	TestTrue(TEXT("Уровень готов"), Events.Contains(TEXT("boot:world_ready")));
+	Events.Reset();
+	for (int32 I = 0; I < 10; ++I)
+	{
+		Next->RecordFirstMoveInput();
+		Next->RecordVillageCrossing(true);
+		Next->RecordVillageCrossing(false);
+		Next->RecordWolfSkinCount(1);
+		Next->RecordWolfSkinCount(2);
+		Next->RecordWolfSkinCount(3);
+	}
+	TestEqual(TEXT("Ввод, границы деревни и три состояния рюкзака без дублей"), Events.Num(), 7);
+	TestTrue(TEXT("Первое возвращение отличается от появления в деревне"),
+		Events.Contains(TEXT("opening:village_return")) && Events.Contains(TEXT("opening:village_in"))
+		&& Events.Contains(TEXT("opening:village_out")));
+	TestTrue(TEXT("Собраны три шкуры"), Events.Contains(TEXT("quest:step:KillWolves:skins_3")));
+	Events.Reset();
+	Next->AdvanceOpening(29.f);
+	Next->HandleBackground();
+	Next->HandleBackground();
+	Next->AdvanceOpening(310.f);
+	TestEqual(TEXT("В фоне таймер остановлен, повторные уведомления подавлены"), Events.Num(), 1);
+	TestEqual(TEXT("Сворачивание не является обрывом"), int32(Profile->ForegroundStage), 0);
+	Next->HandleForeground();
+	Next->HandleForeground();
+	Next->AdvanceOpening(1.f);
+	TestEqual(TEXT("Возобновление и 30 секунд"), Events.Num(), 3);
+	Next->AdvanceOpening(270.f);
+	Next->AdvanceOpening(100.f);
+	TestEqual(TEXT("Всего четыре контрольные точки за пять минут"), Events.Num(), 6);
+	TestTrue(TEXT("Есть отметка 5 минут"), Events.Contains(TEXT("opening:play_300s")));
+	Next->RecordQuitRequest();
+	Next->HandleTermination();
+	Next->HandleTermination();
+	TestEqual(TEXT("Различаем намерение выйти и завершение"), Events.Num(), 8);
+	TestEqual(TEXT("После завершения нет отметки обрыва"), int32(Profile->ForegroundStage), 0);
+	First->TestEventSink = nullptr;
+	Next->TestEventSink = nullptr;
 	return true;
 }
 

@@ -34,6 +34,21 @@ class CONTRARYSURVIVOR_API UAnalyticsSubsystem : public UGameInstanceSubsystem
 
 public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
+
+	// Экран и загрузка относятся ко всему процессу, а не к отдельному уровню.
+	enum class EJourney : uint8
+	{
+		Boot = 1, Menu = 2, LoadNew = 3, LoadContinue = 4, World = 5
+	};
+	void RecordJourney(EJourney Stage);
+	void RecordMenuAction(bool bNewGame);
+	void RecordQuitRequest();
+	void RecordSaveLoad(bool bSuccess);
+	void RecordFirstMoveInput();
+	void RecordVillageCrossing(bool bEntering);
+	void RecordWolfSkinCount(int32 Count);
+	void AdvanceOpening(float GameSeconds);
 
 	// Хелпер доступа из игрового кода (null вне игры/без GameInstance).
 	static UAnalyticsSubsystem* Get(const UObject* WorldContextObject);
@@ -261,6 +276,29 @@ public:
 	FString KeysFolder = TEXT("E:/game-dev-team/keys");
 
 private:
+	void BeginJourney();
+	void HandleBackground();
+	void HandleForeground();
+	void HandleTermination();
+	void PersistForegroundStage();
+	void SendAppEvent(const TCHAR* Action, EJourney Stage);
+
+	EJourney CurrentStage = EJourney::Boot;
+	bool bJourneyActive = false;
+	bool bInBackground = false;
+	bool bMoveRecorded = false;
+	bool bVillageEntered = false;
+	bool bVillageLeft = false;
+	int32 HighestWolfSkinCount = 0;
+	float OpeningSeconds = 0.f;
+	int32 NextOpeningCheckpoint = 0;
+	bool bOpeningActive = false;
+
+	friend class FContraryJourneyTest;
+#if WITH_DEV_AUTOMATION_TESTS
+	TFunction<void(const FString&)> TestEventSink;
+#endif
+
 	// Отправка design-события GA ("part1:part2[:part3]"). bWithValue — вариант с числом.
 	void SendDesignEvent(const FString& EventId, float Value = 0.0f, bool bWithValue = false);
 

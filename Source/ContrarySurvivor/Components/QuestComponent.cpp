@@ -690,6 +690,13 @@ void UQuestComponent::SyncInventoryQuests(UInventoryComponent* Inventory)
 		bool bChanged = false;
 		if (NewProgress != Q.ItemProgress)
 		{
+			if (NewProgress > Q.ItemProgress && Q.QuestId == TEXT("KillWolves"))
+			{
+				if (UAnalyticsSubsystem* Analytics = UAnalyticsSubsystem::Get(this))
+				{
+					Analytics->RecordWolfSkinCount(NewProgress);
+				}
+			}
 			Q.ItemProgress = NewProgress;
 			bChanged = true;
 			UE_LOG(LogQA, Display, TEXT("QA: quest %s item progress %d/%d ('%s')"),

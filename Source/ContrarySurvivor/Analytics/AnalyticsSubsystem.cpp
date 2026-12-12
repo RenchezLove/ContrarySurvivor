@@ -4,6 +4,7 @@
 #include "ContrarySurvivor/Analytics/AnalyticsProfileSave.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/FileHelper.h"
+#include "Misc/CoreDelegates.h"
 #include "Misc/Paths.h"
 #include "Engine/World.h"
 #include "Engine/GameInstance.h"
@@ -61,6 +62,9 @@ void TrackMyTrackerEvent(const FString& EventId, float Value, bool bWithValue)
 void UAnalyticsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
+	FCoreDelegates::ApplicationWillEnterBackgroundDelegate.AddUObject(this, &UAnalyticsSubsystem::HandleBackground);
+	FCoreDelegates::ApplicationHasEnteredForegroundDelegate.AddUObject(this, &UAnalyticsSubsystem::HandleForeground);
+	FCoreDelegates::GetApplicationWillTerminateDelegate().AddUObject(this, &UAnalyticsSubsystem::HandleTermination);
 
 #if WITH_GAMEANALYTICS
 	ResolveKeys();
@@ -83,6 +87,173 @@ void UAnalyticsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 #else
 	UE_LOG(LogTemp, Display, TEXT("Analytics: built without an analytics provider"));
 #endif
+}
+
+void UAnalyticsSubsystem::Deinitialize()
+{
+	FCoreDelegates::ApplicationWillEnterBackgroundDelegate.RemoveAll(this);
+	FCoreDelegates::ApplicationHasEnteredForegroundDelegate.RemoveAll(this);
+	FCoreDelegates::GetApplicationWillTerminateDelegate().RemoveAll(this);
+	HandleTermination();
+	Super::Deinitialize();
+}
+
+void UAnalyticsSubsystem::SendAppEvent(const TCHAR* Action, EJourney Stage)
+{
+	// Передаём только события из закрытого списка, даже если локальный слот повреждён.
+	const TCHAR* Screen = nullptr;
+	switch (Stage)
+	{
+	case EJourney::Boot:         Screen = TEXT("boot"); break;
+	case EJourney::Menu:         Screen = TEXT("menu"); break;
+	case EJourney::LoadNew:      Screen = TEXT("load_new"); break;
+	case EJourney::LoadContinue: Screen = TEXT("load_continue"); break;
+	case EJourney::World:        Screen = TEXT("world"); break;
+	default: return;
+	}
+	SendDesignEvent(FString::Printf(TEXT("app:%s:%s"), Action, Screen));
+}
+
+void UAnalyticsSubsystem::PersistForegroundStage()
+{
+	if (!bEnabled || !ProfileSave) return;
+	const uint8 Stage = bJourneyActive && !bInBackground ? static_cast<uint8>(CurrentStage) : 0;
+	if (ProfileSave->ForegroundStage == Stage) return;
+	ProfileSave->ForegroundStage = Stage;
+#if WITH_DEV_AUTOMATION_TESTS
+	if (TestEventSink) return;
+#endif
+	WriteProfileSave(ProfileSave);
+}
+
+void UAnalyticsSubsystem::BeginJourney()
+{
+	if (!bEnabled || bJourneyActive) return;
+	bJourneyActive = true;
+	if (ProfileSave && ProfileSave->ForegroundStage != 0)
+	{
+		// Это след незавершённого сеанса, НЕ диагноз вылета. Например, могло пропасть питание.
+		SendAppEvent(TEXT("previous_interrupted"), static_cast<EJourney>(ProfileSave->ForegroundStage));
+	}
+	PersistForegroundStage();
+	SendDesignEvent(TEXT("boot:analytics_ready"));
+}
+
+void UAnalyticsSubsystem::HandleBackground()
+{
+	if (bInBackground) return;
+	bInBackground = true;
+	if (!bJourneyActive) return;
+	PersistForegroundStage();
+	SendAppEvent(TEXT("background"), CurrentStage);
+}
+
+void UAnalyticsSubsystem::HandleForeground()
+{
+	if (!bInBackground) return;
+	bInBackground = false;
+	if (!bJourneyActive) return;
+	PersistForegroundStage();
+	SendAppEvent(TEXT("foreground"), CurrentStage);
+}
+
+void UAnalyticsSubsystem::HandleTermination()
+{
+	if (!bJourneyActive) return;
+	bJourneyActive = false;
+	bOpeningActive = false;
+	PersistForegroundStage();
+	SendAppEvent(TEXT("shutdown"), CurrentStage);
+}
+
+void UAnalyticsSubsystem::RecordJourney(EJourney Stage)
+{
+	if (!bEnabled || !bJourneyActive || CurrentStage == Stage) return;
+	CurrentStage = Stage;
+	PersistForegroundStage();
+	switch (Stage)
+	{
+	case EJourney::Menu:
+		bOpeningActive = false;
+		SendDesignEvent(TEXT("boot:menu"));
+		break;
+	case EJourney::LoadNew:
+		HighestWolfSkinCount = 0;
+		SendDesignEvent(TEXT("boot:load_new"));
+		break;
+	case EJourney::LoadContinue:
+		SendDesignEvent(TEXT("boot:load_continue"));
+		break;
+	case EJourney::World:
+		bMoveRecorded = bVillageEntered = bVillageLeft = false;
+		OpeningSeconds = 0.f;
+		NextOpeningCheckpoint = 0;
+		bOpeningActive = true;
+		SendDesignEvent(TEXT("boot:world_ready"));
+		break;
+	default: break;
+	}
+}
+
+void UAnalyticsSubsystem::RecordMenuAction(bool bNewGame)
+{
+	SendDesignEvent(bNewGame ? TEXT("menu:new_game_pressed") : TEXT("menu:continue_pressed"));
+}
+
+void UAnalyticsSubsystem::RecordQuitRequest()
+{
+	if (bJourneyActive) SendAppEvent(TEXT("quit"), CurrentStage);
+}
+
+void UAnalyticsSubsystem::RecordSaveLoad(bool bSuccess)
+{
+	SendDesignEvent(bSuccess ? TEXT("boot:save_loaded") : TEXT("boot:save_load_failed"));
+}
+
+void UAnalyticsSubsystem::RecordFirstMoveInput()
+{
+	if (!bEnabled || bMoveRecorded || CurrentStage != EJourney::World) return;
+	bMoveRecorded = true;
+	SendDesignEvent(TEXT("opening:move_input"));
+}
+
+void UAnalyticsSubsystem::RecordVillageCrossing(bool bEntering)
+{
+	if (!bEnabled || CurrentStage != EJourney::World) return;
+	// One initial entry, one departure and the first return, in order.
+	if (bEntering && !bVillageEntered)
+	{
+		bVillageEntered = true;
+		SendDesignEvent(bVillageLeft ? TEXT("opening:village_return") : TEXT("opening:village_in"));
+	}
+	else if (!bEntering && bVillageEntered && !bVillageLeft)
+	{
+		bVillageLeft = true;
+		bVillageEntered = false;
+		SendDesignEvent(TEXT("opening:village_out"));
+	}
+}
+
+void UAnalyticsSubsystem::RecordWolfSkinCount(int32 Count)
+{
+	// Измеряем достигнутый запас в рюкзаке, а не количество нажатий и не убийства.
+	// Перекладывание тех же шкур и пересчёт инвентаря не должны дублировать события.
+	if (!bEnabled || Count <= HighestWolfSkinCount || Count > 3) return;
+	HighestWolfSkinCount = Count;
+	RecordQuestStep(TEXT("KillWolves"), FString::Printf(TEXT("skins_%d"), Count));
+}
+
+void UAnalyticsSubsystem::AdvanceOpening(float GameSeconds)
+{
+	// Дельта игрового мира без загрузки, паузы и фона. По одному набору на вход в мир.
+	static constexpr int32 Checkpoints[] = {30, 60, 120, 300};
+	if (!bOpeningActive || bInBackground || GameSeconds <= 0.f) return;
+	OpeningSeconds += GameSeconds;
+	while (NextOpeningCheckpoint < UE_ARRAY_COUNT(Checkpoints) && OpeningSeconds >= Checkpoints[NextOpeningCheckpoint])
+	{
+		SendDesignEvent(FString::Printf(TEXT("opening:play_%ds"), Checkpoints[NextOpeningCheckpoint++]));
+	}
+	bOpeningActive = NextOpeningCheckpoint < UE_ARRAY_COUNT(Checkpoints);
 }
 
 bool UAnalyticsSubsystem::ResolveKeys()
@@ -157,6 +328,7 @@ void UAnalyticsSubsystem::StartSdkAndEnable()
 	if (bEnabled)
 	{
 		RecordFirstLaunchIfNeeded();
+		BeginJourney();
 	}
 }
 
@@ -172,6 +344,10 @@ void UAnalyticsSubsystem::SetDataConsent(bool bGranted)
 	if (Save)
 	{
 		Save->ConsentState = bGranted ? EDataConsentState::Accepted : EDataConsentState::Declined;
+		if (!bGranted)
+		{
+			Save->ForegroundStage = 0;
+		}
 		WriteProfileSave(Save);
 	}
 
@@ -185,6 +361,21 @@ void UAnalyticsSubsystem::SetDataConsent(bool bGranted)
 		// Уже поднятый SDK погасить нельзя, но отправку прекращаем немедленно: все события
 		// проходят через SendDesignEvent, а он смотрит на этот признак.
 		bEnabled = false;
+		bJourneyActive = false;
+		bOpeningActive = false;
+		HighestWolfSkinCount = 0;
+#if defined(CONTRARY_MYTRACKER_SDK_KEY)
+		if (bMyTrackerEnabled)
+		{
+			JNIEnv* Env = AndroidJavaEnv::GetJavaEnv();
+			jobject Activity = AndroidJavaEnv::GetGameActivityThis();
+			if (const jmethodID Reset = FindActivityMethod(Env, Activity, "clearContraryExitMarker", "()V"))
+			{
+				Env->CallVoidMethod(Activity, Reset);
+				AndroidJavaEnv::CheckJavaException();
+			}
+		}
+#endif
 		UE_LOG(LogTemp, Display, TEXT("Analytics: игрок отказал - статистика ничего не отправляет"));
 	}
 }
@@ -513,6 +704,13 @@ void UAnalyticsSubsystem::SendDesignEvent(const FString& EventId, float Value, b
 	{
 		return; // тихо: без ключей/плагина события не отправляются и не спамят лог
 	}
+#if WITH_DEV_AUTOMATION_TESTS
+	if (TestEventSink)
+	{
+		TestEventSink(EventId);
+		return;
+	}
+#endif
 #if defined(CONTRARY_MYTRACKER_SDK_KEY)
 	if (bMyTrackerEnabled)
 	{

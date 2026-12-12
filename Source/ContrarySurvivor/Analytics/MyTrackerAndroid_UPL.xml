@@ -11,6 +11,38 @@ dependencies {
 		<insert><![CDATA[
     private static boolean contraryMyTrackerStarted;
 
+    // Only the reason category leaves the device. Never send process IDs, traces or OS text.
+    public void clearContraryExitMarker() {
+        getSharedPreferences("ContraryExit", 0).edit().clear().apply();
+    }
+
+    @android.annotation.TargetApi(30)
+    private void reportContraryPreviousExit() {
+        android.content.SharedPreferences prefs = getSharedPreferences("ContraryExit", 0);
+        int pid = prefs.getInt("pid", -1);
+        long from = prefs.getLong("from", 0L);
+        long now = System.currentTimeMillis();
+        prefs.edit().putInt("pid", android.os.Process.myPid()).putLong("from", now).apply();
+        if (pid <= 0 || from <= 0 || from >= now) return;
+        android.app.ActivityManager am = (android.app.ActivityManager)getSystemService(ACTIVITY_SERVICE);
+        if (am == null) return;
+        for (android.app.ApplicationExitInfo info : am.getHistoricalProcessExitReasons(getPackageName(), pid, 8)) {
+            if (info.getPid() != pid || info.getTimestamp() < from || info.getTimestamp() > now
+                || !android.app.Application.getProcessName().equals(info.getProcessName())) continue;
+            String category;
+            switch (info.getReason()) {
+                case android.app.ApplicationExitInfo.REASON_CRASH: category = "java_crash"; break;
+                case android.app.ApplicationExitInfo.REASON_CRASH_NATIVE: category = "native_crash"; break;
+                case android.app.ApplicationExitInfo.REASON_ANR: category = "anr"; break;
+                case android.app.ApplicationExitInfo.REASON_LOW_MEMORY: category = "low_memory"; break;
+                case android.app.ApplicationExitInfo.REASON_USER_REQUESTED: category = "user_requested"; break;
+                default: return;
+            }
+            com.my.tracker.MyTracker.trackEvent("app:previous_exit:" + category);
+            return;
+        }
+    }
+
     public synchronized void startContraryMyTracker(String sdkKey) {
         if (contraryMyTrackerStarted) {
             return;
@@ -25,11 +57,24 @@ dependencies {
     }
 
     public void trackContraryMyTrackerEvent(String name, float value, boolean hasValue) {
+        if (!contraryMyTrackerStarted) return;
+        if ("boot:analytics_ready".equals(name) && android.os.Build.VERSION.SDK_INT >= 30) {
+            try {
+                reportContraryPreviousExit();
+            } catch (RuntimeException | LinkageError ignored) {
+                // Missing vendor diagnostics must never prevent startup.
+            }
+        }
         if (hasValue) {
             com.my.tracker.MyTracker.trackEvent(name,
                 java.util.Collections.singletonMap("value", Float.toString(value)));
         } else {
             com.my.tracker.MyTracker.trackEvent(name);
+        }
+        if (name.startsWith("boot:load_") || "boot:world_ready".equals(name)
+                || name.startsWith("app:background:") || name.startsWith("app:quit:")
+                || name.startsWith("app:shutdown:")) {
+            com.my.tracker.MyTracker.flush();
         }
     }
 		]]></insert>
@@ -38,6 +83,7 @@ dependencies {
 		<insert>
 -keepclassmembers class com.epicgames.unreal.GameActivity {
     public void startContraryMyTracker(java.lang.String);
+    public void clearContraryExitMarker();
     public void trackContraryMyTrackerEvent(java.lang.String, float, boolean);
 }
 		</insert>
